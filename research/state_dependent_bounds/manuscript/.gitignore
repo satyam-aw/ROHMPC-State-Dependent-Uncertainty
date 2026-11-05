@@ -1,0 +1,8 @@
+# LaTeX intermediates; retain source files, figures, and final PDFs.
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

@@ -1,0 +1,202 @@
+--- a/main.tex
++++ b/main.tex
+@@ -81,6 +81,8 @@
+ \end{subequations}
+ Process disturbance enters the estimation error directly. It influences observer-to-nominal tracking indirectly through $e$; the observer equation itself contains no additive plant process disturbance.
+ 
++The numerical illustration uses a linear output map and a fixed measurement-noise set to reuse the existing certificates. State-dependent noise sets can also be accommodated by bounding their observer-injection contribution over each predicted tube cross-section.
++
+ \subsection{Time and prediction notation}
+ Actual signals use a single time subscript, for example $x_t,\hat x_t,u_t$, with continuous physical time $t$. Plans are computed at sampling instants $t\in\{0,h,2h,\ldots\}$, where $h>0$ is the sampling period. Predicted trajectories use paired subscripts: $z_{\tau\mid t},v_{\tau\mid t},R_{\tau\mid t},s_{\tau\mid t}$ denote predictions computed at time $t$ for physical time $t+\tau$, with continuous prediction time $\tau\in[0,H_p]$ and horizon $H_p\ge h$. A dot denotes differentiation with respect to physical time for actual signals and with respect to $\tau$, holding $t$ fixed, for predictions. The next update occurs at $t+h$. The symbol $\bar R_0$ denotes the externally supplied initial squared estimation-error bound. Time subscripts are omitted in pointwise derivations when no time dependence needs to be displayed. Parentheses denote function evaluation, such as $f_0(x_t,u_t)$.
+ \subsection{Well-posedness}
+@@ -100,17 +102,24 @@
+ \end{equation}
+ The short derivation is given in Appendix~\ref{app:general-output}. All norm derivative inequalities are understood almost everywhere along absolutely continuous trajectories.
+ 
+-Put $\kappa_P=\norm{KT^{-1}}_2$. 
++Put $\kappa_P=\norm{KT^{-1}}_2$. Choose a feedback-direction Lipschitz constant $L_{b,K}\ge0$ satisfying
++\[
++\bigl|b(z+p,v+Kp)-b(z,v)\bigr|
++\le L_{b,K}\norm p_P
++\]
++for all $(z,v),(z+p,v+Kp)\in\cD$. The choice
++$L_{b,K}=L_x+L_u\kappa_P$ is valid by~\eqref{eq:b-lipschitz}.
++Bounding the variation of $b$ directly along this feedback direction can yield a smaller constant.
+ For a true-to-nominal radius $\ell\ge0$, define the state-feedback mismatch bound $\bar b_{\rm sf}$ over a tube cross-section by
+ \begin{align}
+ \bar b_{\rm sf}(z,v,\ell)
+ &:=\sup_{\norm p_P\le\ell}b(z+p,v+Kp),\label{eq:b-sf}\\
+ \bar b_{\rm sf}(z,v,\ell)
+-&\le b(z,v)+(L_x+L_u\kappa_P)\ell.\label{eq:b-sf-lip}
++&\le b(z,v)+L_{b,K}\ell.\label{eq:b-sf-lip}
+ \end{align}
+ In the supremum, $p$ ranges over all possible total tracking errors with $\norm p_P\le\ell$. All represented state--input pairs and their nominal-to-state segments must lie in $\cD$. The supremum bounds the mismatch throughout the tube cross-section at the current prediction time. In the radius dynamics below, the supremum~\eqref{eq:b-sf} can be replaced by a locally Lipschitz upper bound, such as the explicit Lipschitz bound~\eqref{eq:b-sf-lip}. Propagating
+ \begin{equation}\label{eq:state-feedback-radius}
+-\dot\ell=-\rho\ell+\bar b_{\rm sf}(z,v,\ell),
++\dot\ell=-\rho\ell+\bar b_{\rm sf}(z,v,\ell)
+ \end{equation}
+ preserves state-feedback tube containment:
+ \[
+@@ -118,9 +127,9 @@
+ \]
+ throughout any interval on which the stated regularity and certificate-domain conditions hold. Appendix~\ref{app:general-output} gives the comparison proof. Using the Lipschitz upper bound~\eqref{eq:b-sf-lip} in the radius equation~\eqref{eq:state-feedback-radius} gives the explicit upper-bound dynamics
+ \begin{equation}\label{eq:state-feedback-lip}
+-\dot\ell=-(\rho-L_x-L_u\kappa_P)\ell+b(z,v).
+-\end{equation}
+-Positivity of $\rho-L_x-L_u\kappa_P$ is not needed for finite-interval containment; it affects boundedness of these predictions.
++\dot\ell=-(\rho-L_{b,K})\ell+b(z,v).
++\end{equation}
++Positivity of $\rho-L_{b,K}$ is not needed for finite-interval containment; it affects boundedness of these predictions.
+ 
+ The resulting tube dynamics follow the contraction-based robust MPC approach in~\cite{dubied2026,sasfi2023}: model mismatch is bounded at the nominal state and input, while its variation across the tube cross-section contributes a radius-dependent term. Here, a constant metric and a Lipschitz mismatch bound yield the explicit propagation law~\eqref{eq:state-feedback-lip}.
+ 
+@@ -144,7 +153,7 @@
+ Compare the implemented input with the ideal state-feedback input $v+Kp$. Their difference is $-Ke$. Thus estimation error affects both the physical mismatch region and the nominal feedback action. For radii $\norm e_P\le r$ and $\norm p_P\le\ell$, define the following upper bound on the process-disturbance magnitude over the error cross-section:
+ \begin{equation}\label{eq:b-direct}
+ B_{\rm dir}(z,v,r,\ell)
+-=b(z,v)+(L_x+L_u\kappa_P)\ell+L_u\kappa_Pr.
++=b(z,v)+L_{b,K}\ell+L_u\kappa_Pr.
+ \end{equation}
+ The term $L_u\kappa_Pr$ bounds the effect of the difference $u-(v+Kp)=-Ke$ on the input-dependent process-disturbance bound. Under the stated contraction, input-sensitivity, and domain conditions, the coupled comparison equations are
+ \begin{equation}\label{eq:direct-radii}
+@@ -177,17 +186,17 @@
+ \sup_{\substack{\norm e_P\le\sqrt R\\\norm\delta_P\le s}}
+ Q_o(z+\delta+e,v+K\delta).
+ \end{equation}
+-Select a locally Lipschitz bound $q(z,v,R,s)\ge\bar Q_o(z,v,R,s)$ for the squared estimation-radius dynamics below. For the physical-bound construction, use $x=z+\delta+e$, $u=v+K\delta$, and $\kappa_P=\norm{KT^{-1}}_2$ to obtain
++Select a locally Lipschitz bound $q(z,v,R,s)\ge\bar Q_o(z,v,R,s)$ for the squared estimation-radius dynamics below. For the physical-bound construction, use $\hat x=z+\delta$, $x=\hat x+e$, and $u=v+K\delta$. Equation~\eqref{eq:b-lipschitz} and the definition of $L_{b,K}$ give
+ \begin{align*}
+ b(x,u)
+-&\le b(z,v)+L_x\bigl(\norm\delta_P+\norm e_P\bigr)
+-+L_u\kappa_P\norm\delta_P\\
+-&\le b(z,v)+L_x\sqrt R+(L_x+L_u\kappa_P)s.
++&\le b(\hat x,u)+L_x\norm e_P\\
++&\le b(z,v)+L_{b,K}\norm\delta_P+L_x\norm e_P\\
++&\le b(z,v)+L_x\sqrt R+L_{b,K}s.
+ \end{align*}
+ Substituting this nonnegative bound into~\eqref{eq:young-allowance} and taking the supremum in~\eqref{eq:forcing-supremum} gives the explicit choice
+ \begin{equation}\label{eq:young-tube}
+ q(z,v,R,s)=\frac{\bigl[b(z,v)+L_x\sqrt R
+-+(L_x+L_u\kappa_P)s+b_\eta\bigr]^2}{\alpha}.
+++L_{b,K}s+b_\eta\bigr]^2}{\alpha}.
+ \end{equation}
+ Equations~\eqref{eq:pointwise-allowance}--\eqref{eq:forcing-supremum} then yield $\dot V_e\le-\lambda V_e+q$ whenever the errors lie in the predicted tube. This allowance and the tracking inequality below define the coupled propagation used by the MPC. Section~\ref{sec:reuse} later supplies an alternative allowance from a reused matrix certificate.
+ 
+@@ -212,7 +221,7 @@
+ The forcing must bound every true state and applied input represented by the error cross-section, as specified next.
+ 
+ \begin{assumption}[Certificate validity on the operating domain]\label{ass:domain}
+-On a neighborhood of the specified state--input region $\cD$, the mismatch model is valid, the tracking contraction condition~\eqref{eq:tracking-contraction} holds, and a selected pair $(\lambda,Q_o)$ satisfies~\eqref{eq:pointwise-allowance}. The tube forcing satisfies $q\ge\bar Q_o$ as defined in~\eqref{eq:forcing-supremum}. For $\norm e_P\le\sqrt R$, $\norm\delta_P\le s$, put $\hat x=z+\delta$, $x=z+\delta+e$, and $u=v+K\delta$. The required segments are
++For all $(x,u)\in\cD$, the plant disturbance $d\in\mathcal D_w(x,u)$ satisfies~\eqref{eq:physical-bound}, the tracking contraction condition~\eqref{eq:tracking-contraction} holds, and a selected pair $(\lambda,Q_o)$ satisfies~\eqref{eq:pointwise-allowance}. The tube forcing satisfies $q\ge\bar Q_o$ as defined in~\eqref{eq:forcing-supremum}. For $\norm e_P\le\sqrt R$, $\norm\delta_P\le s$, put $\hat x=z+\delta$, $x=z+\delta+e$, and $u=v+K\delta$. The required segments are
+ \[
+ \begin{aligned}
+ &\{(\hat x+\theta e,u):0\le\theta\le1\},\\
+@@ -725,26 +734,48 @@
+ This proves~\eqref{eq:state-feedback-error}. The same inequality holds almost everywhere on the zero-norm set, by the absolute-continuity argument given in Appendix~\ref{app:tracking-bound}.
+ 
+ \paragraph{State-feedback containment.}
+-While $\norm p_P\le\ell$, the definition of~\eqref{eq:b-sf} ensures
+-\[
+-b(x,u)=b(z+p,v+Kp)\le\bar b_{\rm sf}(z,v,\ell).
+-\]
+-Subtracting~\eqref{eq:state-feedback-radius} from~\eqref{eq:state-feedback-error} on such an interval gives
+-\[
+-\frac{d}{dt}(\norm p_P-\ell)\le-\rho(\norm p_P-\ell).
+-\]
+-Multiplying by $e^{\rho t}$ and integrating yields
+-\[
++Define the scalar comparison field
++\[
++f_\ell(t,a):=-\rho a+\bar b_{\rm sf}(z_t,v_t,a),\qquad a\ge0.
++\]
++Scaling a fixed unit ball by $aT^{-1}$ parameterizes the error cross-section. Local Lipschitz continuity of $b$ then gives local Lipschitz continuity of $\bar b_{\rm sf}$ in $a$, with uniform local constants on the relevant compact time intervals. On any interval where the required paths lie in the certified domain, the error inequality and radius dynamics give the chain
++\begin{align*}
++\frac{d}{dt}(\norm p_P-\ell)
++&\stackrel{\eqref{eq:state-feedback-error},\,\eqref{eq:state-feedback-radius}}{\le}
++-\rho(\norm p_P-\ell)+b(x,u)-\bar b_{\rm sf}(z,v,\ell)\\
++&\stackrel{\eqref{eq:b-sf}}{\le}
++-\rho(\norm p_P-\ell)
+++\bar b_{\rm sf}(z,v,\norm p_P)-\bar b_{\rm sf}(z,v,\ell)\\
++&=f_\ell(t,\norm p_P)-f_\ell(t,\ell).
++\end{align*}
++Thus $\frac{d}{dt}\norm{p_t}_P\le f_\ell(t,\norm{p_t}_P)$ and
++$\dot\ell_t=f_\ell(t,\ell_t)$. Scalar comparison, initialized by
++$\norm{p_0}_P\le\ell_0$, yields $\norm{p_t}_P\le\ell_t$.
++The domain conditions keep the derivative hypotheses applicable throughout the interval.
++
++For the exact supremum propagation~\eqref{eq:state-feedback-radius}, containment implies $b(x,u)\le\bar b_{\rm sf}(z,v,\ell)$. The first line of the chain therefore also yields
++\[
++\frac{d}{dt}(\norm p_P-\ell)\le-\rho(\norm p_P-\ell),
++\qquad
+ \norm{p_t}_P-\ell_t
+ \le e^{-\rho t}\bigl(\norm{p_0}_P-\ell_0\bigr)\le0.
+ \]
+-To justify continuation also when the initial difference or a later boundary difference is zero, define the scalar comparison field
+-\[
+-f_\ell(t,a):=-\rho a+\bar b_{\rm sf}(z_t,v_t,a),\qquad a\ge0.
+-\]
+-On intervals where the required paths are certified, the actual error satisfies
+-$\frac{d}{dt}\norm{p_t}_P\le f_\ell(t,\norm{p_t}_P)$, while
+-$\dot\ell_t=f_\ell(t,\ell_t)$. Scaling the fixed unit ball by $aT^{-1}$ parameterizes the error cross-section and shows that the supremum defining $\bar b_{\rm sf}$ is locally Lipschitz in $a$, with uniform local constants on the relevant compact prediction intervals. Scalar comparison therefore preserves $\norm{p_t}_P\le\ell_t$. The domain-containment conditions keep the derivative hypotheses applicable, giving continuation throughout the claimed interval. If the supremum is replaced by a locally Lipschitz upper bound, the propagated radius is a supersolution of the same comparison field, so containment is retained. This also establishes the validity of~\eqref{eq:state-feedback-lip}.
++For the explicit Lipschitz propagation~\eqref{eq:state-feedback-lip}, the corresponding chain is instead
++\begin{align*}
++\frac{d}{dt}(\norm p_P-\ell)
++&\stackrel{\eqref{eq:state-feedback-error},\,\eqref{eq:state-feedback-lip}}{\le}
++-\rho\norm p_P+b(x,u)
+++(\rho-L_{b,K})\ell-b(z,v)\\
++&\le-\rho\norm p_P+b(z,v)+L_{b,K}\norm p_P
+++(\rho-L_{b,K})\ell-b(z,v)\\
++&=-(\rho-L_{b,K})(\norm p_P-\ell),
++\end{align*}
++where the second line uses the definition of $L_{b,K}$ at $(x,u)=(z+p,v+Kp)$.
++An integrating factor gives
++$\norm{p_t}_P-\ell_t\le
++e^{-(\rho-L_{b,K})t}(\norm{p_0}_P-\ell_0)\le0$.
++Hence $\rho-L_{b,K}$ appears for the explicit Lipschitz propagation, whereas the sharper difference inequality with $\rho$ uses the exact supremum.
++A locally Lipschitz upper bound on the exact supremum likewise gives a supersolution and preserves containment.
+ 
+ 
+ \paragraph{Paths and derivative conditions.}
+@@ -765,21 +796,26 @@
+ \frac{d}{dt}\norm e_P&\le-\rho_o\norm e_P+b(x,u)+b_\eta,\\
+ \frac{d}{dt}\norm p_P&\le-\rho\norm p_P+b(x,u)+\sigma_K\norm e_P.
+ \end{align*}
+-The norm estimates hold almost everywhere, with the zero-norm interpretation justified as in Appendix~\ref{app:tracking-bound}. Because $u-v=K(p-e)$, the physical Lipschitz bound gives
+-\[
+-b(x,u)\le b(z,v)+(L_x+L_u\kappa_P)\norm p_P+L_u\kappa_P\norm e_P.
+-\]
++The norm estimates hold almost everywhere, with the zero-norm interpretation justified as in Appendix~\ref{app:tracking-bound}. Using $u_{\rm sf}=v+Kp$ and $u-u_{\rm sf}=-Ke$, the input Lipschitz bound and the definition of $L_{b,K}$ give
++\begin{align*}
++b(x,u)&\le b(x,u_{\rm sf})+L_u\kappa_P\norm e_P\\
++&\le b(z,v)+L_{b,K}\norm p_P+L_u\kappa_P\norm e_P.
++\end{align*}
+ Set $a=\norm e_P$ and $c=\norm p_P$ within this proof. Subtract~\eqref{eq:direct-radii} to obtain
+ \[
+ \frac{d}{dt}\begin{bmatrix}a-r\\c-\ell\end{bmatrix}
+ \le
+ \begin{bmatrix}
+--\rho_o+L_u\kappa_P&L_x+L_u\kappa_P\\
+-\sigma_K+L_u\kappa_P&-\rho+L_x+L_u\kappa_P
++-\rho_o+L_u\kappa_P&L_{b,K}\\
++\sigma_K+L_u\kappa_P&-\rho+L_{b,K}
+ \end{bmatrix}
+ \begin{bmatrix}a-r\\c-\ell\end{bmatrix}.
+ \]
+-The inequality is componentwise and the off-diagonal entries are nonnegative. The matrix exponential is therefore entrywise nonnegative; variation of constants preserves nonpositive initial error differences. Together with domain containment and continuation, this proves $\norm e_P\le r$ and $\norm{x-z}_P\le\ell$ throughout the interval. The radii remain nonnegative because their vector field is nonnegative on either zero-radius boundary.
++The inequality is componentwise. Denote its constant coefficient matrix by $M$. It is a Metzler matrix, meaning that all off-diagonal entries are nonnegative. For sufficiently large $\mu\ge0$, $M+\mu I$ is entrywise nonnegative, so the exponential power series gives
++\[
++e^{Mt}=e^{-\mu t}e^{(M+\mu I)t}\ge0,\qquad t\ge0,
++\]
++entrywise. Variation of constants therefore preserves nonpositive initial error differences. Together with domain containment and continuation, this proves $\norm e_P\le r$ and $\norm{x-z}_P\le\ell$ throughout the interval. The radii remain nonnegative because their vector field is nonnegative on either zero-radius boundary.
+ 
+ \paragraph{Physical bounds to squared-error allowances.}
+ The same observer calculation gives
+@@ -788,7 +824,7 @@
+ \]
+ For $0<\alpha<2\rho_o$, the inequality $2ab\le\alpha a^2+b^2/\alpha$ proves~\eqref{eq:young-allowance}. In the cascaded tube, $x=z+\delta+e$ and $u=v+K\delta$, hence
+ \[
+-b(x,u)\le b(z,v)+L_x\sqrt R+(L_x+L_u\kappa_P)s.
++b(x,u)\le b(z,v)+L_x\sqrt R+L_{b,K}s.
+ \]
+ Nonnegativity of these bounds proves~\eqref{eq:young-tube}. More generally,~\eqref{eq:forcing-supremum} encloses any valid pointwise $Q_o$. On regions with $R\ge R_{\min}>0$, a locally Lipschitz $Q_o$ on a neighborhood of all represented pairs gives a locally Lipschitz supremum: parameterize $e=\sqrt R T^{-1}a$, $\delta=sT^{-1}c$ over fixed unit balls and use uniform local Lipschitz bounds. A computable locally Lipschitz upper bound may be used instead.
+ 
