@@ -1,0 +1,1047 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\numberwithin{equation}{section}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\makeatletter
+\renewcommand{\p@subsection}{\thesection-}
+\makeatother
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cD}{\mathcal D}
+\title{State-Dependent Uncertainty Bounds for Robust Output-Feedback MPC\\\large Derivation and a Falcon Certificate-Reuse Numerical Illustration}
+\author{Satyam Awasthi}
+\date{22 October 2026}
+\begin{document}
+\maketitle
+% Hidden in sharing draft; change false to true to restore.
+\iffalse
+\begin{abstract}
+We study state-dependent process uncertainty in a continuous-time output-feedback tube MPC formulation. Starting from a general physical mismatch bound, we derive state-feedback and output-feedback tubes. A Schur-complement construction reduces its auxiliary process envelope for nested local disturbance sets without changing the metric or gains. This yields coupled prediction equations for a squared estimation-error bound and an observer-to-nominal tracking radius. We state recursive-feasibility and robust-constraint-satisfaction guarantees under the stated assumptions for a free-center MPC formulation, following the architecture of K\"ohler, M\"uller, and Allg\"ower. A Falcon numerical example reuses existing offline certificates and gives a 6.68\% final-time estimation-radius reduction relative to the baseline-equivalent global propagation. The experiment concerns radius dynamics under a prescribed speed schedule; it is not a closed-loop plant simulation. Continuous-domain certification, rigorous numerical residual treatment, local uncertainty validation, and a nonempty compatible terminal set remain unresolved.
+\end{abstract}
+\fi
+
+\section{Introduction}
+State-dependent model-error bounds permit smaller robust tubes where the model is more accurate. With output measurements, the true state at which the mismatch acts is unknown: the uncertainty allowance must cover both estimation error and deviation from the nominal prediction.
+
+We start from a general locally Lipschitz bound on the physical mismatch. Section~\ref{sec:general} derives state-feedback and output-feedback tubes, states their domain and regularity conditions, and establishes containment. Section~\ref{sec:mpc} uses the cascaded estimation and tracking radii in an MPC formulation with recursive feasibility and robust constraint satisfaction under the stated assumptions. This construction follows the free-center architecture of K\"ohler et al.~\cite{kohler2021}; joint nominal and tube prediction and the shifted-candidate argument are established ingredients of that framework. Section~\ref{sec:reuse} then supplies a tractable observer allowance using the offline certificate of Benders et al.~\cite{benders2025,rohmpc}. The nested disturbance family and scalar amplitude are needed only for this realization.
+
+The state-feedback comparison follows the mismatch-bounding principle in Dubied et al.~\cite{dubied2026}, Theorem 1 and Appendix A.2, and Sasfi et al.~\cite{sasfi2023}, Proposition 2 and Appendix A. We use a constant metric and fixed gains, a fixed regulation target, and time-invariant constraints. The Falcon illustration retains the existing certificate and saved tube-propagation results.
+
+\section{Preliminaries}
+\subsection{Plant, observer, and nominal prediction}
+Consider
+\begin{subequations}\label{eq:system}
+\begin{align}
+\dot x &= f_0(x,u)+d, & d&\in\mathcal D_w(x,u),\\
+y &= Cx+F\eta, &\eta&\in\mathcal N,\\
+\dot{\hat x}&=f_0(\hat x,u)+L(y-C\hat x),\\
+\dot z&=f_0(z,v), & u&=v+K(\hat x-z).
+\end{align}
+\end{subequations}
+Here $x,\hat x,z\in\R^n$ and $u,v\in\R^{n_u}$; $v$ is the nominal control input. The physical model mismatch $d$ belongs to the nonempty set $\mathcal D_w(x,u)\subset\R^n$. Measurement noise belongs to a fixed, nonempty compact set $\mathcal N$, and $L$ is a fixed observer gain. The nominal model $f_0$ includes any identified constant bias. We use a shared constant metric $P=P_\delta\succ0$ for the estimation error $e=x-\hat x$ and the tracking error $\delta=\hat x-z$, with $X=P^{-1}$ and $T^\top T=P$; in particular, $\dot P=\dot X=0$. Its induced norm satisfies $\norm e_P=\sqrt{e^\top Pe}$; the same definition applies to the other error vectors. On the operating state--input domain $\cD$, assume a known nonnegative bound
+\begin{equation}\label{eq:physical-bound}
+\norm d_P\le b(x,u),\qquad d\in\mathcal D_w(x,u),
+\end{equation}
+The envelope $b(x,u)$ is assumed locally Lipschitz in the state and input on a neighborhood of the domain; individual admissible disturbance realizations $d(t)$ need not be differentiable in time. When explicit Lipschitz enclosures are used, choose $L_x,L_u\ge0$ such that, for all relevant pairs,
+\begin{equation}\label{eq:b-lipschitz}
+|b(x,u)-b(z,v)|\le L_x\norm{x-z}_P+L_u\norm{u-v}_2.
+\end{equation}
+State-only uncertainty is obtained by omitting the input dependence. In Section~\ref{sec:reuse}, $\mathcal D_w(x,u)=E_0\mathcal W(x,u)$ is specialized to nested disturbance boxes.
+Define
+\begin{equation}
+\begin{gathered}
+e=x-\hat x,\quad \delta=\hat x-z,\quad p=x-z=e+\delta,\\
+V_e=e^\top Pe,\qquad V_e\le R,\qquad \norm{\delta}_P\le s.
+\end{gathered}
+\end{equation}
+$R$ bounds the squared estimation error $V_e$, and $r=\sqrt R$ is the corresponding estimation-error radius bound. We call $p$ the true-to-nominal, or total, tracking error. The symbol $P$ is distinct from a terminal-cost matrix. Since $p=e+\delta$,
+\begin{equation}\label{eq:total}
+\norm p_P\le\sqrt R+s.
+\end{equation}
+Subtracting the dynamics gives
+\begin{subequations}\label{eq:errors}
+\begin{align}
+\dot e&=f_0(x,u)-f_0(\hat x,u)-LCe+d-LF\eta,\\
+\dot\delta&=f_0(\hat x,u)-f_0(z,v)+LCe+LF\eta.
+\end{align}
+\end{subequations}
+Process disturbance enters the estimation error directly. It influences observer-to-nominal tracking indirectly through $e$; the observer equation itself contains no additive plant process disturbance.
+
+\subsection{Time and prediction notation}
+Actual signals use a single time subscript, for example $x_t,\hat x_t,u_t$, with continuous physical time $t$. Plans are computed at sampling instants $t\in\{0,h,2h,\ldots\}$, where $h>0$ is the sampling period. Predicted trajectories use paired subscripts: $z_{\tau\mid t},v_{\tau\mid t},R_{\tau\mid t},s_{\tau\mid t}$ denote predictions computed at time $t$ for physical time $t+\tau$, with continuous prediction time $\tau\in[0,H_p]$ and horizon $H_p\ge h$. A dot denotes differentiation with respect to physical time for actual signals and with respect to $\tau$, holding $t$ fixed, for predictions. The next update occurs at $t+h$. The symbol $\bar R_0$ denotes the externally supplied initial squared estimation-error bound. Time subscripts are omitted in pointwise derivations when no time dependence needs to be displayed. Parentheses denote function evaluation, such as $f_0(x_t,u_t)$.
+\subsection{Well-posedness}
+\begin{assumption}[Well-posed model and observer]\label{ass:wellposed}
+The nominal model $f_0$ is continuously differentiable in state and input. Given initial states and admissible locally bounded measurable disturbance and control signals, the plant, observer, and nominal dynamics admit unique absolutely continuous solutions over the intervals considered.
+\end{assumption}
+This assumption ensures that the state trajectories used in the error analysis are uniquely defined for the specified initial conditions and admissible signals.
+\section{General State-Dependent Tube Bounds}\label{sec:general}
+\subsection{State feedback and the reference construction}\label{sec:state-feedback}
+With exact state measurements, apply $u=v+Kp$ and propagate $\dot z=f_0(z,v)$. Let $A=\partial f_0/\partial x$, $B=\partial f_0/\partial u$, and suppose
+\begin{equation}\label{eq:tracking-contraction}
+(A+BK)^\top P+P(A+BK)\preceq-2\rho P,\qquad\rho>0,
+\end{equation}
+holds along the state--input segments used in the incremental argument. Put $\kappa_P=\norm{KT^{-1}}_2$. Integration along $(z+\theta p,v+\theta Kp)$ and Cauchy--Schwarz give
+\begin{equation}\label{eq:state-feedback-error}
+\frac{d}{dt}\norm p_P\le-\rho\norm p_P+b(x,u).
+\end{equation}
+The short derivation is given in Appendix~\ref{app:general-output}. All norm derivative inequalities are understood almost everywhere along absolutely continuous trajectories.
+
+For a true-to-nominal radius $\ell\ge0$, define the state-feedback mismatch bound $\bar b_{\rm sf}$ over a tube cross-section by
+\begin{align}
+\bar b_{\rm sf}(z,v,\ell)
+&:=\sup_{\norm p_P\le\ell}b(z+p,v+Kp),\label{eq:b-sf}\\
+\bar b_{\rm sf}(z,v,\ell)
+&\le b(z,v)+(L_x+L_u\kappa_P)\ell.\label{eq:b-sf-lip}
+\end{align}
+In the supremum, $p$ ranges over all possible total tracking errors with $\norm p_P\le\ell$. All represented state--input pairs and their nominal-to-state segments must lie in $\cD$. The supremum bounds the mismatch throughout the tube cross-section at the current prediction time. It may be replaced by a locally Lipschitz function that upper-bounds it for every admissible $(z,v,\ell)$. Propagating
+\begin{equation}\label{eq:state-feedback-radius}
+\dot\ell=-\rho\ell+\bar b_{\rm sf}(z,v,\ell),\qquad
+\ell_0\ge\norm{p_0}_P,
+\end{equation}
+preserves state-feedback tube containment:
+\[
+\norm{p_0}_P\le\ell_0\quad\Longrightarrow\quad\norm{p_t}_P\le\ell_t
+\]
+throughout any interval on which the stated regularity and certificate-domain conditions hold. Appendix~\ref{app:general-output} gives the comparison proof. Using the Lipschitz upper bound~\eqref{eq:b-sf-lip} in the radius equation~\eqref{eq:state-feedback-radius} gives the explicit upper-bound dynamics
+\begin{equation}\label{eq:state-feedback-lip}
+\dot\ell=-(\rho-L_x-L_u\kappa_P)\ell+b(z,v).
+\end{equation}
+Positivity of $\rho-L_x-L_u\kappa_P$ is not needed for finite-interval containment; it affects boundedness of these predictions.
+
+The resulting tube dynamics follow the contraction-based robust MPC approach in~\cite{dubied2026,sasfi2023}: model mismatch is bounded at the nominal state and input, while its variation across the tube cross-section contributes a radius-dependent term. Here, a constant metric and a Lipschitz mismatch bound yield the explicit propagation law~\eqref{eq:state-feedback-lip}.
+
+\subsection{Noisy outputs and a true-state tube}\label{sec:direct-output}
+For output feedback, retain $u=v+K(\hat x-z)$ and suppose the nominal observer error contracts on its state segment:
+\begin{equation}\label{eq:observer-contraction-general}
+(A-LC)^\top P+P(A-LC)\preceq-2\rho_oP,\qquad\rho_o>0.
+\end{equation}
+Here $A_o(x,u):=A(x,u)-LC$ is the pointwise observer Jacobian. Integration along the true-to-estimated state segment gives
+\begin{equation}\label{eq:observer-segment}
+\bar A_o:=\int_0^1 A_o(\hat x+\theta e,u)\,d\theta,
+\qquad
+\dot e=\bar A_oe+d-LF\eta.
+\end{equation}
+Indeed, $f_0(x,u)-f_0(\hat x,u)=(\bar A_o+LC)e$. Because the matrix inequality~\eqref{eq:observer-contraction-general} is affine in $A_o$, its validity along the segment implies the same inequality for $\bar A_o$. This segment-average argument also applies to an affine observer-certificate LMI.
+
+Define $b_\eta:=\max_{\eta\in\mathcal N}\norm{TLF\eta}_2$ and choose a finite
+\begin{equation}\label{eq:input-estimation-factor}
+\sigma_K\ge\sup_{(x,u)\in\cD}\norm{TB(x,u)KT^{-1}}_2.
+\end{equation}
+Compare the implemented input with the virtual state-feedback input $v+Kp$. Their difference is $-Ke$. Thus estimation error affects both the physical mismatch region and the nominal feedback action. For radii $\norm e_P\le r$ and $\norm p_P\le\ell$, define the explicit mismatch allowance $B_{\rm dir}$, where the subscript $\mathrm{dir}$ denotes the direct true-to-nominal tube construction:
+\begin{equation}\label{eq:b-direct}
+B_{\rm dir}(z,v,r,\ell)
+=b(z,v)+(L_x+L_u\kappa_P)\ell+L_u\kappa_Pr.
+\end{equation}
+The term $L_u\kappa_Pr$ accounts for uncertainty in the applied input caused by estimation error. Under the stated contraction, input-sensitivity, and domain conditions, the coupled comparison equations are
+\begin{equation}\label{eq:direct-radii}
+\begin{aligned}
+\dot r&=-\rho_or+B_{\rm dir}(z,v,r,\ell)+b_\eta,\\
+\dot\ell&=-\rho\ell+B_{\rm dir}(z,v,r,\ell)+\sigma_Kr.
+\end{aligned}
+\end{equation}
+Initialize $r_0\ge\norm{x_0-\hat x_0}_P$ from a certified estimation prior and choose $\ell_0\ge\norm{\hat x_0-z_0}_P+r_0$. These computable initial bounds imply containment of both errors throughout any interval satisfying these domain conditions. Appendix~\ref{app:general-output} derives the inequalities and comparison argument. A tighter supremum over the two error balls can replace~\eqref{eq:b-direct} if a regular upper bound is available.
+
+With exact state measurements, replace the observer by $\hat x=x$. The estimation radius is then identically zero by measurement, and its observer propagation equation is removed. The remaining true-state equation in~\eqref{eq:direct-radii} reduces exactly to~\eqref{eq:state-feedback-lip}. This recovers the state-feedback propagation structure. Zero sensor noise alone does not remove estimation error under process disturbance.
+
+\subsection{Observer allowances and cascaded error tubes}\label{sec:general-forcing}
+An alternative output-feedback construction propagates the squared estimation radius $R$ and the observer-to-nominal radius $s$. They bound $V_e$ and $\norm{\hat x-z}_P$, respectively, and imply $\norm{x-z}_P\le\sqrt R+s$. The direct radius $\ell$ above and the tracking radius $s$ therefore bound different errors. The MPC problem in Section~\ref{sec:mpc-problem} uses these cascaded coordinates.
+
+Let $Q_o(x,u)\ge0$ be a locally Lipschitz pointwise observer allowance such that, uniformly over the admissible disturbances, noise, and observer states on the certified segments,
+\begin{equation}\label{eq:pointwise-allowance}
+\dot V_e\le-\lambda V_e+Q_o(x,u),\qquad\lambda>0.
+\end{equation}
+A physical bound $b$ supplies one general construction. Under~\eqref{eq:observer-contraction-general}, for any $0<\alpha<2\rho_o$, Young's inequality gives
+\begin{equation}\label{eq:young-allowance}
+\lambda=2\rho_o-\alpha,\qquad
+Q_o(x,u)=\frac{(b(x,u)+b_\eta)^2}{\alpha}.
+\end{equation}
+Appendix~\ref{app:general-output} gives the calculation. The pair $(\lambda,Q_o)$ must belong to the same valid construction; a reused matrix certificate can supply a different pair without this norm relaxation.
+
+For admissible predictions whose entire error tube lies in the operating domain, define
+\begin{equation}\label{eq:forcing-supremum}
+\bar Q_o(z,v,R,s):=
+\sup_{\substack{\norm e_P\le\sqrt R\\\norm\delta_P\le s}}
+Q_o(z+\delta+e,v+K\delta).
+\end{equation}
+Select a locally Lipschitz bound $q(z,v,R,s)\ge\bar Q_o(z,v,R,s)$ for the squared estimation-radius dynamics below. For the physical-bound construction, use $x=z+\delta+e$, $u=v+K\delta$, and $\kappa_P=\norm{KT^{-1}}_2$ to obtain
+\begin{align*}
+b(x,u)
+&\le b(z,v)+L_x\bigl(\norm\delta_P+\norm e_P\bigr)
++L_u\kappa_P\norm\delta_P\\
+&\le b(z,v)+L_x\sqrt R+(L_x+L_u\kappa_P)s.
+\end{align*}
+Substituting this nonnegative bound into~\eqref{eq:young-allowance} and taking the supremum in~\eqref{eq:forcing-supremum} gives the explicit choice
+\begin{equation}\label{eq:young-tube}
+q(z,v,R,s)=\frac{\bigl[b(z,v)+L_x\sqrt R
++(L_x+L_u\kappa_P)s+b_\eta\bigr]^2}{\alpha}.
+\end{equation}
+Equations~\eqref{eq:pointwise-allowance}--\eqref{eq:forcing-supremum} then yield $\dot V_e\le-\lambda V_e+q$ whenever the errors lie in the predicted tube. This allowance and the tracking inequality below define the coupled propagation used by the MPC. Section~\ref{sec:reuse} later supplies an alternative allowance from a reused matrix certificate.
+
+\subsection{Coupled propagation and tube containment}\label{sec:coupled}
+Use the tracking contraction condition~\eqref{eq:tracking-contraction} on the segment joining $(z,v)$ to $(\hat x,v+K(\hat x-z))$, and the selected observer allowance from~\eqref{eq:pointwise-allowance}--\eqref{eq:forcing-supremum}. Define $\gamma:=\norm{TLC T^{-1}}_2$ and recall the noise allowance $b_\eta$ from Section~\ref{sec:direct-output}. Equation~\eqref{eq:errors} then implies
+\begin{equation}
+\frac{d}{dt}\norm\delta_P\le-\rho\norm\delta_P+\gamma\sqrt{V_e}+b_\eta.\label{eq:tracking-bound}
+\end{equation}
+The derivation of \eqref{eq:tracking-bound}, using the contraction condition~\eqref{eq:tracking-contraction} and the Cauchy--Schwarz inequality, is given in Appendix~\ref{app:tracking-bound}. The nominal state and the two radii are propagated jointly as
+\begin{subequations}\label{eq:tubes}
+\begin{align}
+\dot z&=f_0(z,v),\\
+\dot R&=-\lambda R+q(z,v,R,s),\\
+\dot s&=-\rho s+\gamma\sqrt R+b_\eta.\label{eq:tracking-radius}
+\end{align}
+\end{subequations}
+The general notation $q(z,v,R,s)$ permits dependence on the nominal state, input, and both radii. The integrating-factor solution of the estimation-radius equation is
+\begin{equation}\label{eq:general-radius-solution}
+R_t=e^{-\lambda t}R_0+
+\int_0^t e^{-\lambda(t-\tau)}q(z_\tau,v_\tau,R_\tau,s_\tau)\,d\tau.
+\end{equation}
+The forcing must bound every true state and applied input represented by the error cross-section, as specified next.
+
+\begin{assumption}[Certificate validity on the operating domain]\label{ass:domain}
+On a neighborhood of the specified state--input region $\cD$, the mismatch model is valid, the tracking contraction condition~\eqref{eq:tracking-contraction} holds, and a selected pair $(\lambda,Q_o)$ satisfies~\eqref{eq:pointwise-allowance}. The tube forcing satisfies $q\ge\bar Q_o$ as defined in~\eqref{eq:forcing-supremum}. For $\norm e_P\le\sqrt R$, $\norm\delta_P\le s$, put $\hat x=z+\delta$, $x=z+\delta+e$, and $u=v+K\delta$. The required segments are
+\[
+\begin{aligned}
+&\{(\hat x+\theta e,u):0\le\theta\le1\},\\
+&\{(z+\theta\delta,v+\theta K\delta):0\le\theta\le1\}.
+\end{aligned}
+\]
+Their containment in $\cD$ ensures applicability of the observer and tracking inequalities. The selected observer allowance must be valid throughout the first segment, including its uncertainty and noise conditions; the tracking condition must hold throughout the second.
+\end{assumption}
+The two segments connect true and estimated states at a common input, and nominal and estimated states with the feedback input, respectively. Domain containment requires both segments to lie in $\cD$ for every error pair in the predicted tube. Section~\ref{sec:mpc-problem} imposes this as a prediction constraint, distinct from the certificate inequalities and the physical state--input constraints.
+\begin{assumption}[Admissible radius box and initial bounds]\label{ass:radii}
+The forcing bound $q(z,v,R,s)$ is locally Lipschitz in its arguments on the set of admissible nominal states, inputs, and radius pairs, and satisfies
+$0<q_{\min}\le q\le q_{\max}$. Define
+\begin{equation}
+0<R_{\min}\le q_{\min}/\lambda,\quad R_{\max}=q_{\max}/\lambda,\quad
+s_{\max}=(\gamma\sqrt{R_{\max}}+b_\eta)/\rho.
+\end{equation}
+The bounds on $q$ must hold on the whole selected augmented domain, including the radius rectangle defined below; existence of such finite bounds is an assumption. The pair of radius variables $(R,s)$ is constrained to the rectangle
+\[
+\begin{aligned}
+\mathcal B&=[R_{\min},R_{\max}]\times[0,s_{\max}]\\
+&=\{(R,s):R_{\min}\le R\le R_{\max},\ 0\le s\le s_{\max}\}.
+\end{aligned}
+\]
+These variables bound the errors through $e^\top Pe\le R$ and $\norm\delta_P\le s$. An available initial prior $\bar R_0\in[R_{\min},R_{\max}]$ satisfies $V_{e,0}\le\bar R_0$. The observer state evolves continuously according to~\eqref{eq:system}, including across MPC updates.
+\end{assumption}
+The upper radii provide uniform error margins for the terminal construction. Local Lipschitz continuity gives a well-posed radius evolution. Boundedness follows separately from invariance of $\mathcal B$, while actual-error containment is established in Lemma~\ref{lem:tube}. The radius dynamics point inward or tangent at all four boundaries of $\mathcal B$; the boundary calculations are given in Appendix~\ref{app:radius-box}. Thus the radius pair cannot leave this rectangle along admissible nominal trajectories: if $(R_{0},s_{0})\in\mathcal B$, then $(R_{t},s_{t})\in\mathcal B$ for all subsequent times on which the assumptions hold. Since $\frac{d}{dR}\sqrt R=\frac{1}{2\sqrt R}$, the derivative is unbounded as $R\to0^+$. Restricting $R\ge R_{\min}>0$ bounds this derivative and ensures that the square-root term is Lipschitz on the admissible interval.
+
+\begin{lemma}[Tube containment]\label{lem:tube}
+Under Assumptions~\ref{ass:wellposed}--\ref{ass:radii}, consider a nominal signal and radii satisfying~\eqref{eq:tubes} and the domain-containment conditions of Assumption~\ref{ass:domain}. Apply $u=v+K(\hat x-z)$. If $V_{e,0}\le R_0$ and $\norm{\hat x_0-z_0}_P\le s_0$, then
+\[
+V_{e,t}\le R_t,\qquad \norm{\hat x_t-z_t}_P\le s_t
+\]
+throughout every interval on which these dynamics and conditions hold.
+\end{lemma}
+\begin{proof}
+On $V_e=R$, the derivative of $V_e-R$ is nonpositive. Subtracting \eqref{eq:tracking-radius} from \eqref{eq:tracking-bound} at $\norm\delta_P=s$, with $V_e\le R$, gives
+$\frac{d}{dt}(\norm\delta_P-s)\le\gamma(\sqrt{V_e}-\sqrt R)\le0$.
+While the errors lie within the predicted tube, domain containment keeps the relevant state--input segments inside the certificate domain, so the observer and tracking derivative inequalities remain valid. The comparison argument under the stated regularity conditions prevents an outward crossing of either error boundary. Thus containment persists throughout the interval.
+\end{proof}
+For two propagations with the same nominal signals, initial radii, metric, gains, and constants $\lambda,\rho,\gamma,b_\eta$, let $q_{1,t}$ and $q_{2,t}$ denote the forcing values evaluated along their respective radius trajectories. If $q_{1,t}\le q_{2,t}$ throughout the interval, then $R_{1,t}\le R_{2,t}$ and $s_{1,t}\le s_{2,t}$. Thus a uniformly smaller forcing produces no larger predicted radii under these common conditions. Appendix~\ref{app:radius-comparison} gives the integrating-factor calculation.
+
+\subsection{Velocity bounds from the error radii}\label{sec:velocity-tube}
+Let $S_v$ select the translational velocity components of the state, and denote the true velocity vector by $v_x:=S_vx$. The symbol $v$ in the nominal dynamics continues to denote the nominal control input.
+Recall that $T^\top T=P$, so $\norm e_P=\norm{Te}_2$. Define
+\begin{equation}\label{eq:velocity-metric-factor}
+c_v:=\norm{S_vT^{-1}}_2.
+\end{equation}
+The induced norm gives $\norm{S_ve}_2\le c_v\sqrt R$ and $\norm{S_v\delta}_2\le c_vs$. Since $x=z+\delta+e$, the triangle inequality yields
+\[
+\norm{S_vx}_2\le\norm{S_vz}_2+\norm{S_v\delta}_2+\norm{S_ve}_2
+\le\norm{S_vz}_2+c_v(s+\sqrt R).
+\]
+The intermediate norm calculations are given in Appendix~\ref{app:velocity-bound}.
+
+This estimate holds for any fixed velocity selector $S_v$ and the chosen metric. It converts the error radii into a bound on the true velocity; a velocity-dependent mismatch model can then be enclosed over the tube. Section~\ref{sec:velocity-envelope} applies it to a particular disturbance-amplitude law.
+
+\section{Robust Output-Feedback MPC}\label{sec:mpc}
+We use the cascaded tube dynamics~\eqref{eq:tubes}, with any observer allowance and tube forcing satisfying Assumptions~\ref{ass:domain}--\ref{ass:radii}. Section~\ref{sec:reuse} supplies one concrete choice of these ingredients through certificate reuse.
+
+\subsection{Tightened constraints and MPC initialization}\label{sec:mpc-problem}
+For each state--input constraint $g_j(x,u)\le0$, impose the worst-case condition over the predicted error tube:
+\begin{equation}\label{eq:tightening}
+\sup_{\norm e_P\le\sqrt R,\ \norm\delta_P\le s}
+ g_j(z+\delta+e,v+K\delta)\le0.
+\end{equation}
+For an affine constraint $a_j^\top x+b_j^\top u\le c_j$, substituting $x=z+\delta+e$ and $u=v+K\delta$ gives the uncertain contribution $(a_j^\top+b_j^\top K)\delta+a_j^\top e$. With $T^\top T=P$, maximization over the tracking-error ball gives
+\[
+\max_{\norm\delta_P\le s}(a_j^\top+b_j^\top K)\delta
+=s\norm{(a_j^\top+b_j^\top K)T^{-1}}_2.
+\]
+Similarly, maximization over the estimation-error ball gives
+\[
+\max_{\norm e_P\le\sqrt R}a_j^\top e
+=\sqrt R\,\norm{a_j^\top T^{-1}}_2.
+\]
+These maxima follow from the Cauchy--Schwarz inequality and are attained in the corresponding maximizing directions. Since the two errors range independently over their balls, the two margins add. Define the tightening constants
+\[
+c_{s,j}:=\norm{(a_j^\top+b_j^\top K)T^{-1}}_2,
+\qquad c_{e,j}:=\norm{a_j^\top T^{-1}}_2.
+\]
+For fixed affine constraints, metric $P$, and gain $K$, these constants can be computed offline. The resulting tightened constraint is
+\begin{equation}\label{eq:affine-tightening}
+a_j^\top z+b_j^\top v
++\underbrace{c_{s,j}s}_{\text{tracking-error margin}}
++\underbrace{c_{e,j}\sqrt R}_{\text{estimation-error margin}}
+\le c_j.
+\end{equation}
+This expression gives the exact worst-case affine constraint value over all estimation and tracking error pairs satisfying their respective radius bounds. The margins vary along the prediction through $R$ and $s$.
+Using the time notation in Section II, the tightened state--input constraints~\eqref{eq:tightening} (or~\eqref{eq:affine-tightening} for affine constraints), certificate-domain conditions in Assumption~\ref{ass:domain}, and radius bounds $(R_{\tau\mid t},s_{\tau\mid t})\in\mathcal B$ are imposed for every $\tau\in[0,H_p]$. A numerical implementation that checks constraints only at selected prediction times must additionally establish constraint satisfaction between those times.
+At update $t$, minimize the predicted horizon cost
+\begin{equation}\label{eq:cost}
+J_t=\int_0^{H_p}\ell(z_{\tau\mid t},v_{\tau\mid t})\,d\tau+V_f(z_{H_p\mid t}),
+\end{equation}
+where $\ell$ is the stage-cost rate, its integral is the accumulated running cost, and $V_f$ is the terminal cost. Initialize $R_{0\mid 0}=\bar R_0$ using Assumption~\ref{ass:radii}. At subsequent updates, retain the previous plan's propagated bound:
+\begin{equation}\label{eq:radius-update}
+R_{0\mid t+h}=R_{h\mid t}.
+\end{equation} The prediction satisfies~\eqref{eq:tubes}, the constraints above, and
+\begin{equation}\label{eq:init}
+\norm{\hat x_t-z_{0\mid t}}_P\le s_{0\mid t},\quad
+(z_{H_p\mid t},R_{H_p\mid t},s_{H_p\mid t})\in\Omega_f.
+\end{equation}
+Here $\Omega_f$ is the augmented terminal set defined in Section~\ref{sec:terminal}.
+The initial nominal center $z_{0\mid t}$ is free. For the selected feasible plan, apply
+\[
+u_{t+\tau}=v_{\tau\mid t}+K\bigl(\hat x_{t+\tau}-z_{\tau\mid t}\bigr),\qquad 0\le\tau<h,
+\]
+and initialize the next prediction with $R_{0\mid t+h}=R_{h\mid t}$. Lemma~\ref{lem:tube} ensures $V_{e,t+h}\le R_{h\mid t}$, so this remains a valid estimation-error bound. Theorem~\ref{thm:mpc} establishes recursive feasibility and constraint satisfaction without requiring optimality. Superscript $*$ denotes optimal plans and the minimum horizon cost in the cost-decrease inequality~\eqref{eq:decrease} of Theorem~\ref{thm:mpc}.
+\subsection{Terminal Ingredients and Recursive Feasibility}\label{sec:terminal}
+\begin{assumption}[Terminal ingredients]\label{ass:terminal}
+There exist a nonempty nominal terminal set $Z_f$ and controller $\kappa_f$ such that $\dot z=f_0(z,\kappa_f(z))$ leaves $Z_f$ invariant. For every $z\in Z_f$, with nominal input $v=\kappa_f(z)$, the tightened state--input constraints~\eqref{eq:tightening} and the certificate-domain conditions in Assumption~\ref{ass:domain} hold at $R=R_{\max}$ and $s=s_{\max}$. For the cost assertion additionally assume $\ell,V_f\ge0$ and
+\begin{equation}\label{eq:terminalcost}
+\nabla V_f(z)f_0(z,\kappa_f(z))\le-\ell(z,\kappa_f(z)).
+\end{equation}
+\end{assumption}
+Then $\Omega_f=Z_f\times\mathcal B$ is invariant under terminal control and the radius dynamics. The terminal set is certified using the largest admissible estimation and tracking radii. Since the smaller error balls are contained in these largest ones, this ensures terminal constraint satisfaction and certificate-domain containment for every $(R,s)\in\mathcal B$, while the predictions along the horizon retain their local, time-varying radii.
+
+\begin{theorem}[Recursive Feasibility and Robust Constraint Satisfaction]\label{thm:mpc}
+Suppose Assumptions~\ref{ass:wellposed}--\ref{ass:terminal} hold and the initial MPC problem is feasible. Applying a feasible plan satisfying~\eqref{eq:init} and initializing $R_{0\mid0}=\bar R_0$ and $R_{0\mid t+h}=R_{h\mid t}$ at subsequent updates gives recursive feasibility and continuous-time robust constraint satisfaction for all disturbances in the assumed sets. If \eqref{eq:terminalcost} holds and the selected feasible plans attain the minimum horizon cost among all feasible plans, then
+\begin{equation}\label{eq:decrease}
+J_{t+h}^*\le J_t^*-\int_0^h\ell(z_{\tau\mid t}^*,v_{\tau\mid t}^*)\,d\tau.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\leavevmode\par\smallskip\noindent\textbf{Part 1: Recursive feasibility.}\par\nobreak\smallskip\noindent
+Suppose the plan $(z_{\tau\mid t},v_{\tau\mid t},R_{\tau\mid t},s_{\tau\mid t})$ is feasible at update $t$. For $0\le\tau\le H_p-h$, define
+\[
+\begin{aligned}
+z^c_{\tau\mid t+h}&=z_{\tau+h\mid t}, &\qquad v^c_{\tau\mid t+h}&=v_{\tau+h\mid t},\\
+R^c_{\tau\mid t+h}&=R_{\tau+h\mid t}, & s^c_{\tau\mid t+h}&=s_{\tau+h\mid t}.
+\end{aligned}
+\]
+Evaluating the shifted-candidate definition at $\tau=0$ gives
+\[
+z^c_{0\mid t+h}=z_{h\mid t},\qquad
+R^c_{0\mid t+h}=R_{h\mid t},\qquad
+s^c_{0\mid t+h}=s_{h\mid t}.
+\]
+The estimation-radius update rule~\eqref{eq:radius-update} sets $R_{0\mid t+h}=R_{h\mid t}$, so the candidate has the required initial radius $R^c_{0\mid t+h}=R_{0\mid t+h}$. Lemma~\ref{lem:tube}, applied over the previous control interval, ensures $V_{e,t+h}\le R_{h\mid t}$ and $\norm{\hat x_{t+h}-z_{h\mid t}}_P\le s_{h\mid t}$.
+Using the shifted initial center and tracking radius therefore yields
+\[
+\norm{\hat x_{t+h}-z^c_{0\mid t+h}}_P
+=\norm{\hat x_{t+h}-z_{h\mid t}}_P
+\le s_{h\mid t}=s^c_{0\mid t+h}.
+\]
+Thus the candidate satisfies the prescribed estimation-radius initialization and the initial tracking bound in~\eqref{eq:init}. On this shifted interval the candidate reproduces the previous feasible trajectory. The coupled nominal and tube dynamics~\eqref{eq:tubes} and prediction constraints have no explicit time dependence. Consequently, the shifted candidate continues to satisfy those dynamics, the tightened constraints~\eqref{eq:tightening}, certificate-domain conditions, and radius bounds.
+
+At $\tau=H_p-h$, the candidate reaches the previous terminal point in $\Omega_f$. Over the remaining $h$ units of time, apply $v^c_{\tau\mid t+h}=\kappa_f(z^c_{\tau\mid t+h})$ and continue the nominal and radius dynamics. Terminal invariance under Assumption~\ref{ass:terminal} and invariance of $\mathcal B$ keep this continuation in $\Omega_f$, where all tightened and domain constraints hold. Its endpoint therefore satisfies the new terminal condition. This constructs a feasible plan at update $t+h$; induction from initial feasibility proves recursive feasibility.
+
+\par\medskip\noindent\textbf{Part 2: Robust constraint satisfaction.}\par\nobreak\smallskip\noindent
+During each applied interval, Lemma~\ref{lem:tube} gives $\norm e_P\le\sqrt{R_{\tau\mid t}}$ and $\norm\delta_P\le s_{\tau\mid t}$. The actual pair satisfies $x_{t+\tau}=z_{\tau\mid t}+\delta+e$ and $u_{t+\tau}=v_{\tau\mid t}+K\delta$, and hence belongs to the set over which~\eqref{eq:tightening} takes its supremum. Consequently,
+\[
+g_j(x_{t+\tau},u_{t+\tau})\le
+\sup_{\norm e_P\le\sqrt{R_{\tau\mid t}},\ \norm\delta_P\le s_{\tau\mid t}}
+g_j(z_{\tau\mid t}+\delta+e,v_{\tau\mid t}+K\delta)\le0.
+\]
+This holds throughout every applied interval and for all admissible disturbances.
+
+\par\medskip\noindent\textbf{Part 3: Optimal-cost decrease.}\par\nobreak\smallskip\noindent
+Now take an optimal plan at update $t$. Let $z_{f,\sigma}$, $0\le\sigma\le h$, be the appended terminal trajectory, with $z_{f,0}=z_{H_p\mid t}^*$ and input $\kappa_f(z_{f,\sigma})$. The shifted candidate has cost
+\[
+\begin{aligned}
+J_{t+h}^{c}
+={}&\int_h^{H_p}\ell(z_{\tau\mid t}^*,v_{\tau\mid t}^*)\,d\tau\\
+&+\int_0^h\ell(z_{f,\sigma},\kappa_f(z_{f,\sigma}))\,d\sigma+V_f(z_{f,h}).
+\end{aligned}
+\]
+Integrating~\eqref{eq:terminalcost} along the terminal continuation gives
+\[
+\int_0^h\ell(z_{f,\sigma},\kappa_f(z_{f,\sigma}))\,d\sigma
++V_f(z_{f,h})\le V_f(z_{H_p\mid t}^*).
+\]
+The terminal-cost decrease therefore covers the accumulated stage cost of the appended interval. Substituting this bound and comparing with~\eqref{eq:cost} yields
+\[
+\begin{aligned}
+J_{t+h}^{c}
+&\le\int_h^{H_p}\ell(z_{\tau\mid t}^*,v_{\tau\mid t}^*)\,d\tau+V_f(z_{H_p\mid t}^*)\\
+&=J_t^*-\int_0^h\ell(z_{\tau\mid t}^*,v_{\tau\mid t}^*)\,d\tau.
+\end{aligned}
+\]
+Since the next optimal cost is no greater than the cost of this feasible candidate, $J_{t+h}^*\le J_{t+h}^{c}$, which establishes~\eqref{eq:decrease}.
+\end{proof}
+\par\medskip\noindent
+The shifted-and-extended candidate provides a feasible fallback. If a suboptimal solver returns a feasible plan whose horizon cost does not exceed the candidate cost, the same argument establishes the cost-decrease inequality for the selected plans.
+
+\par\medskip
+\begin{remark}[Relation to \cite{kohler2021}]
+Our formulation follows the free-center approach in Section IV-B of~\cite{kohler2021}: the optimizer selects the initial nominal center subject to the tracking-error bound. The shifted center $z^c_{0\mid t+h}=z_{h\mid t}$ belongs to the feasible candidate constructed in the proof of Theorem~\ref{thm:mpc}; it is not imposed on the newly optimized plan. The estimation radius is initialized using~\eqref{eq:radius-update}. Section IV-C of~\cite{kohler2021} instead fixes the initial nominal center to the current estimate and establishes recursive feasibility under its corresponding terminal conditions. Here, we retain the free-center architecture and incorporate the general state-dependent forcing from Section~\ref{sec:general}.
+\end{remark}
+The horizon-cost decrease in~\eqref{eq:decrease} bounds the accumulated nominal running cost. By~\eqref{eq:total}, the true-state deviation satisfies
+\[
+\norm{x-x_{\rm ref}}_P\le\norm{z-x_{\rm ref}}_P+\sqrt R+s.
+\]
+Define the applied nominal signal by $z^{\rm app}_{t+\tau}:=z_{\tau\mid t}$ for sampling instants $t$ and $0\le\tau<h$. This signal may jump when the optimizer recenters the nominal state. Consequently, if $z^{\rm app}_t\to x_{\rm ref}$ as physical time tends to infinity, then
+\[
+\limsup_{t\to\infty}\norm{x_{t}-x_{\rm ref}}_P
+\le\sqrt{R_{\max}}+s_{\max},
+\]
+where $t$ denotes continuous time. Nominal convergence is an additional condition here; it is not established by the cost-decrease inequality alone.
+\section{Reusing a Global Observer Certificate}\label{sec:reuse}
+\subsection{Global baseline certificate}\label{sec:baseline}
+For this realization, write $d=E_0w_x$ with $E_0\in\R^{n\times m}$ and $w_x\in\mathcal W(x,u)$. Assume the local component sets satisfy
+\[
+\mathcal W(x,u)\subseteq\cW_0,
+\qquad \cW_0=\{w\in\R^m:|w_j|\le\bar w_j,\ j=1,\ldots,m\},\quad\bar w_j>0.
+\]
+The global box is used only to reuse the existing observer certificate. The general mismatch construction in Section~\ref{sec:general} does not require this geometry.
+\paragraph{LMIs and error inequality.}
+The starting point is the offline robust output-feedback design of Benders et al.~\cite{benders2025}. Let $\epsilon\ge0$ denote the constant estimation-error radius supplied by its global observer certificate, expressed here in the $P$-norm:
+\[
+\norm{x-\hat x}_P\le\epsilon,
+\qquad\text{equivalently}\qquad V_e\le\epsilon^2.
+\]
+This invariant bound holds provided $V_{e,0}\le\epsilon^2$ and the global baseline satisfies the certificate-validity conditions in Assumption~\ref{ass:domain}.
+
+This subsection recovers the constant radius $\epsilon$ from the global certificate; Section~\ref{sec:local-envelope} then constructs the local process-envelope reduction.
+For a vector $d\in\R^n$, introduce the symmetric off-diagonal block
+\begin{equation}
+\mathcal S(d)=\begin{bmatrix}0&d\\d^\top&0\end{bmatrix}.
+\end{equation}
+Recall the pointwise observer Jacobian $A_o=A-LC$ from Section~\ref{sec:direct-output}. The reused global certificate supplies a particular pair $(\lambda,Q_o)$ for the general observer inequality~\eqref{eq:pointwise-allowance}: its decay coefficient is $\lambda>0$, and its allowance is constant,
+\[
+Q_o(x,u)\equiv q_0=\lambda\epsilon^2.
+\]
+Let $W$ and $H$ be symmetric process and noise envelope matrices, respectively. The following observer-certificate LMIs are taken from the ROHMPC implementation accompanying Benders et al.~\cite{benders2025,rohmpc}, specialized to a constant metric and expressed in the present notation. They are sufficient design conditions for $\dot V_e+\lambda V_e\le q_0$:
+\begin{subequations}\label{eq:lmis}
+\begin{align}
+\mathcal S(E_0w)&\preceq W &&\forall w\in\cW_0,\label{eq:baseline-process}\\
+\mathcal S(-LF\eta)&\preceq H &&\forall\eta\in\mathcal N,\label{eq:baseline-noise}\\
+W+H+\begin{bmatrix}XA_o^\top+A_oX+\lambda X&0\\0&-q_0\end{bmatrix}&\preceq0.
+\end{align}
+\end{subequations}
+The last inequality is a condition on the pointwise observer Jacobian $A_o$ defined in Section~\ref{sec:direct-output}. It must hold along the true-to-estimated state segments of Assumption~\ref{ass:domain}.
+
+To see explicitly how these LMIs imply the error bound, first use the global baseline uncertainty $w_x\in\cW_0$, writing $w=w_x$. Using the segment average~\eqref{eq:observer-segment}, the error dynamics are
+\[
+\dot e=\bar A_oe+d_e,\qquad d_e:=E_0w-LF\eta.
+\]
+The affine dynamics LMI remains valid with $A_o$ replaced by $\bar A_o$, by the segment argument in Section~\ref{sec:direct-output}.
+
+Adding the two envelope inequalities and the dynamics LMI cancels $W,H$. Evaluating the resulting quadratic form at $[Pe;1]$ gives
+\begin{equation}\label{eq:global-dissipation}
+\dot V_e\le-\lambda V_e+q_0.
+\end{equation}
+The expanded calculation and equivalent congruence transformation are given in Appendix~\ref{app:observer-certificate}.
+
+\paragraph{Radius propagation.}
+Since $Q_o$ is constant, its supremum over the error cross-section in~\eqref{eq:forcing-supremum} equals $q_0$. Thus the general tube-forcing requirement is satisfied by $q(z,v,R,s)=q_0$, giving the global radius dynamics
+\begin{equation}\label{eq:comparison-global}
+\dot R=-\lambda R+q_0,\qquad R_0\ge V_{e,0},
+\end{equation}
+and scalar comparison gives $V_{e,t}\le R_t$ while the certificate-domain conditions hold. Substituting $q_0=\lambda\epsilon^2$ into~\eqref{eq:general-radius-solution} gives
+\begin{equation}\label{eq:global-solution}
+R_t=\epsilon^2+(R_0-\epsilon^2)e^{-\lambda t}.
+\end{equation}
+At $R_0=\epsilon^2$ it recovers the constant baseline radius. Appendix~\ref{app:observer-certificate} gives the scalar comparison calculation.
+
+\subsection{Local process-envelope reduction}\label{sec:local-envelope}
+The objective is to replace the global observer forcing $q_0$ by a smaller allowance that remains valid for the local process set. Starting from the model $d=E_0w_x$, $w_x\in\mathcal W(x,u)$, we now specialize to a family parameterized by a scalar amplitude:
+\begin{equation}\label{eq:scheduled-set}
+\mathcal W(x,u)=\mathcal W(x)=D(a(x))\cW_0,
+\qquad \beta\le a(x)\le1,\quad 0<\beta<1.
+\end{equation}
+Thus $w_x=D(a(x))w$ for some $w\in\cW_0$. Choose a fixed subset $\mathcal J\subseteq\{1,\ldots,m\}$ identifying the disturbance components assumed to vary with the operating state; the remaining components retain their global bounds. This is a modeling choice, and selecting all components is permitted. Define
+\[
+D(a)=\diag(d_1(a),\ldots,d_m(a)),\qquad
+ d_j(a)=\begin{cases}a,&j\in\mathcal J,\\1,&j\notin\mathcal J.\end{cases}
+\]
+This construction is affine in $a$, has $D(1)=I$, and produces nested sets:
+\begin{equation}\label{eq:set-nesting}
+\beta\le a_1\le a_2\le1
+\quad\Longrightarrow\quad
+E_0D(a_1)\cW_0\subseteq E_0D(a_2)\cW_0.
+\end{equation}
+For a locally Lipschitz amplitude $a(x)$, specializing the physical mismatch bound~\eqref{eq:physical-bound} to this disturbance family gives
+\[
+b(x,u)=\max_{w\in\cW_0}\norm{TE_0D(a(x))w}_2.
+\]
+It is locally Lipschitz because $D$ is affine and $\cW_0$ is compact. The following matrix construction obtains $Q_o$ directly and does not require evaluation of this norm bound.
+The inclusion follows from the centered box bounds $|w_j|\le\bar w_j$: increasing $a$ enlarges the bounds of the selected components while leaving the others fixed. It remains valid after applying $E_0$.
+
+The scalar parameter serves two purposes: affine $D(a)$ makes the vertex quadratics defined before~\eqref{eq:vertex-maximum} convex in $a$, enabling the endpoint chord bound; nested disturbance sets allow an upper bound on $a(x)$ to cover the predicted tube.
+
+A general matrix $D(x)$ can also describe state-dependent uncertainty, but need not have these properties. Its disturbance envelope would require a different bounding argument. Section~\ref{sec:velocity-envelope} specifies the velocity-dependent choice of $a(x)$.
+
+Let $W\in\mathbb S^{n+1}$ satisfy the baseline process-envelope inequality~\eqref{eq:baseline-process}, where $\mathbb S^{n+1}$ denotes the symmetric $(n+1)\times(n+1)$ matrices. Introduce block notation for this envelope matrix:
+\begin{equation}
+W=\begin{bmatrix}Q&h_w\\h_w^\top&c\end{bmatrix},\qquad Q\succ0.
+\end{equation}
+Here $Q\in\mathbb S^n$ is the upper-left block, $h_w\in\R^n$ is the off-diagonal block, and $c\in\R$ is the bottom-right entry. These are fixed blocks of the global baseline envelope matrix $W$; the subscript in $h_w$ does not indicate dependence on the disturbance $w$. The following local construction assumes $Q\succ0$, keeps $Q$ and $h_w$ fixed, and reduces the scalar entry $c$ to accommodate smaller disturbance sets.
+
+Taking the Schur complement with respect to $Q\succ0$ gives
+\begin{equation}\label{eq:schur}
+\mathcal S(E_0D(a)w)\preceq W
+\iff (E_0D(a)w-h_w)^\top Q^{-1}(E_0D(a)w-h_w)\le c.
+\end{equation}
+At $a=1$, the matrix inequality in~\eqref{eq:schur} is the baseline process-envelope inequality~\eqref{eq:baseline-process}.
+The matrix $Q^{-1}$ determines the quadratic weighting, $h_w$ its center, and $c$ the admissible level. The box $\cW_0$ has $2^m$ vertices $w^{(i)}$, obtained by choosing each component as $\pm\bar w_j$. Define
+\[
+\phi(w,a):=(E_0D(a)w-h_w)^\top Q^{-1}(E_0D(a)w-h_w),
+\qquad \phi_i(a):=\phi(w^{(i)},a).
+\]
+Here $\phi_i$ is the expression at the fixed vertex $w^{(i)}$, regarded as a function of the scale $a$. Their pointwise maximum is
+\begin{equation}\label{eq:vertex-maximum}
+g(a)=\max_{i=1,\ldots,2^m}\phi_i(a)
+=\max_{w\in\operatorname{vert}(\cW_0)}\phi(w,a).
+\end{equation}
+For fixed $a$, $\phi(\cdot,a)$ is convex, so its maximum over the box is attained at a vertex:
+$g(a)=\max_{w\in\cW_0}\phi(w,a)$. Affine dependence of $D(a)$ makes each $\phi_i(a)$ convex in $a$; hence their maximum $g$ is convex. Nestedness also gives $g(\beta)\le g(1)$.
+A convex function lies below its endpoint chord. Consequently,
+\begin{equation}\label{eq:chord}
+g(a)\le g(1)-\frac{1-a}{1-\beta}\bigl(g(1)-g(\beta)\bigr).
+\end{equation}
+The convexity calculations, geometric interpretation, and secant-slope comparison are given in Appendix~\ref{app:vertex-convexity}. The following proposition transfers this reduction to the process-envelope entry $c$ and the observer forcing $q_0$ by reducing both by the same amount.
+\begin{proposition}[Local forcing from a fixed certificate]\label{prop:local}
+Suppose the baseline certificate~\eqref{eq:lmis} holds exactly, $Q\succ0$, and the local disturbance sets have the structure~\eqref{eq:scheduled-set}. Choose
+$0\le\Delta\le g(1)-g(\beta)$ and define
+\begin{align}
+\theta(a)&=\frac{1-a}{1-\beta},\\
+W(a)&=\begin{bmatrix}Q&h_w\\h_w^\top&c-\Delta\theta(a)\end{bmatrix},\\
+q(a)&=q_0-\Delta\theta(a).\label{eq:q}
+\end{align}
+For every $a\in[\beta,1]$, the reduced envelope satisfies $\mathcal S(E_0D(a)w)\preceq W(a)$ for all $w\in\cW_0$. Together with the unchanged noise envelope, this gives the derivative bound
+$\dot V_e\le-\lambda V_e+q(a)$.
+\end{proposition}
+\begin{proof}
+\leavevmode\par\smallskip\noindent\textbf{Step 1: Validity of the reduced process envelope.}\par\nobreak\smallskip\noindent
+At $a=1$, $D(1)=I$. The process-envelope inequality~\eqref{eq:baseline-process} of the global baseline certificate, together with the Schur-complement equivalence~\eqref{eq:schur} and the vertex-maximum identity~\eqref{eq:vertex-maximum}, implies
+\[
+c\ge\max_{w\in\cW_0}\phi(w,1)=\max_i\phi_i(1)=g(1).
+\]
+Equation~\eqref{eq:chord} and the choice of $\Delta$ give $g(a)\le c-\Delta\theta(a)$. Applying the Schur-complement equivalence~\eqref{eq:schur} with $c$ replaced by $c-\Delta\theta(a)$ proves the reduced process-envelope inequality. \par\medskip\noindent\textbf{Step 2: Preservation of the observer certificate.}\par\nobreak\smallskip\noindent
+To retain the dynamics certificate, reduce $q_0$ by the same amount as the bottom-right entry of $W$. Indeed, writing $B_o=XA_o^\top+A_oX+\lambda X$ gives
+\[
+W(a)+H+\diag(B_o,-q(a))
+=W+H+\diag(B_o,-q_0)\preceq0.
+\]
+Thus the disturbance envelope can shrink while the dynamics LMI remains identical. Adding the reduced process-envelope inequality and the unchanged noise-envelope inequality~\eqref{eq:baseline-noise}, together with this dynamics inequality, yields $\dot V_e\le-\lambda V_e+q(a)$ by the quadratic-form calculation in Appendix~\ref{app:observer-certificate}.
+\end{proof}
+This is a pointwise realization of~\eqref{eq:pointwise-allowance}: set $Q_o(x,u)=q(a(x))$. The proof is uniform for every $a\in[\beta,1]$ and every $w\in\cW_0$; it does not freeze $a(x)$ along a trajectory. Here $w$ is the baseline disturbance variable, whereas $w_x=D(a(x))w$ belongs to the local set. At $a=1$, $W(a)=W$ and $q(a)=q_0$. For smaller $a$, the chord bound gives a guaranteed process-envelope reduction, which is transferred to the observer forcing without changing the metric or gains. The construction therefore follows the sequence
+\[
+\mathcal W(x)=D(a(x))\cW_0
+\ \longrightarrow\ g(a)\ \longrightarrow\ W(a)\ \longrightarrow\ q(a).
+\]
+Here $\mathcal W(x)$ is a set of admissible disturbance components, $E_0w_x$ is the physical disturbance, $W(a)$ is its auxiliary matrix envelope, and $q(a)$ is the scalar forcing allowance in the estimation-error inequality. For use in MPC, $x$ is unknown. We must next bound $a(x)$ over the predicted error tube so that the same local forcing is valid for every true state represented by that tube. For the positive-forcing formulation in Assumption~\ref{ass:radii}, choose $\Delta$ such that $q_0-\Delta>0$.
+\subsection{Velocity-Dependent Disturbance Bound over the Predicted Tube}\label{sec:velocity-envelope}
+
+Use the velocity selector $S_v$ and conversion factor $c_v$ defined in Section~\ref{sec:velocity-tube}.
+Consider the velocity-dependent amplitude law
+\begin{equation}\label{eq:velocity-amplitude}
+a(x)=\beta+(1-\beta)\frac{\norm{S_vx}_2^2}{v_{\max}^2},\qquad
+\norm{S_vx}_2\le v_{\max}.
+\end{equation}
+The amplitude enters the physical process disturbance through
+\[
+d(x,w)=E_0D(a(x))w,\qquad w\in\cW_0.
+\]
+The matrix $D(a)$ is the component scaling defined in Section~\ref{sec:local-envelope}. Thus a bound on true speed determines an enclosing local process-disturbance set.
+
+Combining the tube bound in Section~\ref{sec:velocity-tube} with the certified domain bound $\norm{S_vx}_2\le v_{\max}$ defines
+\begin{equation}\label{eq:local-speed-bound}
+v_{\rm up}:=\min\{v_{\max},\norm{S_vz}_2+c_v(\sqrt R+s)\}.
+\end{equation}
+Thus $v_{\rm up}$ bounds true speed for every state in the predicted error tube that lies in the certified domain. The cap $v_{\max}$ requires domain containment of the true-state tube; a bound on the nominal speed alone does not establish it.
+
+Since the amplitude law~\eqref{eq:velocity-amplitude} is nondecreasing in speed,
+\begin{equation}\label{eq:local-amplitude-bound}
+a(x)\le a_{\rm up}:=\beta+(1-\beta)(v_{\rm up}/v_{\max})^2.
+\end{equation}
+The set inclusion~\eqref{eq:set-nesting} then gives
+\[
+E_0D(a(x))\cW_0\subseteq E_0D(a_{\rm up})\cW_0.
+\]
+Since $\Delta\ge0$, the allowance $q(a)$ is nondecreasing in $a$. For every state in the predicted tube,
+\[
+Q_o(x,u)=q(a(x))\le q(a_{\rm up}(z,R,s)).
+\]
+Consequently, $\bar Q_o(z,v,R,s)\le q(a_{\rm up}(z,R,s))$ in~\eqref{eq:forcing-supremum}. This is the implementable bound over the tube cross-section, with no additional Lipschitz correction needed. Applying Proposition~\ref{prop:local} yields
+\begin{equation}\label{eq:local-observer-bound}
+\dot V_e\le-\lambda V_e+q(a_{\rm up}),\qquad
+q(z,R,s):=q(a_{\rm up}).
+\end{equation}
+More explicitly, the scalar used in the estimation-radius dynamics is
+\[
+q(z,R,s)=q_0-\Delta\frac{1-a_{\rm up}(z,R,s)}{1-\beta}.
+\]
+The local uncertainty model specifies $a(x)$, while the predicted state and radii determine its enclosing value $a_{\rm up}$. Since $q(a_{\rm up})\le q_0$, the radius comparison in Section~\ref{sec:coupled} gives no larger radii than propagation with the constant baseline forcing $q_0$, for identical nominal signals and initial radii.
+A separate-norm construction can be more conservative because it sums individually maximized contributions and need not recover the original SDP radius at $a=1$. Appendix~\ref{app:separate-norm} gives this comparison using the same model, metric, and gains.
+\section{Numerical Illustration: Falcon Model}
+\subsection{Model and reproduced offline design}
+The example uses the repository \cite{rohmpc} and the saved Falcon design from 10 September 2026. The 12-state model consists of position, attitude, translational velocity, and body angular velocity, with four rotor inputs. The nominal translational drag matrix is zero in this instance. Its Jacobians are therefore independent of translational velocity; this does not restrict the controller to hovering. The velocity domain is $[-2,2]^3$ m/s, giving $v_{\max}=\sqrt{12}$ m/s.
+
+The original 1024-point Jacobian grid varies four rotor inputs, three angles, and three body rates at two endpoints each. Positions and translational velocities are zero at these points. This grid alone does not certify the continuous domain of the remaining nonlinear coordinates.
+
+The reproduced robust-design and terminal-cost SDPs returned \texttt{OPTIMAL}, with objectives 1494.858118 and 38.564610, respectively. The first is a weighted combination of normalized squared tightening coefficients and squared estimation radius, not an optimized contraction rate. The second minimizes the trace of the terminal-cost matrix. Solver success does not ensure useful tightened constraints: the reproduced motor-input half-width was approximately 0.1200, whereas the associated global margin was 0.4619, leaving negative available width. Consequently, this design has not supplied the nonempty terminal set required by Theorem~\ref{thm:mpc}.
+
+\subsection{Prescribed local uncertainty and parameters}\label{sec:falcon-uncertainty}
+For the Falcon state ordering (position, attitude, translational velocity, body angular velocity), the velocity selector and disturbance scaling matrix are
+\[
+\begin{aligned}
+S_v&=\begin{bmatrix}0_{3\times6}&I_3&0_{3\times3}\end{bmatrix},\\
+D(a)&=\diag(I_6,aI_3,I_3).
+\end{aligned}
+\]
+The scaled disturbance components enter the translational acceleration equations.
+Only the centered acceleration disturbance components 7--9 are scaled. The remaining process components, measurement noise, and nominal bias retain their baseline values. We use $\beta=0.25$ and the velocity law in Section~\ref{sec:velocity-envelope}. This is a synthetic uncertainty model, not a new identification or UQ result. The experiment reuses the saved $X,P,L,K,W,H,\lambda$ and solves no new SDP. It evaluates the nested-envelope allowance from Section~\ref{sec:reuse} in the general cascaded dynamics~\eqref{eq:tubes}. The direct $(r,\ell)$ construction and the Young-based allowance~\eqref{eq:young-tube} have not been evaluated numerically here.
+\begin{table}[htbp]\centering
+\caption{Saved certificate and local-envelope parameters (rounded).}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr}\toprule
+Quantity & Value\\\midrule
+Observer decay coefficient $\lambda$ & 0.497029\\
+Original radius $\epsilon$ & 0.07442638619\\
+Global forcing $q_0$ & 0.002753187883\\
+$g(1)$ & 0.00148773\\
+$g(\beta)$ & 0.00104178\\
+$\Delta=0.99[g(1)-g(\beta)]$ & 0.000441487\\
+$q(\beta)$ & 0.0023117\\
+Tracking contraction rate $\rho$ & 1.3\\
+Observer coupling factor $\gamma$ & 6.5\\
+Noise allowance $b_\eta$ & 0.0263274351963\\
+Velocity conversion factor $c_v$ & 3.49394763679\\
+Condition number of $Q$ & 3474.67\\\bottomrule
+\end{tabular}\label{tab:parameters}
+\end{table}
+The factor 0.99 retains a numerical cushion but does not repair an infeasible baseline certificate or provide a rigorous floating-point error bound.
+
+\subsection{Radius propagation experiment}
+A prescribed nominal speed is 0 m/s on $[0,8)$ s, 2.5 m/s on $[8,16)$ s, and 0 m/s on $[16,32]$ s. Initialize $R_{0}=\epsilon^2$, $s_{0}=0$. Both cases use identical metrics, gains, initial bounds, tracking dynamics, and noise; only the local forcing versus $q_0$ changes. The global estimation radius equals $\epsilon$ by \eqref{eq:global-solution}.
+\begin{table}[htbp]\centering
+\caption{Final-time comparison at 32 s; these are bounds, not measured errors.}
+\begin{tabular}{lrr}\toprule
+Quantity & Global & State-dependent\\\midrule
+Estimation radius $r$ & 0.07442638619 & 0.06945456129\\
+Tracking radius $s$ & 0.392384 & 0.367532\\\bottomrule
+\end{tabular}\label{tab:results}
+\end{table}
+The final estimation-radius reduction is $100(1-r_{\rm local}/\epsilon)=6.68019\%$. This is neither a time-average improvement nor a universal performance guarantee. The speed schedule is not a dynamically feasible quadrotor trajectory, and no MPC optimization or closed-loop plant simulation is performed.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.96\linewidth]{falcon_tube_comparison.pdf}
+\caption{Tube-ODE propagation experiment with a prescribed low/high/low nominal-speed profile. The curves are replotted from the saved trajectory data; no closed-loop simulator is used.}\label{fig:tubes}
+\end{figure}
+The earlier separate-norm prototype produced a global equilibrium radius of approximately 0.105718 and a final local radius of 0.0979251, both above the original 0.0744264. These values belong to a different bound construction and do not indicate empirical calibration of the original $\epsilon$. The quadratic-envelope approach restores a baseline-equivalent comparison.
+
+\subsection{Numerical checks and limitations}
+The current experiment checks all 4096 original process vertices, all noise vertices, the 1024 original dynamics points, and all process vertices at 31 scale values. It additionally evaluates 1968 admissible random nonlinear error configurations. Table~\ref{tab:residuals} reports the saved residuals.
+\begin{table}[htbp]\centering
+\caption{Numerical audit; positive matrix residuals are tolerated numerically, not exact certificates.}
+\begin{tabular}{lr}\toprule
+Check & Maximum residual\\\midrule
+Original process-envelope LMI & $+5.50832\,10^{-8}$\\
+Original noise-envelope LMI & $+5.57035\,10^{-8}$\\
+Observer dynamics LMI & $+5.45468\,10^{-8}$\\
+Tracking LMI & $-0.0030671$\\
+Local Schur envelope & $+5.63813\,10^{-8}$\\
+Sampled nonlinear derivative excess & $-0.00229595$\\\bottomrule
+\end{tabular}\label{tab:residuals}
+\end{table}
+The saved feasibility tolerance is $10^{-6}$. Small positive residuals mean feasibility within that numerical tolerance, not exact semidefinite feasibility. The convex-chord argument covers intermediate scales analytically only conditional on exact baseline inequalities. Finite Jacobian and nonlinear samples do not prove the domain-wide inequalities required in Assumption~\ref{ass:domain}. No closed-loop feasibility, safety, or stability claim for Falcon follows from these tests.
+
+\section{Conclusion}
+A general state-dependent physical mismatch bound yields a tube-wide uncertainty allowance. With exact state measurements, the true-state radius has the nominal-mismatch-plus-variation structure of contraction-based state-feedback MPC. With noisy outputs, estimation error additionally affects the possible state/input region and the implemented feedback. The observer allowance provides a second realization through coupled estimation and observer-to-nominal radii; the MPC theorem applies to these cascaded tubes under the stated certificate and terminal assumptions.
+
+For the nested-box realization, the existing observer certificate supplies $Q_o(x,u)=q(a(x))$, and the velocity enclosure yields $q(a_{\rm up})$ without an extra Lipschitz penalty. The saved Falcon illustration demonstrates a smaller local radius for this realization. Continuous-domain and numerical certificate verification, local uncertainty validation, compatible terminal ingredients, and closed-loop evaluation remain outstanding.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{thebibliography}{9}
+\bibitem{kohler2021} J. K\"ohler, M. A. M\"uller, and F. Allg\"ower,
+``Robust output feedback model predictive control using online estimation bounds,''
+arXiv:2105.03427v1, 2021. Section IV, Proposition 2, Assumption 7, and Theorems 4--5.
+\bibitem{dubied2026} M. Dubied, A. Lahr, M. N. Zeilinger, and J. K\"ohler,
+``A robust and adaptive MPC formulation for Gaussian process models,''
+arXiv:2507.02098v3, 2026. Theorem 1 and Appendix A.2. \url{https://arxiv.org/abs/2507.02098}.
+\bibitem{sasfi2023} A. Sasfi, M. N. Zeilinger, and J. K\"ohler,
+``Robust adaptive MPC using control contraction metrics,''
+\emph{Automatica}, vol. 155, article 111169, 2023. Proposition 2 and Appendix A. \url{https://doi.org/10.1016/j.automatica.2023.111169}.
+\bibitem{benders2025} D. Benders, J. K\"ohler, R. Babu\v{s}ka, J. Alonso-Mora, and L. Ferranti,
+``From Data to Safe Mobile Robot Navigation: An Efficient and Modular Robust MPC Design Pipeline,''
+arXiv:2508.07045v1, 2025. \url{https://arxiv.org/abs/2508.07045}.
+\bibitem{rohmpc} D. Benders et al., ROHMPC code repository,
+\url{https://github.com/dbenders1/rohmpc}. Numerical inputs and saved outputs from the local reproduction of 10 September 2026.
+\end{thebibliography}
+\end{minipage}
+
+\clearpage
+\appendix
+\section*{APPENDIX}
+\renewcommand{\thesection}{\Alph{section}}
+\section{State-Feedback and Output-Feedback Propagation}\label{app:general-output}
+\paragraph{State-feedback error inequality.}
+With $p=x-z$ and $u=v+Kp$, subtracting the nominal dynamics gives
+\[
+\dot p=f_0(z+p,v+Kp)-f_0(z,v)+d=\bar A_Kp+d,
+\]
+where integration along the state--input segment yields
+\[
+\bar A_K=\int_0^1\bigl[A(z+\theta p,v+\theta Kp)
++B(z+\theta p,v+\theta Kp)K\bigr]d\theta.
+\]
+The contraction inequality~\eqref{eq:tracking-contraction}, integrated along this segment, implies
+\[
+\bar A_K^\top P+P\bar A_K\preceq-2\rho P.
+\]
+For $p\ne0$, constant $P$, Cauchy--Schwarz, and the physical bound give
+\begin{align*}
+\frac{d}{dt}\norm p_P
+&=\frac{p^\top P\bar A_Kp+p^\top Pd}{\norm p_P}\\
+&\le-\rho\norm p_P+\norm d_P
+\le-\rho\norm p_P+b(x,u).
+\end{align*}
+This proves~\eqref{eq:state-feedback-error}. The same inequality holds almost everywhere on the zero-norm set, by the absolute-continuity argument given in Appendix~\ref{app:tracking-bound}.
+
+\paragraph{State-feedback containment.}
+While $\norm p_P\le\ell$, the definition of~\eqref{eq:b-sf} ensures
+\[
+b(x,u)=b(z+p,v+Kp)\le\bar b_{\rm sf}(z,v,\ell).
+\]
+Subtracting~\eqref{eq:state-feedback-radius} from~\eqref{eq:state-feedback-error} on such an interval gives
+\[
+\frac{d}{dt}(\norm p_P-\ell)\le-\rho(\norm p_P-\ell).
+\]
+Multiplying by $e^{\rho t}$ and integrating yields
+\[
+\norm{p_t}_P-\ell_t
+\le e^{-\rho t}\bigl(\norm{p_0}_P-\ell_0\bigr)\le0.
+\]
+To justify continuation also when the initial difference or a later boundary difference is zero, define the scalar comparison field
+\[
+f_\ell(t,a):=-\rho a+\bar b_{\rm sf}(z_t,v_t,a),\qquad a\ge0.
+\]
+On intervals where the required paths are certified, the actual error satisfies
+$\frac{d}{dt}\norm{p_t}_P\le f_\ell(t,\norm{p_t}_P)$, while
+$\dot\ell_t=f_\ell(t,\ell_t)$. Scaling the fixed unit ball by $aT^{-1}$ parameterizes the error cross-section and shows that the supremum defining $\bar b_{\rm sf}$ is locally Lipschitz in $a$, with uniform local constants on the relevant compact prediction intervals. Scalar comparison therefore preserves $\norm{p_t}_P\le\ell_t$. The domain-containment conditions keep the derivative hypotheses applicable, giving continuation throughout the claimed interval. If the supremum is replaced by a locally Lipschitz upper bound, the propagated radius is a supersolution of the same comparison field, so containment is retained. This also establishes the validity of~\eqref{eq:state-feedback-lip}.
+
+
+\paragraph{Paths and derivative conditions.}
+Using the total tracking error $p$, define the virtual state-feedback input $u_{\rm sf}=v+Kp$. The direct output-feedback construction uses three paths: the nominal-to-true segment $(z+\theta p,v+\theta Kp)$, the input segment $(x,u_{\rm sf}-\theta Ke)$, and the observer segment $(\hat x+\theta e,u)$. Require all of them to lie in the domain where~\eqref{eq:tracking-contraction},~\eqref{eq:observer-contraction-general},~\eqref{eq:input-estimation-factor}, and the physical bound apply. These path inclusions must hold for every $\norm p_P\le\ell$ and $\norm e_P\le r$ represented by a prediction. These are the domain conditions for the direct $(r,\ell)$ construction; the later cascaded $(R,s)$ formulation uses the segments in Assumption~\ref{ass:domain}.
+
+Subtracting nominal dynamics and adding and subtracting $f_0(x,u_{\rm sf})$ gives
+\[
+\dot p=f_0(x,u_{\rm sf})-f_0(z,v)
++f_0(x,u)-f_0(x,u_{\rm sf})+d.
+\]
+The first difference contracts at rate $\rho$. The second satisfies
+\[
+\norm{f_0(x,u)-f_0(x,u_{\rm sf})}_P
+\le\sigma_K\norm e_P
+\]
+by integration of $B$ along the input segment. Similarly, the observer segment and~\eqref{eq:observer-contraction-general} yield
+\begin{align*}
+\frac{d}{dt}\norm e_P&\le-\rho_o\norm e_P+b(x,u)+b_\eta,\\
+\frac{d}{dt}\norm p_P&\le-\rho\norm p_P+b(x,u)+\sigma_K\norm e_P.
+\end{align*}
+The norm estimates hold almost everywhere, with the zero-norm interpretation justified as in Appendix~\ref{app:tracking-bound}. Because $u-v=K(p-e)$, the physical Lipschitz bound gives
+\[
+b(x,u)\le b(z,v)+(L_x+L_u\kappa_P)\norm p_P+L_u\kappa_P\norm e_P.
+\]
+Set $a=\norm e_P$ and $c=\norm p_P$ within this proof. Subtract~\eqref{eq:direct-radii} to obtain
+\[
+\frac{d}{dt}\begin{bmatrix}a-r\\c-\ell\end{bmatrix}
+\le
+\begin{bmatrix}
+-\rho_o+L_u\kappa_P&L_x+L_u\kappa_P\\
+\sigma_K+L_u\kappa_P&-\rho+L_x+L_u\kappa_P
+\end{bmatrix}
+\begin{bmatrix}a-r\\c-\ell\end{bmatrix}.
+\]
+The inequality is componentwise and the off-diagonal entries are nonnegative. The matrix exponential is therefore entrywise nonnegative; variation of constants preserves nonpositive initial error differences. Together with domain containment and continuation, this proves $\norm e_P\le r$ and $\norm{x-z}_P\le\ell$ throughout the interval. The radii remain nonnegative because their vector field is nonnegative on either zero-radius boundary.
+
+\paragraph{Physical bounds to squared-error allowances.}
+The same observer calculation gives
+\[
+\dot V_e\le-2\rho_oV_e+2\sqrt{V_e}\,[b(x,u)+b_\eta].
+\]
+For $0<\alpha<2\rho_o$, the inequality $2ab\le\alpha a^2+b^2/\alpha$ proves~\eqref{eq:young-allowance}. In the cascaded tube, $x=z+\delta+e$ and $u=v+K\delta$, hence
+\[
+b(x,u)\le b(z,v)+L_x\sqrt R+(L_x+L_u\kappa_P)s.
+\]
+Nonnegativity of these bounds proves~\eqref{eq:young-tube}. More generally,~\eqref{eq:forcing-supremum} encloses any valid pointwise $Q_o$. On regions with $R\ge R_{\min}>0$, a locally Lipschitz $Q_o$ on a neighborhood of all represented pairs gives a locally Lipschitz supremum: parameterize $e=\sqrt R T^{-1}a$, $\delta=sT^{-1}c$ over fixed unit balls and use uniform local Lipschitz bounds. A computable locally Lipschitz upper bound may be used instead.
+
+\section{Derivation of the Tracking-Error Bound}\label{app:tracking-bound}
+Recall $\delta=\hat x-z$, $e=x-\hat x$, and $u=v+K\delta$. Subtracting the nominal dynamics from the observer dynamics gives
+\begin{equation}\label{eq:appendix-delta}
+\dot\delta=f_0(\hat x,u)-f_0(z,v)+LCe+LF\eta.
+\end{equation}
+For fixed $z,v,\delta$, parameterize the straight-line state--input segment by
+\[
+x_\theta=z+\theta\delta,\qquad
+u_\theta=v+\theta K\delta,\qquad 0\le\theta\le1.
+\]
+Here $\theta$ parameterizes a segment in state--input space, not time. Its endpoints are $(z,v)$ and $(\hat x,u)$. Using the Jacobians defined in Section~\ref{sec:state-feedback}, integration along this segment yields
+\begin{align}
+f_0(\hat x,u)-f_0(z,v)
+&=\int_0^1\bigl[A(x_\theta,u_\theta)+B(x_\theta,u_\theta)K\bigr]\delta\,d\theta\\
+&=\bar A_K\delta,\qquad
+\bar A_K:=\int_0^1\bigl[A(x_\theta,u_\theta)+B(x_\theta,u_\theta)K\bigr]d\theta.
+\end{align}
+The domain assumptions ensure the contraction inequality holds at every point of this segment. Integrating it and using constant $P$ gives
+\begin{equation}
+\bar A_K^\top P+P\bar A_K\preceq-2\rho P.
+\end{equation}
+Define $d_o:=LCe+LF\eta$. Then \eqref{eq:appendix-delta} becomes $\dot\delta=\bar A_K\delta+d_o$. For $\ell_\delta:=\norm\delta_P=\sqrt{\delta^\top P\delta}>0$,
+\begin{align}
+\dot\ell_\delta
+&=\frac{\delta^\top P\dot\delta}{\ell_\delta}\\
+&=\frac{\delta^\top P\bar A_K\delta}{\ell_\delta}
++\frac{\delta^\top Pd_o}{\ell_\delta}.
+\end{align}
+The contraction contribution satisfies
+\[
+\delta^\top P\bar A_K\delta
+=\frac12\delta^\top(P\bar A_K+\bar A_K^\top P)\delta
+\le-\rho\ell_\delta^2.
+\]
+For the forcing contribution, $T^\top T=P$ and the Cauchy--Schwarz inequality imply
+\[
+\frac{\delta^\top Pd_o}{\ell_\delta}
+=\frac{(T\delta)^\top(Td_o)}{\norm{T\delta}_2}
+\le\norm{Td_o}_2.
+\]
+The triangle inequality and the definitions of $\gamma$ and $b_\eta$ give
+\begin{align}
+\norm{Td_o}_2
+&\le\norm{TLCe}_2+\norm{TLF\eta}_2\\
+&\le\norm{TLC T^{-1}}_2\norm{Te}_2
++\max_{\eta\in\mathcal N}\norm{TLF\eta}_2\\
+&=\gamma\sqrt{V_e}+b_\eta.
+\end{align}
+Combining these estimates establishes
+\begin{equation}
+\frac{d}{dt}\norm\delta_P
+\le-\rho\norm\delta_P+\gamma\sqrt{V_e}+b_\eta,
+\end{equation}
+which is \eqref{eq:tracking-bound}. The calculation involving division by $\ell_\delta$ applies when $\delta\ne0$. Along absolutely continuous trajectories, the norm is absolutely continuous and its derivative is zero almost everywhere on the set where the norm vanishes. Since the forcing bound is nonnegative, the same inequality therefore holds almost everywhere in time, including that zero set.
+
+Finally, $V_e\le R$ gives the comparison dynamics
+\[
+\dot s=-\rho s+\gamma\sqrt R+b_\eta,
+\qquad s_{0}\ge\norm{\delta_{0}}_P.
+\]
+Subtracting this equation from the norm inequality and applying an integrating factor yields
+\[
+\norm{\delta_{t}}_P-s_{t}
+\le e^{-\rho t}\bigl(\norm{\delta_{0}}_P-s_{0}\bigr)\le0,
+\]
+provided the estimation bound and certificate-domain conditions remain valid, as required in the coupled containment argument.
+
+\section{Invariance of the Radius Box}\label{app:radius-box}
+Recall the rectangle $\mathcal B$ and the bounds $q_{\min}\le q\le q_{\max}$ in Assumption~\ref{ass:radii}.
+The coupled radius equations~\eqref{eq:tubes} satisfy the following conditions on the four boundaries of $\mathcal B$:
+\[
+\begin{aligned}
+R=R_{\min}:\quad &\dot R\ge-\lambda R_{\min}+q_{\min}\ge0,\\
+R=R_{\max}:\quad &\dot R\le-\lambda R_{\max}+q_{\max}=0,\\
+s=0:\quad &\dot s=\gamma\sqrt R+b_\eta\ge0,\\
+s=s_{\max}:\quad &\dot s\le-\rho s_{\max}+\gamma\sqrt{R_{\max}}+b_\eta=0.
+\end{aligned}
+\]
+
+Each boundary derivative is inward-pointing or tangent. Under the stated regularity conditions, the box is therefore invariant along admissible nominal trajectories: a radius pair initialized in $\mathcal B$ remains there while the assumptions hold.
+
+\section{Comparison of Radius Bounds under Ordered Forcings}\label{app:radius-comparison}
+Consider the same nominal state and input trajectories $z_t,v_t$, identical initial radius values, and the same metric, gains, and constants $\lambda,\rho,\gamma,b_\eta$. For $i\in\{1,2\}$, let
+\[
+q_{i,t}:=q_i(z_t,v_t,R_{i,t},s_{i,t})
+\]
+be the forcing along the respective radius trajectory, and suppose $q_{1,t}\le q_{2,t}$ throughout the interval. Both propagations must be well-defined and satisfy their domain assumptions.
+
+The squared estimation radii satisfy
+\[
+\dot R_i=-\lambda R_i+q_{i,t},\qquad R_{1,0}=R_{2,0}.
+\]
+Subtracting the equations and multiplying by $e^{\lambda t}$ gives
+\[
+\frac{d}{dt}\bigl[e^{\lambda t}(R_{1,t}-R_{2,t})\bigr]
+=e^{\lambda t}(q_{1,t}-q_{2,t}).
+\]
+Integration yields
+\begin{equation}\label{eq:radius-ordering}
+R_{1,t}-R_{2,t}
+=\int_0^t e^{-\lambda(t-\tau)}(q_{1,\tau}-q_{2,\tau})\,d\tau
+\le0.
+\end{equation}
+The exponential is positive and the forcing difference is nonpositive. This argument allows each forcing to depend on its own radius trajectory; it uses only the assumed ordering of their evaluated values.
+
+The tracking radii satisfy
+\[
+\dot s_i=-\rho s_i+\gamma\sqrt{R_i}+b_\eta,
+\qquad s_{1,0}=s_{2,0}.
+\]
+Subtracting and using the integrating factor $e^{\rho t}$ gives
+\begin{equation}\label{eq:tracking-radius-ordering}
+\begin{aligned}
+s_{1,t}-s_{2,t}
+&=\gamma\int_0^t e^{-\rho(t-\tau)}
+\left(\sqrt{R_{1,\tau}}-\sqrt{R_{2,\tau}}\right)d\tau\\
+&\le0.
+\end{aligned}
+\end{equation}
+Nonnegative radii, $\gamma\ge0$, and~\eqref{eq:radius-ordering} establish the final inequality. The constant global forcing used in Section~\ref{sec:reuse} is a special case, with $q_{2,t}=q_0$.
+
+\section{Velocity Bound over the Error Tube}\label{app:velocity-bound}
+Recall $c_v=\norm{S_vT^{-1}}_2$, $T^\top T=P$, and $x=z+\delta+e$ from Section~\ref{sec:velocity-tube}.
+Using the Cauchy--Schwarz inequality and the induced matrix norm bound, we obtain
+\begin{align*}
+\norm{S_ve}_2
+&=\norm{S_vT^{-1}(Te)}_2\\
+&\le\norm{S_vT^{-1}}_2\norm{Te}_2
+=c_v\norm e_P\le c_v\sqrt R.
+\end{align*}
+The same argument gives $\norm{S_v\delta}_2\le c_v\norm\delta_P\le c_vs$.
+Starting from the state decomposition $x=z+\delta+e$, the triangle inequality gives
+\begin{align*}
+\norm{S_vx}_2
+&=\norm{S_vz+S_v\delta+S_ve}_2\\
+&\le\norm{S_vz}_2+\norm{S_v\delta}_2+\norm{S_ve}_2\\
+&\le\norm{S_vz}_2+c_v(s+\sqrt R).
+\end{align*}
+
+\section{From Observer LMIs to the Error Inequality}\label{app:observer-certificate}
+Use the error dynamics $\dot e=\bar A_oe+d_e$, with $d_e=E_0w-LF\eta$ and $\bar A_o$ defined in~\eqref{eq:observer-segment}. The dynamics LMI is first integrated along that segment, so its pointwise $A_o$ is replaced by $\bar A_o$. The following calculation expands the implication from~\eqref{eq:lmis} to~\eqref{eq:global-dissipation}.
+Rewrite the first two inequalities in \eqref{eq:lmis} as $\mathcal S(E_0w)-W\preceq0$ and $\mathcal S(-LF\eta)-H\preceq0$, and add the third. The auxiliary matrices cancel:
+\[
+\underbrace{\mathcal S(E_0w)-W}_{\preceq0}
++\underbrace{\mathcal S(-LF\eta)-H}_{\preceq0}
++\underbrace{W+H+\diag(X\bar A_o^\top+\bar A_oX+\lambda X,-q_0)}_{\preceq0}
+\preceq0.
+\]
+Since $\mathcal S$ is linear,
+\[
+\mathcal S(E_0w)+\mathcal S(-LF\eta)=\mathcal S(d_e),
+\]
+so the resulting matrix inequality is
+\[
+M:=\begin{bmatrix}
+X\bar A_o^\top+\bar A_oX+\lambda X&d_e\\
+d_e^\top&-q_0
+\end{bmatrix}\preceq0.
+\]
+Negative semidefiniteness means $\xi^\top M\xi\le0$ for every vector $\xi$. Choosing $\xi=[Pe;1]$ and using $PX=XP=I$ and constant $P$ gives
+\begin{align*}
+\begin{bmatrix}Pe\\1\end{bmatrix}^{\!\top}M\begin{bmatrix}Pe\\1\end{bmatrix}
+&=e^\top P(X\bar A_o^\top+\bar A_oX+\lambda X)Pe+2e^\top Pd_e-q_0\\
+&=e^\top(\bar A_o^\top P+P\bar A_o)e+2e^\top Pd_e+\lambda e^\top Pe-q_0\\
+&=\dot V_e+\lambda V_e-q_0\le0.
+\end{align*}
+This establishes the error inequality~\eqref{eq:global-dissipation}.
+Equivalently, define the invertible matrix $G=\diag(P,1)$. The congruence transformation of $M$ by $G$ is
+\begin{equation}\label{eq:observer-congruence}
+G^\top MG=
+\begin{bmatrix}\bar A_o^\top P+P\bar A_o+\lambda P&Pd_e\\d_e^\top P&-q_0\end{bmatrix}\preceq0.
+\end{equation}
+Indeed, $v^\top G^\top MGv=(Gv)^\top M(Gv)\le0$ for every $v$; invertibility makes the two matrix inequalities equivalent. Evaluating the transformed matrix at $[e;1]$ is identical to evaluating $M$ at $[Pe;1]$, because $G[e;1]=[Pe;1]$. These inequalities hold for every admissible $w,\eta$.
+
+
+\paragraph{Scalar comparison and baseline recovery.}
+The radius $R_t$ defines $\mathcal E_t=\{e:e^\top Pe\le R_t\}$. Subtracting~\eqref{eq:comparison-global} from~\eqref{eq:global-dissipation} yields
+\[
+\frac{d}{dt}(V_e-R)\le-\lambda(V_e-R),\qquad
+V_{e,t}-R_t\le e^{-\lambda t}(V_{e,0}-R_0)\le0.
+\]
+Integration of $\dot R=-\lambda R+q_0$, using $q_0=\lambda\epsilon^2$, gives~\eqref{eq:global-solution}. Thus $\sqrt{R_t}$ bounds the estimation error and $R_0=\epsilon^2$ recovers the constant baseline radius.
+
+\section{Vertex Maximum, Convexity, and Chord Bound}\label{app:vertex-convexity}
+Recall $\phi(w,a)$, its vertex values $\phi_i(a)$, and $g(a)$ from Section~\ref{sec:local-envelope}.
+\paragraph{Maximum over the disturbance box.}
+For fixed $a$, the Hessian with respect to $w$ is
+\[
+\nabla_w^2\phi(w,a)=2D(a)^\top E_0^\top Q^{-1}E_0D(a)\succeq0,
+\]
+so $\phi(\cdot,a)$ is convex. Any $w\in\cW_0$ can be written as $w=\sum_i\theta_iw^{(i)}$ with $\theta_i\ge0$ and $\sum_i\theta_i=1$. Therefore,
+\[
+\phi(w,a)\le\sum_i\theta_i\phi(w^{(i)},a)\le\max_i\phi_i(a)=g(a).
+\]
+Since every box point is a convex combination of its vertices and the vertices belong to the box, $g(a)=\max_{w\in\cW_0}\phi(w,a)$. Thus the vertex maximum bounds the entire disturbance box, including its interior.
+
+\paragraph{Convexity in the scheduling amplitude.}
+For a fixed vertex, the affine dependence of $D(a)$ permits the representation
+\[
+E_0D(a)w^{(i)}-h_w=a p_i+r_i,
+\qquad
+\phi_i''(a)=2p_i^\top Q^{-1}p_i\ge0,
+\]
+where $p_i,r_i$ are fixed vectors. Each vertex function is consequently convex in $a$, and their pointwise maximum $g$ is convex as well, although it need not be differentiable where the maximizing vertex changes. Nestedness of $E_0D(a)\cW_0$ also gives $g(\beta)\le g(1)$.
+
+
+\paragraph{Endpoint chord and secant slopes.}
+A convex function lies below the chord joining its endpoint values. Writing
+$a=\frac{1-a}{1-\beta}\beta+\frac{a-\beta}{1-\beta}\,1$ for $a\in[\beta,1]$ yields
+\[
+g(a)\le\frac{1-a}{1-\beta}g(\beta)+\frac{a-\beta}{1-\beta}g(1).
+\]
+This is the chord bound~\eqref{eq:chord}. For $\beta<a<1$, the same inequality can be expressed as a comparison of secant slopes:
+\[
+\frac{g(1)-g(a)}{1-a}\ge\frac{g(1)-g(\beta)}{1-\beta}.
+\]
+The secant ending at $1$ and starting at $a$ has slope at least as large as the secant from $\beta$ to $1$. Hence the chord provides a guaranteed reduction from the global value $g(1)$, without requiring derivatives of $g$.
+
+\section{Comparison with Separate-Norm Disturbance Bounds}\label{app:separate-norm}
+Retaining the model, metric, and gains from Section II and the uncertainty sets from Section~\ref{sec:local-envelope}, consider an alternative estimation-error bound obtained by bounding the process-disturbance and measurement-noise contributions separately. Derivative inequalities for error norms are understood to hold almost everywhere in time. If the disturbance-free observer error satisfies $\frac{d}{dt}\norm e_P\le-\rho_o\norm e_P$ for a contraction rate $\rho_o>0$, a radius bound can be propagated as
+\begin{equation}
+\dot r=-\rho_o r+b_{\rm rest}+a_{\rm up}b_{\rm acc}+b_\eta.
+\end{equation}
+Here $b_{\rm acc}=\max\norm{TE_{\rm acc}w_{\rm acc}}_2$ bounds the unscaled acceleration-disturbance contribution, $b_{\rm rest}$ bounds the remaining process contribution, and $b_\eta=\max_{\eta\in\mathcal N}\norm{TLF\eta}_2$ bounds measurement noise. Each maximum is taken over its corresponding admissible set.
+
+For vector contributions $d_j(\omega_j)$ with $\omega_j\in\Omega_j$, this construction uses
+\[
+\max_{\omega\in\prod_j\Omega_j}\left\|\sum_j d_j(\omega_j)\right\|_P
+\le\sum_j\max_{\omega_j\in\Omega_j}\norm{d_j(\omega_j)}_P.
+\]
+The triangle inequality and separate maximizations discard directional information: the individual largest contributions need not align to attain the sum of their norms. Thus this approach can be more conservative and need not recover the original SDP radius at $a=1$. Proposition~\ref{prop:local} retains the original quadratic certificate and recovers its global baseline at $a=1$.
+
+% Reproducibility appendix hidden in sharing draft; change false to true to restore.
+\iffalse
+\section{Reproducibility and Source Map}
+All paths below are relative to the repository root. The baseline is
+\path{work/offline-sanity-20260910/offline_design.mat}.
+The current script is \path{research/state_dependent_bounds/run_lmi_radius_recovery.m}.
+The reported run is \path{research/state_dependent_bounds/results/lmi_20260910_222354/}, containing \path{run.log}, \path{lmi_radius_result.mat}, \path{lmi_radius_comparison.csv}, and the plotted PNG. The older prototype is \path{run_dynamic_bound_demo.m} in the same research directory. The derivation and conditional theorem were developed in \path{LMI_RADIUS_DERIVATION.md} and \path{CLOSED_LOOP_PROOF_FRAMEWORK.md}.
+
+The upstream offline folder is
+\path{src/catkin_ws/src/mpc/mpc_solver/scripts/include/offline_computations/mpc-sdp/}.
+Its \path{main.m} orchestrates the design;
+\path{compute_Pdelta_Kdelta_cs_co.m} computes the main robust design;
+\path{compute_check_epsilon_RPI_LMIs.m} supplies the observer-envelope inequalities;
+\path{compute_w_o_bar_c.m} computes the observer-induced tracking forcing; and
+\path{compute_P.m} designs the terminal-cost matrix.
+
+To rerun the current experiment, configure MATLAB with CasADi, add the research directory to the path, and call \texttt{run\_lmi\_radius\_recovery}. The existing saved design is required. Reproducing the offline SDPs additionally requires YALMIP and an SDP solver such as MOSEK. Neither the private simulator submodule nor FORCESPRO is required for the reported radius experiment.
+
+
+\fi
+\end{document}

@@ -1,0 +1,1943 @@
+{
+  "schema_version": "1.3",
+  "tool_version": "1.9.0-extension",
+  "report_language": "en",
+  "project": {
+    "id": "6ae4aa36363ea9526d21f3e9",
+    "title": "Output_CCM_Satyam"
+  },
+  "pulled_at": "2026-10-30T16:38:46.273Z",
+  "summary": {
+    "thread_count": 37,
+    "open_count": 37,
+    "resolved_count": 0,
+    "tracked_change_count": 5,
+    "stale_anchor_count": 0,
+    "file_count": 1,
+    "reviewer_count": 1
+  },
+  "threads": {
+    "6ae4af4c967e9c290a000001": {
+      "id": "6ae4af4c967e9c290a000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4af4c181df3a1c368ed83",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "can you remind me why we can do state-dependent error in dynamics\nbut only linear output equations?\njust that i know\nif restriction is not needed; of course nicer if we can do\nh(x), \\eta\\in N(x,u)\nnot sure if it would change much\n\nminimally, remind me why having this simpler makes our live easier",
+          "timestamp": "2026-10-30T14:53:00.518000+00:00",
+          "edited_at": "2026-10-30T14:53:27.034000+00:00"
+        }
+      ]
+    },
+    "6ae4af7bd8e02d1940000001": {
+      "id": "6ae4af7bd8e02d1940000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4af7b181df3a1c368ed95",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "what does that mean? you mean we optimize the initial state?",
+          "timestamp": "2026-10-30T14:53:47.004000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4af845bc83f3a22000001": {
+      "id": "6ae4af845bc83f3a22000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4af843f5c2bd2a29c0345",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "?",
+          "timestamp": "2026-10-30T14:53:56.742000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4af9e4421bb6427000001": {
+      "id": "6ae4af9e4421bb6427000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4af9e181df3a1c368ed9e",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "ok, would like to understand why it's needed\nmaybe it will become clear at end of this document, so far not\n",
+          "timestamp": "2026-10-30T14:54:22.348000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4afab83016c37eb000001": {
+      "id": "6ae4afab83016c37eb000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4afab1c37f494f3cc7322",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "what does it exactly mean\ndo you mean that in the special case of state measurement, your approach reduces/recovers this?\nand which one of the two? I recall they are not equal",
+          "timestamp": "2026-10-30T14:54:35.353000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4afcc61bf40342b000001": {
+      "id": "6ae4afcc61bf40342b000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4afcc1c37f494f3cc7333",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "i guess with this you want to say that D(x,u) is centerd around zero, wlog?",
+          "timestamp": "2026-10-30T14:55:08.827000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4afe16447477f40000001": {
+      "id": "6ae4afe16447477f40000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4afe1978c7c3ccf343ba3",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "is T a cholesky decomposition, please specify\n",
+          "timestamp": "2026-10-30T14:55:29.153000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b002080e7168f5000001": {
+      "id": "6ae4b002080e7168f5000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b002181df3a1c368edc2",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "not mathematically specified\nwhat is the domain\nwhich neighborhood\n\neither just assume it's lipschitz\nor be precise where\n",
+          "timestamp": "2026-10-30T14:56:02.124000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b01fcd8b955e49000001": {
+      "id": "6ae4b01fcd8b955e49000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b01f7cfd3d5f2c6d2e7e",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "agree, not sure why this is highlighted here\n",
+          "timestamp": "2026-10-30T14:56:31.641000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b028d09630238d000001": {
+      "id": "6ae4b028d09630238d000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b028978c7c3ccf343bbd",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "uncommon wording\nyou mean that the disturbance is independent of the input?\nor only state-dependent",
+          "timestamp": "2026-10-30T14:56:40.328000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b0396b2b9d3626000001": {
+      "id": "6ae4b0396b2b9d3626000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b0393f5c2bd2a29c037c",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "for s we directly introduce non-squared\nwhy not same for r, why even introduce the squared quantity first?",
+          "timestamp": "2026-10-30T14:56:57.670000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b0565e9597582e000001": {
+      "id": "6ae4b0565e9597582e000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b056978c7c3ccf343bd7",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "I would prefer not to use p as a notation\nanything else, epsilon?\n(p is often position)",
+          "timestamp": "2026-10-30T14:57:26.954000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b06f8b6856491c000001": {
+      "id": "6ae4b06f8b6856491c000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b06f181df3a1c368ede5",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "fair enough\nbuy i feel like this should be an equation to avoid errors",
+          "timestamp": "2026-10-30T14:57:51.903000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b07e0ab17a35e0000001": {
+      "id": "6ae4b07e0ab17a35e0000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b07e33f7b9bf94129084",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "put reference of equations here",
+          "timestamp": "2026-10-30T14:58:06.349000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b0bdedae0c5cef000001": {
+      "id": "6ae4b0bdedae0c5cef000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b0bd978c7c3ccf343c03",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "this is correct;\nfor later implementation\nIt's better if we define a constant for this\nand we can directly compute this constant tightly;\ndepending on b(x,u)\nso this is correct; but if we have b, directly computing lipschitz of\nb(x,Kx+v) w.r.t. x is equal or better",
+          "timestamp": "2026-10-30T14:59:09.472000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b0cbf557ce334d000001": {
+      "id": "6ae4b0cbf557ce334d000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b0cc181df3a1c368ee03",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "first didn't get what this entnece measn\nyou are just saying that (III.4) provides an upper bound based on Lipschitz?\nthis is easier to follow if you reference the relevant equations",
+          "timestamp": "2026-10-30T14:59:24.098000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b0e062469439e1000001": {
+      "id": "6ae4b0e062469439e1000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b0e0978c7c3ccf343c0a",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "initial condition was stated twice",
+          "timestamp": "2026-10-30T14:59:44.086000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b12ad339655b83000001": {
+      "id": "6ae4b12ad339655b83000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b12a1c37f494f3cc73b8",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "it feels correct;\nbut it's hard to see\n\ncan you reshuffle the equations so that it's one chain\n\nso, start with\n\nd/dt(|p|-\\ell)\\leq\n\nuse \\stackrel{\\eqref{}} to highlight which equations you plug in\n\nI think the broad logic is correct, but i would have expected that rho is replaced by rho-L\nso please double check and write it as one longer chain of equations where you referenec equation you use",
+          "timestamp": "2026-10-30T15:00:58.119000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b14034e9f7482f000001": {
+      "id": "6ae4b14034e9f7482f000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b1407cfd3d5f2c6d2ecc",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "i feel like this explanation should have already been used in derivation above\n",
+          "timestamp": "2026-10-30T15:01:20.348000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b6ea118757440e000001": {
+      "id": "6ae4b6ea118757440e000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b6ea7cfd3d5f2c6d30b9",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "?",
+          "timestamp": "2026-10-30T15:25:30.655000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b7685086914aa2000001": {
+      "id": "6ae4b7685086914aa2000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 1,
+      "messages": [
+        {
+          "id": "6ae4b76933f7b9bf94129305",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "the way it is written is a bit dangerous; and makes it hard to double check what holds\nyou write theta, but you mean different thetas for all 3\nor i guess in reality, two thetas would be enough\nx-z and \\hat{x}-x, and all can be written as a combiantion of them?\n\nThis needs to be carefully re-considered in the end\n\nSasfi et al. has a proof that the segment lies in the domain\n\ni expect the proof also holds in some variation here, but we would have to write it down somehwere",
+          "timestamp": "2026-10-30T15:27:37.020000+00:00",
+          "edited_at": null
+        },
+        {
+          "id": "6ae4b78e3f5c2bd2a29c05ee",
+          "role": "reply",
+          "reply_index": 0,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "So, the inclusion hold for all\nin the ball, where also the tightened constraints on nominal hold (which we enforce in MPC)",
+          "timestamp": "2026-10-30T15:28:14.238000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b8181d6ff86d24000001": {
+      "id": "6ae4b8181d6ff86d24000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b818076c6537f0d0497a",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "please reference somewhere here the equation on sigma_K",
+          "timestamp": "2026-10-30T15:30:32.854000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b86a65ed1361c6000001": {
+      "id": "6ae4b86a65ed1361c6000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4b86a181df3a1c368f092",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "why not just setting it equal?",
+          "timestamp": "2026-10-30T15:31:54.549000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4b9d37ebd956b4d000001": {
+      "id": "6ae4b9d37ebd956b4d000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 1,
+      "messages": [
+        {
+          "id": "6ae4b9d37cfd3d5f2c6d31ae",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "true, i think we call it a \n\"Metzler matrix\" ",
+          "timestamp": "2026-10-30T15:37:55.944000+00:00",
+          "edited_at": null
+        },
+        {
+          "id": "6ae4ba121c37f494f3cc7690",
+          "role": "reply",
+          "reply_index": 0,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "in general, the claim is true\nI think a good reference for this is a book on \"positive systems\", (i.e, dynamics where the state variables should be non-negative)",
+          "timestamp": "2026-10-30T15:38:58.306000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4ba6aefcb02214e000001": {
+      "id": "6ae4ba6aefcb02214e000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4ba6a7cfd3d5f2c6d31de",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "?",
+          "timestamp": "2026-10-30T15:40:26.564000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4ba9a8798864f44000001": {
+      "id": "6ae4ba9a8798864f44000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4ba9a7cfd3d5f2c6d31e9",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "there is not uncertainty in the applied input\nthere is a different between the applied input and the ideal state-feedback input",
+          "timestamp": "2026-10-30T15:41:14.113000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4bae2cae6a60701000001": {
+      "id": "6ae4bae2cae6a60701000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4bae27cfd3d5f2c6d31fa",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "not concrete enough for me to understand what you mean",
+          "timestamp": "2026-10-30T15:42:26.683000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4bb17843a8c3730000001": {
+      "id": "6ae4bb17843a8c3730000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4bb17076c6537f0d04a70",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "let's try to find a different workd; i think you mean the bound on the model mismatch?",
+          "timestamp": "2026-10-30T15:43:19.635000+00:00",
+          "edited_at": "2026-10-30T15:47:54.853000+00:00"
+        }
+      ]
+    },
+    "6ae4bce9c4d4f35dd4000001": {
+      "id": "6ae4bce9c4d4f35dd4000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4bce93f5c2bd2a29c0788",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "I don't know why you state this\nwhat can i do with that? why restate the ODE as an integral?",
+          "timestamp": "2026-10-30T15:51:05.594000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4bcfc2d884333b2000001": {
+      "id": "6ae4bcfc2d884333b2000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4bcfc33f7b9bf941294c1",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "please refernece na equation, otherwise not clear",
+          "timestamp": "2026-10-30T15:51:24.515000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4bdaf99a8eb6d46000001": {
+      "id": "6ae4bdaf99a8eb6d46000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4bdaf33f7b9bf941294f7",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "?",
+          "timestamp": "2026-10-30T15:54:23.117000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4be77c89c7e73e1000001": {
+      "id": "6ae4be77c89c7e73e1000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4be7833f7b9bf94129529",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "? cancel in what way\n",
+          "timestamp": "2026-10-30T15:57:44.009000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4bf04ad931a7f32000001": {
+      "id": "6ae4bf04ad931a7f32000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4bf041c37f494f3cc7829",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "look at your dnyamics\nyou have\n(z,s,R)\n--> invariance should be on a set for this state, not just z",
+          "timestamp": "2026-10-30T16:00:04.740000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4bfca67f2227b8b000001": {
+      "id": "6ae4bfca67f2227b8b000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4bfca3f5c2bd2a29c0875",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "considering related work\nthe fact that we have two tubes\nOne we can \"re-set\" with measurement, one we cannot since we don't measure x-\\hat{x}\nis a bit related also to this\n\ntake a look once; maybe we discuss somehow (there we have two tubes because of reduced-order model isntead of measurement noise)\nhttps://arxiv.org/pdf/2610.19250\n",
+          "timestamp": "2026-10-30T16:03:22.947000+00:00",
+          "edited_at": "2026-10-30T16:03:29.577000+00:00"
+        }
+      ]
+    },
+    "6ae4bffe17f63c3246000001": {
+      "id": "6ae4bffe17f63c3246000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4bffe3f5c2bd2a29c087e",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "did we define this?\nalso, there is a stronger result\nlike a stationary R,s\nwhich follows from simulating (s,R) with (z=x_ref)",
+          "timestamp": "2026-10-30T16:04:14.230000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4c1f44e1f7a1a1c000001": {
+      "id": "6ae4c1f44e1f7a1a1c000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4c1f433f7b9bf9412960d",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "looks ok, would be a bit more convincing if the state-dependent part is larger\ni.e., i see the difference, but the difference is like 5% up to\n\nfo rother mechanical problems, most of the model error is state dependent\ne.g., a drone that is hovering has almost no error while a fast racing drone with high forces and angles tends to have large errors experimentally\n",
+          "timestamp": "2026-10-30T16:12:36.802000+00:00",
+          "edited_at": null
+        }
+      ]
+    },
+    "6ae4c26eb0e3f015f1000001": {
+      "id": "6ae4c26eb0e3f015f1000001",
+      "resolved": false,
+      "resolved_at": null,
+      "resolved_by": null,
+      "reply_count": 0,
+      "messages": [
+        {
+          "id": "6ae4c26e181df3a1c368f37d",
+          "role": "comment",
+          "reply_index": null,
+          "user": {
+            "id": "5c6c517bfd19f402fe03b365",
+            "name": "Johannes Kohler",
+            "email": "johannes.koehler.stuttgart@gmail.com"
+          },
+          "content": "I think we need somewhere in the appendix once the argument why all the segments we consider lie in the domain/constraints under appropriate conditions enforced in the MPC.\nSo, this relates to Assumption 2, where we can ideally show that under the MPC constraints, these sets are subsets of the domain; and hence it suffices to enforce conditions on the domain; but this Is\n\ncompare Sasfi propositon 5",
+          "timestamp": "2026-10-30T16:14:38.759000+00:00",
+          "edited_at": "2026-10-30T16:15:02.093000+00:00"
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "pathname": "main.tex",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "comment_count": 37,
+      "change_count": 5,
+      "comment_short_ids": [
+        "C001",
+        "C002",
+        "C003",
+        "C004",
+        "C005",
+        "C006",
+        "C007",
+        "C008",
+        "C009",
+        "C010",
+        "C011",
+        "C012",
+        "C013",
+        "C014",
+        "C015",
+        "C016",
+        "C017",
+        "C018",
+        "C019",
+        "C020",
+        "C021",
+        "C022",
+        "C023",
+        "C024",
+        "C025",
+        "C026",
+        "C027",
+        "C028",
+        "C029",
+        "C030",
+        "C031",
+        "C032",
+        "C033",
+        "C034",
+        "C035",
+        "C036",
+        "C037"
+      ],
+      "change_short_ids": [
+        "T001",
+        "T002",
+        "T003",
+        "T004",
+        "T005"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "short_id": "C001",
+      "thread_id": "6ae4af7bd8e02d1940000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 40,
+      "col": 441,
+      "offset": 3039,
+      "nearest_heading": "Introduction",
+      "enclosing_float": null,
+      "anchored_text": "ree-cente",
+      "stale": false,
+      "created_at": "2026-10-30T14:53:47.004000+00:00",
+      "last_activity_at": "2026-10-30T14:53:47.004000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 40,
+        "before": "tracking radii in an MPC formulation with recursive feasibility and robust constraint satisfaction under the stated assumptions. This construction follows the f",
+        "anchor": "ree-cente",
+        "after": "r architecture of K\\\"ohler et al.~\\cite{kohler2021}; joint nominal and tube prediction and the shifted-candidate argument are established ingredients of that fr",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C002",
+      "thread_id": "6ae4af845bc83f3a22000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 40,
+      "col": 678,
+      "offset": 3276,
+      "nearest_heading": "Introduction",
+      "enclosing_float": null,
+      "anchored_text": "allowance",
+      "stale": false,
+      "created_at": "2026-10-30T14:53:56.742000+00:00",
+      "last_activity_at": "2026-10-30T14:53:56.742000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 40,
+        "before": "nd tube prediction and the shifted-candidate argument are established ingredients of that framework. Section~\\ref{sec:reuse} then supplies a tractable observer",
+        "anchor": "allowance",
+        "after": "using the offline certificate of Benders et al.~\\cite{benders2025,rohmpc}. The nested disturbance family and scalar amplitude are needed only for this realizat",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C003",
+      "thread_id": "6ae4af9e4421bb6427000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 40,
+      "col": 797,
+      "offset": 3395,
+      "nearest_heading": "Introduction",
+      "enclosing_float": null,
+      "anchored_text": "scalar amplitude are needed only for this realization.",
+      "stale": false,
+      "created_at": "2026-10-30T14:54:22.348000+00:00",
+      "last_activity_at": "2026-10-30T14:54:22.348000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 40,
+        "before": "euse} then supplies a tractable observer allowance using the offline certificate of Benders et al.~\\cite{benders2025,rohmpc}. The nested disturbance family and",
+        "anchor": "scalar amplitude are needed only for this realization.",
+        "after": "The state-feedback comparison follows the mismatch-bounding principle in Dubied et al.~\\cite{dubied2026}, Theorem 1 and Appendix A.2, and Sasfi et al.~\\cite{s",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C004",
+      "thread_id": "6ae4afab83016c37eb000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 42,
+      "col": 30,
+      "offset": 3481,
+      "nearest_heading": "Introduction",
+      "enclosing_float": null,
+      "anchored_text": "follows the mismatch-bounding principle ",
+      "stale": false,
+      "created_at": "2026-10-30T14:54:35.353000+00:00",
+      "last_activity_at": "2026-10-30T14:54:35.353000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 42,
+        "before": "nders et al.~\\cite{benders2025,rohmpc}. The nested disturbance family and scalar amplitude are needed only for this realization. The state-feedback comparison",
+        "anchor": "follows the mismatch-bounding principle",
+        "after": "in Dubied et al.~\\cite{dubied2026}, Theorem 1 and Appendix A.2, and Sasfi et al.~\\cite{sasfi2023}, Proposition 2 and Appendix A. We use a constant metric and fi",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C005",
+      "thread_id": "6ae4af4c967e9c290a000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 50,
+      "col": 0,
+      "offset": 4033,
+      "nearest_heading": "Preliminaries > Plant, observer, and nominal prediction",
+      "enclosing_float": null,
+      "anchored_text": "y &= Cx+F\\eta, &\\eta&\\in\\mathcal N,\\\\\n",
+      "stale": false,
+      "created_at": "2026-10-30T14:53:00.518000+00:00",
+      "last_activity_at": "2026-10-30T14:53:00.518000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 50,
+        "before": "section{Plant, observer, and nominal prediction} Consider \\begin{subequations}\\label{eq:system} \\begin{align} \\dot x &= f_0(x,u)+d, & d&\\in\\mathcal D_w(x,u),\\\\",
+        "anchor": "y &= Cx+F\\eta, &\\eta&\\in\\mathcal N,\\\\",
+        "after": "\\dot{\\hat x}&=f_0(\\hat x,u)+L(y-C\\hat x),\\\\ \\dot z&=f_0(z,v), & u&=v+K(\\hat x-z). \\end{align} \\end{subequations} Here $x,\\hat x,z\\in\\R^n$ and $u,v\\in\\R^{n_u}$;",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C006",
+      "thread_id": "6ae4afcc61bf40342b000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 55,
+      "col": 312,
+      "offset": 4496,
+      "nearest_heading": "Preliminaries > Plant, observer, and nominal prediction",
+      "enclosing_float": null,
+      "anchored_text": " any identified constant bias",
+      "stale": false,
+      "created_at": "2026-10-30T14:55:08.827000+00:00",
+      "last_activity_at": "2026-10-30T14:55:08.827000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 55,
+        "before": "_w(x,u)\\subset\\R^n$. Measurement noise belongs to a fixed, nonempty compact set $\\mathcal N$, and $L$ is a fixed observer gain. The nominal model $f_0$ includes",
+        "anchor": "any identified constant bias",
+        "after": ". We use a shared constant metric $P=P_\\delta\\succ0$ for the estimation error $e=x-\\hat x$ and the tracking error $\\delta=\\hat x-z$, with $X=P^{-1}$ and $T^\\top",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C007",
+      "thread_id": "6ae4afe16447477f40000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 55,
+      "col": 495,
+      "offset": 4679,
+      "nearest_heading": "Preliminaries > Plant, observer, and nominal prediction",
+      "enclosing_float": null,
+      "anchored_text": "T",
+      "stale": false,
+      "created_at": "2026-10-30T14:55:29.153000+00:00",
+      "last_activity_at": "2026-10-30T14:55:29.153000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 55,
+        "before": "t bias. We use a shared constant metric $P=P_\\delta\\succ0$ for the estimation error $e=x-\\hat x$ and the tracking error $\\delta=\\hat x-z$, with $X=P^{-1}$ and $",
+        "anchor": "T",
+        "after": "^\\top T=P$; in particular, $\\dot P=\\dot X=0$. Its induced norm satisfies $\\norm e_P=\\sqrt{e^\\top Pe}$; the same definition applies to the other error vectors. O",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C008",
+      "thread_id": "6ae4b002080e7168f5000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 59,
+      "col": 80,
+      "offset": 5103,
+      "nearest_heading": "Preliminaries > Plant, observer, and nominal prediction",
+      "enclosing_float": null,
+      "anchored_text": "eighborhood of the domai",
+      "stale": false,
+      "created_at": "2026-10-30T14:56:02.124000+00:00",
+      "last_activity_at": "2026-10-30T14:56:02.124000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 59,
+        "before": "hysical-bound} \\norm d_P\\le b(x,u),\\qquad d\\in\\mathcal D_w(x,u), \\end{equation} The envelope $b(x,u)$ is assumed locally Lipschitz in the state and input on a n",
+        "anchor": "eighborhood of the domai",
+        "after": "n; individual admissible disturbance realizations $d(t)$ need not be differentiable in time. When explicit Lipschitz enclosures are used, choose $L_x,L_u\\ge0$ s",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C009",
+      "thread_id": "6ae4b01fcd8b955e49000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 59,
+      "col": 161,
+      "offset": 5184,
+      "nearest_heading": "Preliminaries > Plant, observer, and nominal prediction",
+      "enclosing_float": null,
+      "anchored_text": "need not be differentiable in time",
+      "stale": false,
+      "created_at": "2026-10-30T14:56:31.641000+00:00",
+      "last_activity_at": "2026-10-30T14:56:31.641000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 59,
+        "before": "he envelope $b(x,u)$ is assumed locally Lipschitz in the state and input on a neighborhood of the domain; individual admissible disturbance realizations $d(t)$",
+        "anchor": "need not be differentiable in time",
+        "after": ". When explicit Lipschitz enclosures are used, choose $L_x,L_u\\ge0$ such that, for all relevant pairs, \\begin{equation}\\label{eq:b-lipschitz} |b(x,u)-b(z,v)|\\le",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C010",
+      "thread_id": "6ae4b028d09630238d000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 63,
+      "col": 0,
+      "offset": 5427,
+      "nearest_heading": "Preliminaries > Plant, observer, and nominal prediction",
+      "enclosing_float": null,
+      "anchored_text": "State-only uncertainty",
+      "stale": false,
+      "created_at": "2026-10-30T14:56:40.328000+00:00",
+      "last_activity_at": "2026-10-30T14:56:40.328000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 63,
+        "before": "oose $L_x,L_u\\ge0$ such that, for all relevant pairs, \\begin{equation}\\label{eq:b-lipschitz} |b(x,u)-b(z,v)|\\le L_x\\norm{x-z}_P+L_u\\norm{u-v}_2. \\end{equation}",
+        "anchor": "State-only uncertainty",
+        "after": "is obtained by omitting the input dependence. In Section~\\ref{sec:reuse}, $\\mathcal D_w(x,u)=E_0\\mathcal W(x,u)$ is specialized to nested disturbance boxes. De",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C011",
+      "thread_id": "6ae4b0565e9597582e000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 67,
+      "col": 39,
+      "offset": 5687,
+      "nearest_heading": "Preliminaries > Plant, observer, and nominal prediction",
+      "enclosing_float": null,
+      "anchored_text": "p",
+      "stale": false,
+      "created_at": "2026-10-30T14:57:26.954000+00:00",
+      "last_activity_at": "2026-10-30T14:57:26.954000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 67,
+        "before": "athcal D_w(x,u)=E_0\\mathcal W(x,u)$ is specialized to nested disturbance boxes. Define \\begin{equation} \\begin{gathered} e=x-\\hat x,\\quad \\delta=\\hat x-z,\\quad",
+        "anchor": "p",
+        "after": "=x-z=e+\\delta,\\\\ V_e=e^\\top Pe,\\qquad V_e\\le R,\\qquad \\norm{\\delta}_P\\le s. \\end{gathered} \\end{equation} $R$ bounds the squared estimation error $V_e$, and $r=",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C012",
+      "thread_id": "6ae4b0396b2b9d3626000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 68,
+      "col": 0,
+      "offset": 5705,
+      "nearest_heading": "Preliminaries > Plant, observer, and nominal prediction",
+      "enclosing_float": null,
+      "anchored_text": "V_e=e^\\top Pe,\\qquad V_e\\le R,\\qquad \\norm{\\delta}_P\\le s.\n\\end{gathered}\n\\end{equation}\n$R$ bounds the squared estimation error $V_e$, and $r=\\sqrt R$ is the corresponding estimation-error radius bound",
+      "stale": false,
+      "created_at": "2026-10-30T14:56:57.670000+00:00",
+      "last_activity_at": "2026-10-30T14:56:57.670000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 68,
+        "before": "0\\mathcal W(x,u)$ is specialized to nested disturbance boxes. Define \\begin{equation} \\begin{gathered} e=x-\\hat x,\\quad \\delta=\\hat x-z,\\quad p=x-z=e+\\delta,\\\\",
+        "anchor": "V_e=e^\\top Pe,\\qquad V_e\\le R,\\qquad \\norm{\\delta}_P\\le s. \\end{gathered} \\end{equation} $R$ bounds the squared estimation error $V_e$, and $r=\\sqrt R$ is the corresponding estimation-error radius bound",
+        "after": ". We call $p$ the true-to-nominal, or total, tracking error. The symbol $P$ is distinct from a terminal-cost matrix. Since $p=e+\\delta$, \\begin{equation}\\label{",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C013",
+      "thread_id": "6ae4b06f8b6856491c000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 85,
+      "col": 638,
+      "offset": 7207,
+      "nearest_heading": "Preliminaries > Time and prediction notation",
+      "enclosing_float": null,
+      "anchored_text": "he symbol $\\bar R_0$ denotes the externally supplied initial squared estimation-error bound. ",
+      "stale": false,
+      "created_at": "2026-10-30T14:57:51.903000+00:00",
+      "last_activity_at": "2026-10-30T14:57:51.903000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 85,
+        "before": "ferentiation with respect to physical time for actual signals and with respect to $\\tau$, holding $t$ fixed, for predictions. The next update occurs at $t+h$. T",
+        "anchor": "he symbol $\\bar R_0$ denotes the externally supplied initial squared estimation-error bound.",
+        "after": "Time subscripts are omitted in pointwise derivations when no time dependence needs to be displayed. Parentheses denote function evaluation, such as $f_0(x_t,u_t",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C014",
+      "thread_id": "6ae4b07e0ab17a35e0000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 88,
+      "col": 204,
+      "offset": 7767,
+      "nearest_heading": "Preliminaries > Well-posedness",
+      "enclosing_float": null,
+      "anchored_text": "dynamics",
+      "stale": false,
+      "created_at": "2026-10-30T14:58:06.349000+00:00",
+      "last_activity_at": "2026-10-30T14:58:06.349000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 88,
+        "before": "erentiable in state and input. Given initial states and admissible locally bounded measurable disturbance and control signals, the plant, observer, and nominal",
+        "anchor": "dynamics",
+        "after": "admit unique absolutely continuous solutions over the intervals considered. \\end{assumption} This assumption ensures that the state trajectories used in the er",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C015",
+      "thread_id": "6ae4b0bdedae0c5cef000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 109,
+      "col": 12,
+      "offset": 9173,
+      "nearest_heading": "General State-Dependent Tube Bounds > State feedback and the reference construction",
+      "enclosing_float": null,
+      "anchored_text": "(L_x+L_u\\kappa_P",
+      "stale": false,
+      "created_at": "2026-10-30T14:59:09.472000+00:00",
+      "last_activity_at": "2026-10-30T14:59:09.472000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 109,
+        "before": "r a tube cross-section by \\begin{align} \\bar b_{\\rm sf}(z,v,\\ell) &:=\\sup_{\\norm p_P\\le\\ell}b(z+p,v+Kp),\\label{eq:b-sf}\\\\ \\bar b_{\\rm sf}(z,v,\\ell) &\\le b(z,v)+",
+        "anchor": "(L_x+L_u\\kappa_P",
+        "after": ")\\ell.\\label{eq:b-sf-lip} \\end{align} In the supremum, $p$ ranges over all possible total tracking errors with $\\norm p_P\\le\\ell$. All represented state--input",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C016",
+      "thread_id": "6ae4b0cbf557ce334d000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 111,
+      "col": 281,
+      "offset": 9508,
+      "nearest_heading": "General State-Dependent Tube Bounds > State feedback and the reference construction",
+      "enclosing_float": null,
+      "anchored_text": " It may be replaced by a locally Lipschitz function that upper-bounds it for every admissible $(z,v,\\ell)$. ",
+      "stale": false,
+      "created_at": "2026-10-30T14:59:24.098000+00:00",
+      "last_activity_at": "2026-10-30T14:59:24.098000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 111,
+        "before": "pairs and their nominal-to-state segments must lie in $\\cD$. The supremum bounds the mismatch throughout the tube cross-section at the current prediction time.",
+        "anchor": "It may be replaced by a locally Lipschitz function that upper-bounds it for every admissible $(z,v,\\ell)$.",
+        "after": "Propagating \\begin{equation}\\label{eq:state-feedback-radius} \\dot\\ell=-\\rho\\ell+\\bar b_{\\rm sf}(z,v,\\ell), \\end{equation} preserves state-feedback tube containm",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C017",
+      "thread_id": "6ae4b0e062469439e1000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 113,
+      "col": 44,
+      "offset": 9721,
+      "nearest_heading": "General State-Dependent Tube Bounds > State feedback and the reference construction",
+      "enclosing_float": null,
+      "anchored_text": ",",
+      "stale": false,
+      "created_at": "2026-10-30T14:59:44.086000+00:00",
+      "last_activity_at": "2026-10-30T14:59:44.086000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 113,
+        "before": "hat upper-bounds it for every admissible $(z,v,\\ell)$. Propagating \\begin{equation}\\label{eq:state-feedback-radius} \\dot\\ell=-\\rho\\ell+\\bar b_{\\rm sf}(z,v,\\ell)",
+        "anchor": ",",
+        "after": "\\end{equation} preserves state-feedback tube containment: \\[ \\norm{p_0}_P\\le\\ell_0\\quad\\Longrightarrow\\quad\\norm{p_t}_P\\le\\ell_t \\] throughout any interval on",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C018",
+      "thread_id": "6ae4b86a65ed1361c6000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 140,
+      "col": 62,
+      "offset": 11715,
+      "nearest_heading": "General State-Dependent Tube Bounds > Noisy outputs and a true-state tube",
+      "enclosing_float": null,
+      "anchored_text": "choose a finite",
+      "stale": false,
+      "created_at": "2026-10-30T15:31:54.549000+00:00",
+      "last_activity_at": "2026-10-30T15:31:54.549000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 140,
+        "before": "or $\\bar A_o$. This segment-average argument also applies to an affine observer-certificate LMI. Define $b_\\eta:=\\max_{\\eta\\in\\mathcal N}\\norm{TLF\\eta}_2$ and",
+        "anchor": "choose a finite",
+        "after": "\\begin{equation}\\label{eq:input-estimation-factor} \\sigma_K\\ge\\sup_{(x,u)\\in\\cD}\\norm{TB(x,u)KT^{-1}}_2. \\end{equation} Compare the implemented input with the",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C019",
+      "thread_id": "6ae4ba6aefcb02214e000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 144,
+      "col": 261,
+      "offset": 12112,
+      "nearest_heading": "General State-Dependent Tube Bounds > Noisy outputs and a true-state tube",
+      "enclosing_float": null,
+      "anchored_text": " explicit mismatch allowanc",
+      "stale": false,
+      "created_at": "2026-10-30T15:40:26.564000+00:00",
+      "last_activity_at": "2026-10-30T15:40:26.564000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 144,
+        "before": ". Thus estimation error affects both the physical mismatch region and the nominal feedback action. For radii $\\norm e_P\\le r$ and $\\norm p_P\\le\\ell$, define the",
+        "anchor": "explicit mismatch allowanc",
+        "after": "e $B_{\\rm dir}$, where the subscript $\\mathrm{dir}$ denotes the direct true-to-nominal tube construction: \\begin{equation}\\label{eq:b-direct} B_{\\rm dir}(z,v,r,",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C020",
+      "thread_id": "6ae4ba9a8798864f44000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 149,
+      "col": 37,
+      "offset": 12401,
+      "nearest_heading": "General State-Dependent Tube Bounds > Noisy outputs and a true-state tube",
+      "enclosing_float": null,
+      "anchored_text": "uncertainty in the applied input caused by estimation error.",
+      "stale": false,
+      "created_at": "2026-10-30T15:41:14.113000+00:00",
+      "last_activity_at": "2026-10-30T15:41:14.113000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 149,
+        "before": "on: \\begin{equation}\\label{eq:b-direct} B_{\\rm dir}(z,v,r,\\ell) =b(z,v)+(L_x+L_u\\kappa_P)\\ell+L_u\\kappa_Pr. \\end{equation} The term $L_u\\kappa_Pr$ accounts for",
+        "anchor": "uncertainty in the applied input caused by estimation error.",
+        "after": "Under the stated contraction, input-sensitivity, and domain conditions, the coupled comparison equations are \\begin{equation}\\label{eq:direct-radii} \\begin{ali",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C021",
+      "thread_id": "6ae4bae2cae6a60701000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 156,
+      "col": 333,
+      "offset": 13095,
+      "nearest_heading": "General State-Dependent Tube Bounds > Noisy outputs and a true-state tube",
+      "enclosing_float": null,
+      "anchored_text": "A tighter supremum over the two error balls can replace~\\eqref{eq:b-direct} if a regular upper bound is available.",
+      "stale": false,
+      "created_at": "2026-10-30T15:42:26.683000+00:00",
+      "last_activity_at": "2026-10-30T15:42:26.683000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 156,
+        "before": "of both errors throughout any interval satisfying these domain conditions. Appendix~\\ref{app:general-output} derives the inequalities and comparison argument.",
+        "anchor": "A tighter supremum over the two error balls can replace~\\eqref{eq:b-direct} if a regular upper bound is available.",
+        "after": "With exact state measurements, replace the observer by $\\hat x=x$. The estimation radius is then identically zero by measurement, and its observer propagation",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C022",
+      "thread_id": "6ae4bb17843a8c3730000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 163,
+      "col": 61,
+      "offset": 14188,
+      "nearest_heading": "General State-Dependent Tube Bounds > Observer allowances and cascaded error tubes",
+      "enclosing_float": null,
+      "anchored_text": "allowance",
+      "stale": false,
+      "created_at": "2026-10-30T15:43:19.635000+00:00",
+      "last_activity_at": "2026-10-30T15:43:19.635000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 163,
+        "before": "fferent errors. The MPC problem in Section~\\ref{sec:mpc-problem} uses these cascaded coordinates. Let $Q_o(x,u)\\ge0$ be a locally Lipschitz pointwise observer",
+        "anchor": "allowance",
+        "after": "such that, uniformly over the admissible disturbances, noise, and observer states on the certified segments, \\begin{equation}\\label{eq:pointwise-allowance} \\do",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C023",
+      "thread_id": "6ae4bce9c4d4f35dd4000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 207,
+      "col": 98,
+      "offset": 17339,
+      "nearest_heading": "General State-Dependent Tube Bounds > Coupled propagation and tube containment",
+      "enclosing_float": null,
+      "anchored_text": "The integrating-factor solution of the estimation-radius equation is\n\\begin{equation}\\label{eq:general-radius-solution}\nR_t=e^{-\\lambda t}R_0+\n\\int_0^t e^{-\\lambda(t-\\tau)}q(z_\\tau,v_\\tau,R_\\tau,s_\\tau)\\,d\\tau.\n\\end{equation}",
+      "stale": false,
+      "created_at": "2026-10-30T15:51:05.594000+00:00",
+      "last_activity_at": "2026-10-30T15:51:05.594000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 207,
+        "before": "eta.\\label{eq:tracking-radius} \\end{align} \\end{subequations} The general notation $q(z,v,R,s)$ permits dependence on the nominal state, input, and both radii.",
+        "anchor": "The integrating-factor solution of the estimation-radius equation is \\begin{equation}\\label{eq:general-radius-solution} R_t=e^{-\\lambda t}R_0+ \\int_0^t e^{-\\lambda(t-\\tau)}q(z_\\tau,v_\\tau,R_\\tau,s_\\tau)\\,d\\tau. \\end{equation}",
+        "after": "The forcing must bound every true state and applied input represented by the error cross-section, as specified next. \\begin{assumption}[Certificate validity o",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C024",
+      "thread_id": "6ae4bcfc2d884333b2000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 215,
+      "col": 84,
+      "offset": 17850,
+      "nearest_heading": "General State-Dependent Tube Bounds > Coupled propagation and tube containment",
+      "enclosing_float": null,
+      "anchored_text": "valid",
+      "stale": false,
+      "created_at": "2026-10-30T15:51:24.515000+00:00",
+      "last_activity_at": "2026-10-30T15:51:24.515000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 215,
+        "before": "assumption}[Certificate validity on the operating domain]\\label{ass:domain} On a neighborhood of the specified state--input region $\\cD$, the mismatch model is",
+        "anchor": "valid",
+        "after": ", the tracking contraction condition~\\eqref{eq:tracking-contraction} holds, and a selected pair $(\\lambda,Q_o)$ satisfies~\\eqref{eq:pointwise-allowance}. The tu",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C025",
+      "thread_id": "6ae4bdaf99a8eb6d46000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 215,
+      "col": 252,
+      "offset": 18018,
+      "nearest_heading": "General State-Dependent Tube Bounds > Coupled propagation and tube containment",
+      "enclosing_float": null,
+      "anchored_text": "forcing",
+      "stale": false,
+      "created_at": "2026-10-30T15:54:23.117000+00:00",
+      "last_activity_at": "2026-10-30T15:54:23.117000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 215,
+        "before": "he tracking contraction condition~\\eqref{eq:tracking-contraction} holds, and a selected pair $(\\lambda,Q_o)$ satisfies~\\eqref{eq:pointwise-allowance}. The tube",
+        "anchor": "forcing",
+        "after": "satisfies $q\\ge\\bar Q_o$ as defined in~\\eqref{eq:forcing-supremum}. For $\\norm e_P\\le\\sqrt R$, $\\norm\\delta_P\\le s$, put $\\hat x=z+\\delta$, $x=z+\\delta+e$, and",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C026",
+      "thread_id": "6ae4c26eb0e3f015f1000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 222,
+      "col": 6,
+      "offset": 18367,
+      "nearest_heading": "General State-Dependent Tube Bounds > Coupled propagation and tube containment",
+      "enclosing_float": null,
+      "anchored_text": "containment in $\\cD",
+      "stale": false,
+      "created_at": "2026-10-30T16:14:38.759000+00:00",
+      "last_activity_at": "2026-10-30T16:14:38.759000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 222,
+        "before": "quired segments are \\[ \\begin{aligned} &\\{(\\hat x+\\theta e,u):0\\le\\theta\\le1\\},\\\\ &\\{(z+\\theta\\delta,v+\\theta K\\delta):0\\le\\theta\\le1\\}. \\end{aligned} \\] Their",
+        "anchor": "containment in $\\cD",
+        "after": "$ ensures applicability of the observer and tracking inequalities. The selected observer allowance must be valid throughout the first segment, including its unc",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C027",
+      "thread_id": "6ae4bf04ad931a7f32000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 325,
+      "col": 127,
+      "offset": 27870,
+      "nearest_heading": "Robust Output-Feedback MPC > Terminal Ingredients and Recursive Feasibility",
+      "enclosing_float": null,
+      "anchored_text": "invariant",
+      "stale": false,
+      "created_at": "2026-10-30T16:00:04.740000+00:00",
+      "last_activity_at": "2026-10-30T16:00:04.740000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 325,
+        "before": "ingredients]\\label{ass:terminal} There exist a nonempty nominal terminal set $Z_f$ and controller $\\kappa_f$ such that $\\dot z=f_0(z,\\kappa_f(z))$ leaves $Z_f$",
+        "anchor": "invariant",
+        "after": ". For every $z\\in Z_f$, with nominal input $v=\\kappa_f(z)$, the tightened state--input constraints~\\eqref{eq:tightening} and the certificate-domain conditions i",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C028",
+      "thread_id": "6ae4bfca67f2227b8b000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 401,
+      "col": 7,
+      "offset": 33861,
+      "nearest_heading": "Robust Output-Feedback MPC > Terminal Ingredients and Recursive Feasibility",
+      "enclosing_float": null,
+      "anchored_text": "remark",
+      "stale": false,
+      "created_at": "2026-10-30T16:03:22.947000+00:00",
+      "last_activity_at": "2026-10-30T16:03:22.947000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 401,
+        "before": "whose horizon cost does not exceed the candidate cost, the same argument establishes the cost-decrease inequality for the selected plans. \\par\\medskip \\begin{",
+        "anchor": "remark",
+        "after": "}[Relation to \\cite{kohler2021}] Our formulation follows the free-center approach in Section IV-B of~\\cite{kohler2021}: the optimizer selects the initial nomina",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C029",
+      "thread_id": "6ae4bffe17f63c3246000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 411,
+      "col": 3,
+      "offset": 35193,
+      "nearest_heading": "Robust Output-Feedback MPC > Terminal Ingredients and Recursive Feasibility",
+      "enclosing_float": null,
+      "anchored_text": "\\sqrt{R_{\\max}}+s_{\\max},",
+      "stale": false,
+      "created_at": "2026-10-30T16:04:14.230000+00:00",
+      "last_activity_at": "2026-10-30T16:04:14.230000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 411,
+        "before": "he nominal state. Consequently, if $z^{\\rm app}_t\\to x_{\\rm ref}$ as physical time tends to infinity, then \\[ \\limsup_{t\\to\\infty}\\norm{x_{t}-x_{\\rm ref}}_P \\le",
+        "anchor": "\\sqrt{R_{\\max}}+s_{\\max},",
+        "after": "\\] where $t$ denotes continuous time. Nominal convergence is an additional condition here; it is not established by the cost-decrease inequality alone. \\sectio",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C030",
+      "thread_id": "6ae4c1f44e1f7a1a1c000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 654,
+      "col": 1,
+      "offset": 54643,
+      "nearest_heading": "Numerical Illustration: Falcon Model > Radius propagation experiment",
+      "enclosing_float": {
+        "kind": "figure",
+        "number": 1,
+        "label": "fig:tubes",
+        "caption": "Tube-ODE propagation experiment with a prescribed low/high/low nominal-speed profile. The curves are replotted from the saved trajectory data; no closed-loop simulator is used."
+      },
+      "anchored_text": "includegraphics",
+      "stale": false,
+      "created_at": "2026-10-30T16:12:36.802000+00:00",
+      "last_activity_at": "2026-10-30T16:12:36.802000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 654,
+        "before": "edule is not a dynamically feasible quadrotor trajectory, and no MPC optimization or closed-loop plant simulation is performed. \\begin{figure}[htbp]\\centering \\",
+        "anchor": "includegraphics",
+        "after": "[width=0.96\\linewidth]{falcon_tube_comparison.pdf} \\caption{Tube-ODE propagation experiment with a prescribed low/high/low nominal-speed profile. The curves are",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C031",
+      "thread_id": "6ae4b12ad339655b83000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 734,
+      "col": 0,
+      "offset": 60312,
+      "nearest_heading": "State-Feedback and Output-Feedback Propagation > State-feedback containment.",
+      "enclosing_float": null,
+      "anchored_text": "\\frac{d}{dt}(\\norm p_P-\\ell)\\le-\\rho(\\norm p_P-\\ell).\n",
+      "stale": false,
+      "created_at": "2026-10-30T15:00:58.119000+00:00",
+      "last_activity_at": "2026-10-30T15:00:58.119000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 734,
+        "before": "x,u)=b(z+p,v+Kp)\\le\\bar b_{\\rm sf}(z,v,\\ell). \\] Subtracting~\\eqref{eq:state-feedback-radius} from~\\eqref{eq:state-feedback-error} on such an interval gives \\[",
+        "anchor": "\\frac{d}{dt}(\\norm p_P-\\ell)\\le-\\rho(\\norm p_P-\\ell).",
+        "after": "\\] Multiplying by $e^{\\rho t}$ and integrating yields \\[ \\norm{p_t}_P-\\ell_t \\le e^{-\\rho t}\\bigl(\\norm{p_0}_P-\\ell_0\\bigr)\\le0. \\] To justify continuation also",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C032",
+      "thread_id": "6ae4b14034e9f7482f000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 746,
+      "col": 0,
+      "offset": 60778,
+      "nearest_heading": "State-Feedback and Output-Feedback Propagation > State-feedback containment.",
+      "enclosing_float": null,
+      "anchored_text": "$\\frac{d}{dt}\\norm{p_t}_P\\le f_\\ell(t,\\norm{p_t}_P)$, while\n$\\dot\\ell_t=f_\\ell(t,\\ell_t)$",
+      "stale": false,
+      "created_at": "2026-10-30T15:01:20.348000+00:00",
+      "last_activity_at": "2026-10-30T15:01:20.348000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 746,
+        "before": "rison field \\[ f_\\ell(t,a):=-\\rho a+\\bar b_{\\rm sf}(z_t,v_t,a),\\qquad a\\ge0. \\] On intervals where the required paths are certified, the actual error satisfies",
+        "anchor": "$\\frac{d}{dt}\\norm{p_t}_P\\le f_\\ell(t,\\norm{p_t}_P)$, while $\\dot\\ell_t=f_\\ell(t,\\ell_t)$",
+        "after": ". Scaling the fixed unit ball by $aT^{-1}$ parameterizes the error cross-section and shows that the supremum defining $\\bar b_{\\rm sf}$ is locally Lipschitz in",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C033",
+      "thread_id": "6ae4b6ea118757440e000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 751,
+      "col": 47,
+      "offset": 61626,
+      "nearest_heading": "State-Feedback and Output-Feedback Propagation > Paths and derivative conditions.",
+      "enclosing_float": null,
+      "anchored_text": "virtual",
+      "stale": false,
+      "created_at": "2026-10-30T15:25:30.655000+00:00",
+      "last_activity_at": "2026-10-30T15:25:30.655000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 751,
+        "before": "s also establishes the validity of~\\eqref{eq:state-feedback-lip}. \\paragraph{Paths and derivative conditions.} Using the total tracking error $p$, define the",
+        "anchor": "virtual",
+        "after": "state-feedback input $u_{\\rm sf}=v+Kp$. The direct output-feedback construction uses three paths: the nominal-to-true segment $(z+\\theta p,v+\\theta Kp)$, the i",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C034",
+      "thread_id": "6ae4b7685086914aa2000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 751,
+      "col": 95,
+      "offset": 61674,
+      "nearest_heading": "State-Feedback and Output-Feedback Propagation > Paths and derivative conditions.",
+      "enclosing_float": null,
+      "anchored_text": "The direct output-feedback construction uses three paths: the nominal-to-true segment $(z+\\theta p,v+\\theta Kp)$, the input segment $(x,u_{\\rm sf}-\\theta Ke)$, and the observer segment $(\\hat x+\\theta e,u)$.",
+      "stale": false,
+      "created_at": "2026-10-30T15:27:37.020000+00:00",
+      "last_activity_at": "2026-10-30T15:28:14.238000+00:00",
+      "reply_count": 1,
+      "context": {
+        "line": 751,
+        "before": "te-feedback-lip}. \\paragraph{Paths and derivative conditions.} Using the total tracking error $p$, define the virtual state-feedback input $u_{\\rm sf}=v+Kp$.",
+        "anchor": "The direct output-feedback construction uses three paths: the nominal-to-true segment $(z+\\theta p,v+\\theta Kp)$, the input segment $(x,u_{\\rm sf}-\\theta Ke)$, and the observer segment $(\\hat x+\\theta e,u)$.",
+        "after": "Require all of them to lie in the domain where~\\eqref{eq:tracking-contraction},~\\eqref{eq:observer-contraction-general},~\\eqref{eq:input-estimation-factor}, an",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C035",
+      "thread_id": "6ae4b8181d6ff86d24000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 762,
+      "col": 0,
+      "offset": 62623,
+      "nearest_heading": "State-Feedback and Output-Feedback Propagation > Paths and derivative conditions.",
+      "enclosing_float": null,
+      "anchored_text": "\\]\nby integration of $B$ along the input segment",
+      "stale": false,
+      "created_at": "2026-10-30T15:30:32.854000+00:00",
+      "last_activity_at": "2026-10-30T15:30:32.854000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 762,
+        "before": "_0(x,u)-f_0(x,u_{\\rm sf})+d. \\] The first difference contracts at rate $\\rho$. The second satisfies \\[ \\norm{f_0(x,u)-f_0(x,u_{\\rm sf})}_P \\le\\sigma_K\\norm e_P",
+        "anchor": "\\] by integration of $B$ along the input segment",
+        "after": ". Similarly, the observer segment and~\\eqref{eq:observer-contraction-general} yield \\begin{align*} \\frac{d}{dt}\\norm e_P&\\le-\\rho_o\\norm e_P+b(x,u)+b_\\eta,\\\\ \\f",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C036",
+      "thread_id": "6ae4b9d37ebd956b4d000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 782,
+      "col": 135,
+      "offset": 63612,
+      "nearest_heading": "State-Feedback and Output-Feedback Propagation > Paths and derivative conditions.",
+      "enclosing_float": null,
+      "anchored_text": ";",
+      "stale": false,
+      "created_at": "2026-10-30T15:37:55.944000+00:00",
+      "last_activity_at": "2026-10-30T15:38:58.306000+00:00",
+      "reply_count": 1,
+      "context": {
+        "line": 782,
+        "before": "\\c-\\ell\\end{bmatrix}. \\] The inequality is componentwise and the off-diagonal entries are nonnegative. The matrix exponential is therefore entrywise nonnegative",
+        "anchor": ";",
+        "after": "variation of constants preserves nonpositive initial error differences. Together with domain containment and continuation, this proves $\\norm e_P\\le r$ and $\\n",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "C037",
+      "thread_id": "6ae4be77c89c7e73e1000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "line": 936,
+      "col": 165,
+      "offset": 71638,
+      "nearest_heading": "From Observer LMIs to the Error Inequality",
+      "enclosing_float": null,
+      "anchored_text": "cancel",
+      "stale": false,
+      "created_at": "2026-10-30T15:57:44.009000+00:00",
+      "last_activity_at": "2026-10-30T15:57:44.009000+00:00",
+      "reply_count": 0,
+      "context": {
+        "line": 936,
+        "before": "te the first two inequalities in \\eqref{eq:lmis} as $\\mathcal S(E_0w)-W\\preceq0$ and $\\mathcal S(-LF\\eta)-H\\preceq0$, and add the third. The auxiliary matrices",
+        "anchor": "cancel",
+        "after": ": \\[ \\underbrace{\\mathcal S(E_0w)-W}_{\\preceq0} +\\underbrace{\\mathcal S(-LF\\eta)-H}_{\\preceq0} +\\underbrace{W+H+\\diag(X\\bar A_o^\\top+\\bar A_oX+\\lambda X,-q_0)}_",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    }
+  ],
+  "tracked_changes": [
+    {
+      "short_id": "T001",
+      "id": "6ae4b058047314525e000002",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "kind": "insertion",
+      "content": "The error dynamics are given by\n",
+      "line": 75,
+      "col": 0,
+      "offset": 6115,
+      "nearest_heading": "Preliminaries > Plant, observer, and nominal prediction",
+      "user": {
+        "id": "5c6c517bfd19f402fe03b365",
+        "name": "Johannes Kohler",
+        "email": "johannes.koehler.stuttgart@gmail.com"
+      },
+      "timestamp": "2026-10-30T14:57:36.970000+00:00",
+      "context": {
+        "line": 75,
+        "before": "cking error. The symbol $P$ is distinct from a terminal-cost matrix. Since $p=e+\\delta$, \\begin{equation}\\label{eq:total} \\norm p_P\\le\\sqrt R+s. \\end{equation}",
+        "anchor": "The error dynamics are given by",
+        "after": "\\begin{subequations}\\label{eq:errors} \\begin{align} \\dot e&=f_0(x,u)-f_0(\\hat x,u)-LCe+d-LF\\eta,\\\\ \\dot\\delta&=f_0(\\hat x,u)-f_0(z,v)+LCe+LF\\eta. \\end{align} \\e",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "T002",
+      "id": "6ae4b058047314525e000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "kind": "deletion",
+      "content": "Subtracting the dynamics gives\n",
+      "line": 76,
+      "col": 0,
+      "offset": 6147,
+      "nearest_heading": "Preliminaries > Plant, observer, and nominal prediction",
+      "user": {
+        "id": "5c6c517bfd19f402fe03b365",
+        "name": "Johannes Kohler",
+        "email": "johannes.koehler.stuttgart@gmail.com"
+      },
+      "timestamp": "2026-10-30T14:57:36.970000+00:00",
+      "context": {
+        "line": 76,
+        "before": "istinct from a terminal-cost matrix. Since $p=e+\\delta$, \\begin{equation}\\label{eq:total} \\norm p_P\\le\\sqrt R+s. \\end{equation} The error dynamics are given by",
+        "anchor": "Subtracting the dynamics gives",
+        "after": "\\begin{subequations}\\label{eq:errors} \\begin{align} \\dot e&=f_0(x,u)-f_0(\\hat x,u)-LCe+d-LF\\eta,\\\\ \\dot\\delta&=f_0(\\hat x,u)-f_0(z,v)+LCe+LF\\eta. \\end{align} \\e",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "T003",
+      "id": "6ae4b08eeb0394559f000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "kind": "deletion",
+      "content": "Put $\\kappa_P=\\norm{KT^{-1}}_2$. ",
+      "line": 97,
+      "col": 72,
+      "offset": 8519,
+      "nearest_heading": "General State-Dependent Tube Bounds > State feedback and the reference construction",
+      "user": {
+        "id": "5c6c517bfd19f402fe03b365",
+        "name": "Johannes Kohler",
+        "email": "johannes.koehler.stuttgart@gmail.com"
+      },
+      "timestamp": "2026-10-30T14:58:30.405000+00:00",
+      "context": {
+        "line": 97,
+        "before": "tracking-contraction} (A+BK)^\\top P+P(A+BK)\\preceq-2\\rho P,\\qquad\\rho>0, \\end{equation} holds along the state--input segments used in the incremental argument.",
+        "anchor": "Put $\\kappa_P=\\norm{KT^{-1}}_2$.",
+        "after": "Integration along $(z+\\theta p,v+\\theta Kp)$ and Cauchy--Schwarz give \\begin{equation}\\label{eq:state-feedback-error} \\frac{d}{dt}\\norm p_P\\le-\\rho\\norm p_P+b(x",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "T004",
+      "id": "6ae4b0966170061cf9000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "kind": "insertion",
+      "content": "Put $\\kappa_P=\\norm{KT^{-1}}_2$. \n",
+      "line": 103,
+      "col": 0,
+      "offset": 8876,
+      "nearest_heading": "General State-Dependent Tube Bounds > State feedback and the reference construction",
+      "user": {
+        "id": "5c6c517bfd19f402fe03b365",
+        "name": "Johannes Kohler",
+        "email": "johannes.koehler.stuttgart@gmail.com"
+      },
+      "timestamp": "2026-10-30T14:58:32.519000+00:00",
+      "context": {
+        "line": 103,
+        "before": "ion is given in Appendix~\\ref{app:general-output}. All norm derivative inequalities are understood almost everywhere along absolutely continuous trajectories.",
+        "anchor": "Put $\\kappa_P=\\norm{KT^{-1}}_2$.",
+        "after": "For a true-to-nominal radius $\\ell\\ge0$, define the state-feedback mismatch bound $\\bar b_{\\rm sf}$ over a tube cross-section by \\begin{align} \\bar b_{\\rm sf}(z",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    },
+    {
+      "short_id": "T005",
+      "id": "6ae4b0cd25175e322f000001",
+      "doc_id": "6ae4aafcb6639aa03f70bac0",
+      "pathname": "main.tex",
+      "kind": "deletion",
+      "content": "\\qquad\n\\ell_0\\ge\\norm{p_0}_P,",
+      "line": 113,
+      "col": 45,
+      "offset": 9722,
+      "nearest_heading": "General State-Dependent Tube Bounds > State feedback and the reference construction",
+      "user": {
+        "id": "5c6c517bfd19f402fe03b365",
+        "name": "Johannes Kohler",
+        "email": "johannes.koehler.stuttgart@gmail.com"
+      },
+      "timestamp": "2026-10-30T14:59:37.426000+00:00",
+      "context": {
+        "line": 113,
+        "before": "at upper-bounds it for every admissible $(z,v,\\ell)$. Propagating \\begin{equation}\\label{eq:state-feedback-radius} \\dot\\ell=-\\rho\\ell+\\bar b_{\\rm sf}(z,v,\\ell),",
+        "anchor": "\\qquad \\ell_0\\ge\\norm{p_0}_P,",
+        "after": "\\end{equation} preserves state-feedback tube containment: \\[ \\norm{p_0}_P\\le\\ell_0\\quad\\Longrightarrow\\quad\\norm{p_t}_P\\le\\ell_t \\] throughout any interval on",
+        "truncated_before": true,
+        "truncated_after": true
+      }
+    }
+  ],
+  "orphan_thread_ids": []
+}

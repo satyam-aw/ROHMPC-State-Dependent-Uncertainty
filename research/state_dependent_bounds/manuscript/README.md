@@ -1,11 +1,14 @@
-# State-dependent ROHMPC manuscript
+# State-dependent output-feedback MPC manuscript
 
-The manuscript follows the section organization of Kohler, Muller, and Allgower (2021): Introduction; Preliminaries; Estimation Error Bounds; Robust Output-Feedback MPC; Numerical Example; Conclusion.
+The current local working source is main.tex, matching the Overleaf filename. It uses falcon_tube_comparison.pdf from this directory. References are embedded; no bibliography file is required.
 
-Files required: state_dependent_rohmpc.tex and falcon_tube_comparison.png. Upload both to Overleaf, or run from this directory:
+Build with:
 
-    latexmk -pdf state_dependent_rohmpc.tex
+    pdflatex --disable-installer -interaction=nonstopmode -halt-on-error main.tex
+    pdflatex --disable-installer -interaction=nonstopmode -halt-on-error main.tex
 
-References are embedded; no .bib file is required. The article uses Roman-numbered sections and lettered subsections in a readable single-column layout, rather than reproducing the reference paper's two-column typesetting.
+The untouched source downloaded on 5 November 2026 and its matching comment export are in overleaf_snapshot_20261105/. The comment export itself is dated 30 October 2026. The earlier local draft remains in New folder/.
 
-Status: research draft. Theorems are conditional. Falcon results are saved radius-ODE experiments, not closed-loop MPC simulations. No new SDP or plant simulation was run to prepare this manuscript.
+The file overleaf_batch_01.patch records the first local wording and reference changes relative to the downloaded source. It has not been applied to Overleaf.
+
+The manuscript is a research draft. Its Falcon results are saved tube-ODE propagation experiments, not closed-loop MPC simulations. No new SDP or plant simulation was run for this revision.
