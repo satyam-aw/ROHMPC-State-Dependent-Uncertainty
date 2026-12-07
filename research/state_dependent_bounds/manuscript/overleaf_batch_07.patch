@@ -1,0 +1,66 @@
+--- a/research/state_dependent_bounds/manuscript/main.tex
++++ b/research/state_dependent_bounds/manuscript/main.tex
+@@ -34,7 +34,7 @@
+ \fi
+ 
+ \section{Introduction}
+-State-dependent model-error bounds permit smaller robust tubes where the model is more accurate. With output measurements, the true state at which the mismatch acts is unknown. The disturbance and noise bounds must therefore cover both estimation error and deviation from the nominal prediction.
++We construct estimation and tracking radii for state--input-dependent process-disturbance bounds and state-dependent measurement-noise bounds. Since the true state is unmeasured, both bounds must cover the predicted error cross-section.
+ 
+ Section~\ref{sec:general} derives estimation and tracking radius equations from pointwise uncertainty bounds. Section~\ref{sec:mpc} places these equations in an output-feedback MPC formulation with an optimized initial nominal state, a carried estimation prior, and augmented terminal ingredients. This follows the joint-prediction and shifted-candidate architecture of K\"ohler et al.~\cite{kohler2021}. The state-feedback construction has the nominal-mismatch-plus-variation structure used in~\cite{dubied2026,sasfi2023}, with constants determined by the present fixed metric and gains.
+ 
+@@ -59,14 +59,14 @@
+ \end{equation}
+ where each $g_j$ is continuous. All disturbance bounds and contraction conditions below are imposed on $\mathcal Z$. The same set is used for admissibility and certificate validity. If certificates are available on a smaller set, that set can be used as the MPC admissible set.
+ 
+-Assume known, nonnegative, locally Lipschitz functions $b_d(x,u)$ and $b_\eta(x)$ satisfying
++The process-disturbance set $\mathcal D_w(x,u)$ may vary with the true state and input, while the measurement-noise set $\mathcal N(x)$ may vary with the true state. Assume known, nonnegative, locally Lipschitz functions $b_d(x,u)$ and $b_\eta(x)$ satisfying
+ \begin{subequations}\label{eq:physical-bounds}
+ \begin{align}
+ \norm d_P&\le b_d(x,u),&& (x,u)\in\mathcal Z,\ d\in\mathcal D_w(x,u),\label{eq:physical-bound}\\
+ \norm{LF\eta}_P&\le b_\eta(x),&& (x,u)\in\mathcal Z,\ \eta\in\mathcal N(x).\label{eq:noise-bound}
+ \end{align}
+ \end{subequations}
+-Here $b_d$ bounds the process disturbance, and $b_\eta$ bounds the noise contribution to the observer. For explicit bounds over an error cross-section, use constants satisfying
++Here $b_d(x,u)$ bounds the local process disturbance, while $b_\eta(x)$ bounds measurement noise after injection into the observer through $LF$. For explicit bounds over an error cross-section, use constants satisfying
+ \begin{subequations}\label{eq:envelope-lipschitz}
+ \begin{align}
+ |b_d(x,u)-b_d(z,v)|&\le L_x\norm{x-z}_P+L_u\norm{u-v}_2,\label{eq:b-lipschitz}\\
+@@ -167,8 +167,8 @@
+ \end{equation}
+ For $h(x)=Cx$, the coupling constant is $\gamma=\norm{TLC T^{-1}}_2$. Appendices~\ref{app:observer-bound} and~\ref{app:tracking-bound} prove~\eqref{eq:observer-norm-bound} and~\eqref{eq:tracking-bound}, respectively. Norm derivative inequalities hold almost everywhere along the absolutely continuous trajectories.
+ 
+-\subsection{Bounds over the predicted tube cross-section}\label{sec:general-forcing}
+-The represented state--input pairs at a prediction time form
++\subsection{State-Dependent Disturbance and Noise Bounds}\label{sec:general-forcing}
++The true state is unmeasured. We therefore enclose the physical bounds $b_d(x,u)$ and $b_\eta(x)$ over the predicted error cross-section, obtaining computable bounds in terms of $(z,v,r,s)$. The represented state--input pairs at a prediction time form
+ \begin{equation}\label{eq:tube-cross-section}
+ \mathcal T(z,v,r,s):=
+ \{(z+\delta+e,v+K\delta):\norm e_P\le r,\ \norm\delta_P\le s\}.
+@@ -218,7 +218,7 @@
+ \dot s&=F_s(z,v,r,s):=-\rho s+\gamma r+\bar b_\eta(z,r,s).\label{eq:tracking-radius}
+ \end{align}
+ \end{subequations}
+-The subscripts $o$ and $s$ identify the observer-error and tracking-radius derivatives. The process bound enters the estimation radius, and the noise bound enters both radius equations.
++The subscripts $o$ and $s$ identify the observer-error and tracking-radius derivatives. The process bound enters the estimation radius, and the noise bound enters both radius equations. These uncertainty contributions can vary along the prediction as the nominal state, input, and error radii evolve.
+ 
+ \begin{assumption}[Error inequalities on the admissible set]\label{ass:domain}
+ The disturbance and noise bounds~\eqref{eq:physical-bounds}, contraction conditions~\eqref{eq:tracking-contraction} and~\eqref{eq:observer-contraction-general}, and coupling bound~\eqref{eq:output-coupling} hold for every $(x,u)\in\mathcal Z$. The selected functions in~\eqref{eq:tube-envelopes} are locally Lipschitz on the prediction domain.
+@@ -438,6 +438,8 @@
+ The illustration uses the metric $P$ and gains $K,L$ from the reproduced offline design, with a linear output $h(x)=Cx$. The saved script \texttt{run\_dynamic\_bound\_demo.m} evaluates contraction rates on the original 1024-point grid, 3456 additional grid points, and 2000 random points. The selected rates are 95\% of the smallest sampled observer and controller rates, with the controller rate also capped by the saved design value. These finite evaluations provide the numerical audit reported below. The theoretical results require the corresponding inequalities throughout the admissible set.
+ 
+ \subsection{Velocity-dependent process disturbance}\label{sec:falcon-uncertainty}\label{sec:velocity-envelope}
++This illustration specializes the general formulation to a velocity-dependent process-disturbance bound and a constant measurement-noise set $\mathcal N(x)\equiv\mathcal N_0$.
++
+ For the state ordering above, define
+ \[
+ S_v=\begin{bmatrix}0_{3\times6}&I_3&0_{3\times3}\end{bmatrix},\qquad
+@@ -476,7 +478,7 @@
+ \qquad
+ \bar b_\eta(z,r,s)=B_\eta,
+ \end{equation}
+-where $B_\eta:=\max_{\eta\in\mathcal N_0}\norm{TLF\eta}_2$ is the constant-noise specialization. These are the bounds used in the radius equations~\eqref{eq:tubes}.
++where $B_\eta:=\max_{\eta\in\mathcal N_0}\norm{TLF\eta}_2$. These are the bounds used in the radius equations~\eqref{eq:tubes}.
+ 
+ \begin{table}[htbp]\centering
+ \caption{Parameters of the saved Falcon radius propagation.}

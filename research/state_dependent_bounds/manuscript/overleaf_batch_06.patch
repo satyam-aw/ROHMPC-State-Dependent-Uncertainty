@@ -1,0 +1,255 @@
+--- a/research/state_dependent_bounds/manuscript/main.tex
++++ b/research/state_dependent_bounds/manuscript/main.tex
+@@ -23,7 +23,7 @@
+ \newcommand{\cW}{\mathcal W}
+ \title{State-Dependent Uncertainty Bounds for Robust Output-Feedback MPC\\\large Derivation and a Falcon Tube-Propagation Illustration}
+ \author{Satyam Awasthi}
+-\date{4 December 2026}
++\date{6 December 2026}
+ \begin{document}
+ \maketitle
+ % Hidden in sharing draft; change false to true to restore.
+@@ -59,17 +59,17 @@
+ \end{equation}
+ where each $g_j$ is continuous. All disturbance bounds and contraction conditions below are imposed on $\mathcal Z$. The same set is used for admissibility and certificate validity. If certificates are available on a smaller set, that set can be used as the MPC admissible set.
+ 
+-Assume known, nonnegative, locally Lipschitz functions $b(x,u)$ and $b_\eta(x)$ satisfying
++Assume known, nonnegative, locally Lipschitz functions $b_d(x,u)$ and $b_\eta(x)$ satisfying
+ \begin{subequations}\label{eq:physical-bounds}
+ \begin{align}
+-\norm d_P&\le b(x,u),&& (x,u)\in\mathcal Z,\ d\in\mathcal D_w(x,u),\label{eq:physical-bound}\\
++\norm d_P&\le b_d(x,u),&& (x,u)\in\mathcal Z,\ d\in\mathcal D_w(x,u),\label{eq:physical-bound}\\
+ \norm{LF\eta}_P&\le b_\eta(x),&& (x,u)\in\mathcal Z,\ \eta\in\mathcal N(x).\label{eq:noise-bound}
+ \end{align}
+ \end{subequations}
+-The function $b$ bounds the process disturbance, and $b_\eta$ bounds the measurement-noise contribution to the observer. For explicit bounds over an error cross-section, use constants satisfying
++Here $b_d$ bounds the process disturbance, and $b_\eta$ bounds the noise contribution to the observer. For explicit bounds over an error cross-section, use constants satisfying
+ \begin{subequations}\label{eq:envelope-lipschitz}
+ \begin{align}
+-|b(x,u)-b(z,v)|&\le L_x\norm{x-z}_P+L_u\norm{u-v}_2,\label{eq:b-lipschitz}\\
++|b_d(x,u)-b_d(z,v)|&\le L_x\norm{x-z}_P+L_u\norm{u-v}_2,\label{eq:b-lipschitz}\\
+ |b_\eta(x)-b_\eta(z)|&\le L_\eta\norm{x-z}_P\label{eq:noise-lipschitz}
+ \end{align}
+ \end{subequations}
+@@ -98,28 +98,30 @@
+ \begin{assumption}[Well-posed uncertainty realizations]\label{ass:wellposed}
+ The functions $f_0,h$ are continuously differentiable. The uncertainty sets admit parameterizations
+ \[
+-\mathcal D_w(x,u)=\{\Delta(x,u,\omega):\omega\in\Omega\},\qquad
+-\mathcal N(x)=\{G_\eta(x,\nu):\nu\in\Upsilon\},
+-\]
+-with fixed compact parameter sets $\Omega,\Upsilon$. The maps $\Delta,G_\eta$ are continuous and locally Lipschitz in their state and input arguments, uniformly over these parameters, on open neighborhoods of the states and inputs considered. The dynamics~\eqref{eq:system}, driven by locally bounded measurable nominal inputs and measurable parameter signals, admit unique absolutely continuous solutions over the intervals considered.
++\begin{aligned}
++\mathcal D_w(x,u)&=\{\Delta(x,u,\omega):\omega\in\mathcal W_{\mathrm{ref}}\},\\
++\mathcal N(x)&=\{G_\eta(x,\nu):\nu\in\mathcal N_{\mathrm{ref}}\},
++\end{aligned}
++\]
++with fixed compact reference sets $\mathcal W_{\mathrm{ref}},\mathcal N_{\mathrm{ref}}$. The maps $\Delta,G_\eta$ are continuous and locally Lipschitz in their state and input arguments, uniformly over these parameters, on open neighborhoods of the states and inputs considered. The dynamics~\eqref{eq:system}, driven by locally bounded measurable nominal inputs and measurable parameter signals, admit unique absolutely continuous solutions over the intervals considered.
+ \end{assumption}
+ This regularity permits the standard boundary-invariance argument for state-dependent uncertainty. Scaled disturbance boxes with locally Lipschitz amplitude functions satisfy the parameterization requirement. The certificate inequalities themselves are required on $\mathcal Z$.
+ 
+ \section{General State-Dependent Tube Bounds}\label{sec:general}
+-\subsection{State feedback and a computable disturbance bound}\label{sec:state-feedback}
++\subsection{Tracking-Error Radius Propagation under State Feedback}\label{sec:state-feedback}
+ With exact state measurements, apply $u=v+K e_{\mathrm{tot}}$ and propagate $\dot z=f_0(z,v)$. Let $A=\partial f_0/\partial x$ and $B=\partial f_0/\partial u$. Suppose
+ \begin{equation}\label{eq:tracking-contraction}
+ (A+BK)^\top P+P(A+BK)\preceq-2\rho P,\qquad\rho>0,
+ \end{equation}
+ on the admissible set. Integration along the nominal-to-true segment gives
+ \begin{equation}\label{eq:state-feedback-error}
+-\frac{d}{dt}\norm{e_{\mathrm{tot}}}_P\le-\rho\norm{e_{\mathrm{tot}}}_P+b(x,u).
++\frac{d}{dt}\norm{e_{\mathrm{tot}}}_P\le-\rho\norm{e_{\mathrm{tot}}}_P+b_d(x,u).
+ \end{equation}
+ For a radius $\ell\ge0$, use a nonnegative locally Lipschitz function satisfying
+ \begin{equation}\label{eq:b-sf}
+ \bar b_{\rm sf}(z,v,\ell)\ge
+ \underbrace{\sup_{\norm{e_{\mathrm{tot}}}_P\le\ell}
+-b(z+e_{\mathrm{tot}},v+K e_{\mathrm{tot}})}_{b_{\rm sf}^{\star}(z,v,\ell)}.
++b_d(z+e_{\mathrm{tot}},v+K e_{\mathrm{tot}})}_{b_{\rm sf}^{\star}(z,v,\ell)}.
+ \end{equation}
+ The radius is propagated with this selected upper bound,
+ \begin{equation}\label{eq:state-feedback-radius}
+@@ -129,15 +131,15 @@
+ 
+ Put $\kappa_P=\norm{KT^{-1}}_2$ and obtain a feedback-direction Lipschitz constant from
+ \begin{equation}\label{eq:b-feedback-lipschitz}
+-|b(z+\delta,v+K\delta)-b(z,v)|\le L_{b,K}\norm\delta_P.
++|b_d(z+\delta,v+K\delta)-b_d(z,v)|\le L_{b,K}\norm\delta_P.
+ \end{equation}
+ The value $L_{b,K}=L_x+L_u\kappa_P$ follows from~\eqref{eq:b-lipschitz}. Direct computation along the feedback direction can reduce it. One computable bound is
+ \begin{equation}\label{eq:b-sf-lip}
+-\bar b_{\rm sf}(z,v,\ell)=b(z,v)+L_{b,K}\ell,
++\bar b_{\rm sf}(z,v,\ell)=b_d(z,v)+L_{b,K}\ell,
+ \end{equation}
+ which gives
+ \begin{equation}\label{eq:state-feedback-lip}
+-\dot\ell=-(\rho-L_{b,K})\ell+b(z,v).
++\dot\ell=-(\rho-L_{b,K})\ell+b_d(z,v).
+ \end{equation}
+ This has the nominal-mismatch-plus-variation structure used in~\cite{dubied2026,sasfi2023}, with constants determined by the present model and metric.
+ 
+@@ -153,7 +155,7 @@
+ \end{equation}
+ Integrating~\eqref{eq:observer-contraction-general} and applying Cauchy--Schwarz gives
+ \begin{equation}\label{eq:observer-norm-bound}
+-\frac{d}{dt}\norm e_P\le-\rho_o\norm e_P+b(x,u)+b_\eta(x).
++\frac{d}{dt}\norm e_P\le-\rho_o\norm e_P+b_d(x,u)+b_\eta(x).
+ \end{equation}
+ For the fixed metric and observer gain, compute the finite constant
+ \begin{equation}\label{eq:output-coupling}
+@@ -175,33 +177,33 @@
+ If $\mathcal T(z,v,r,s)\subseteq\mathcal Z$, then for every $\norm e_P\le r$, $\norm\delta_P\le s$, and independent $\theta_o,\theta_c\in[0,1]$,
+ \begin{equation}\label{eq:domain-segments}
+ \begin{aligned}
+-\mathcal S_o&:=\{(z+\delta+\theta_o e,v+K\delta):\theta_o\in[0,1]\}\subseteq\mathcal Z,\\
+-\mathcal S_c&:=\{(z+\theta_c\delta,v+\theta_cK\delta):\theta_c\in[0,1]\}\subseteq\mathcal Z.
++\mathcal S_o&:=\{(z+\delta+\theta_o e,v+K\delta):\theta_o\in[0,1]\}\subseteq\mathcal T\subseteq\mathcal Z,\\
++\mathcal S_c&:=\{(z+\theta_c\delta,v+\theta_cK\delta):\theta_c\in[0,1]\}\subseteq\mathcal T\subseteq\mathcal Z.
+ \end{aligned}
+ \end{equation}
+ \end{proposition}
+ \begin{proof}
+ For $\mathcal S_o$, use the represented error pair $(\theta_o e,\delta)$, whose norms are at most $(r,s)$. For $\mathcal S_c$, use $(0,\theta_c\delta)$. Both pairs are in the defining error balls of~\eqref{eq:tube-cross-section}. Thus both segments lie in $\mathcal T$, giving the stated inclusions for an arbitrary admissible set $\mathcal Z$.
+ \end{proof}
+-The MPC tightening in~\eqref{eq:tightening} enforces $\mathcal T\subseteq\mathcal Z$. This provides the path-containment property used in the state-feedback construction of~\cite{sasfi2023}, here directly from the full error cross-section.
++As in~\cite[Proposition~5]{sasfi2023}, the tightening~\eqref{eq:tightening} guarantees that the paths used in the contraction analysis remain admissible. Here, this follows because both interpolation segments are contained in the error cross-section $\mathcal T$.
+ 
+ Select nonnegative locally Lipschitz functions satisfying
+ \begin{subequations}\label{eq:tube-envelopes}
+ \begin{align}
+-\bar b_d(z,v,r,s)&\ge\sup_{(x,u)\in\mathcal T(z,v,r,s)}b(x,u),\label{eq:process-tube-bound}\\
++\bar b_d(z,v,r,s)&\ge\sup_{(x,u)\in\mathcal T(z,v,r,s)}b_d(x,u),\label{eq:process-tube-bound}\\
+ \bar b_\eta(z,r,s)&\ge\sup_{(x,u)\in\mathcal T(z,v,r,s)}b_\eta(x).\label{eq:noise-tube-bound}
+ \end{align}
+ \end{subequations}
+ The selected functions are evaluated in the prediction ODE. For the explicit Lipschitz construction, set $\hat x=z+\delta$. The bounds~\eqref{eq:b-lipschitz}, \eqref{eq:b-feedback-lipschitz}, and~\eqref{eq:noise-lipschitz} imply
+ \begin{align*}
+-b(x,u)&\le b(\hat x,u)+L_x\norm e_P
+-\le b(z,v)+L_{b,K}\norm\delta_P+L_x\norm e_P,\\
++b_d(x,u)&\le b_d(\hat x,u)+L_x\norm e_P
++\le b_d(z,v)+L_{b,K}\norm\delta_P+L_x\norm e_P,\\
+ b_\eta(x)&\le b_\eta(z)+L_\eta(\norm\delta_P+\norm e_P).
+ \end{align*}
+ Thus a pair satisfying~\eqref{eq:tube-envelopes} is
+ \begin{subequations}\label{eq:explicit-tube-bounds}
+ \begin{align}
+-\bar b_d(z,v,r,s)&=b(z,v)+L_xr+L_{b,K}s,\label{eq:explicit-process-bound}\\
++\bar b_d(z,v,r,s)&=b_d(z,v)+L_xr+L_{b,K}s,\label{eq:explicit-process-bound}\\
+ \bar b_\eta(z,r,s)&=b_\eta(z)+L_\eta(r+s).\label{eq:explicit-noise-bound}
+ \end{align}
+ \end{subequations}
+@@ -233,7 +235,7 @@
+ For each represented pair, both Jacobian segments lie in $\mathcal T$ by Proposition~\ref{prop:domain-containment}. At $\norm e_P=r$ and $\norm\delta_P\le s$, equations~\eqref{eq:observer-norm-bound} and~\eqref{eq:tube-envelopes} give
+ \[
+ \frac{d}{dt}(\norm e_P-r)
+-\le b(x,u)+b_\eta(x)-\bar b_d(z,v,r,s)-\bar b_\eta(z,r,s)\le0.
++\le b_d(x,u)+b_\eta(x)-\bar b_d(z,v,r,s)-\bar b_\eta(z,r,s)\le0.
+ \]
+ At $\norm\delta_P=s$ and $\norm e_P\le r$, equations~\eqref{eq:tracking-bound} and~\eqref{eq:noise-tube-bound} give
+ \[
+@@ -289,7 +291,7 @@
+ \le c_j.
+ \end{equation}
+ This expression gives the exact worst-case affine constraint value over all estimation and tracking error pairs satisfying their respective radius bounds. The margins vary along the prediction through $r$ and $s$.
+-Impose~\eqref{eq:tightening}, or~\eqref{eq:affine-tightening} for affine constraints, and $r_{\tau\mid t},s_{\tau\mid t}\ge0$ at every prediction time $\tau\in[0,H_p]$. Proposition~\ref{prop:domain-containment} then guarantees the Jacobian segments lie in the certificate region $\mathcal Z$. A numerical implementation that checks constraints only at selected prediction times must additionally establish constraint satisfaction between those times.
++Impose~\eqref{eq:tightening}, or~\eqref{eq:affine-tightening} for affine constraints, and $r_{\tau\mid t},s_{\tau\mid t}\ge0$ at every prediction time $\tau\in[0,H_p]$. Proposition~\ref{prop:domain-containment} then guarantees that the interpolation segments used in the error-dynamics derivation in Section~\ref{sec:direct-output} lie in the certificate region $\mathcal Z$. A numerical implementation that checks constraints only at selected prediction times must additionally establish constraint satisfaction between those times.
+ At update $t$, minimize the predicted horizon cost
+ \begin{equation}\label{eq:cost}
+ J_t=\int_0^{H_p}\ell(z_{\tau\mid t},v_{\tau\mid t})\,d\tau+V_f(z_{H_p\mid t}),
+@@ -327,12 +329,12 @@
+ \end{equation}
+ on the nominal projection of $\Omega_f$. Here $\partial V_f/\partial z\in\R^{1\times n}$ is a row derivative and $f_0\in\R^{n\times1}$, so their product is scalar.
+ \end{assumption}
+-A sufficient product construction uses a compact nominal terminal set $Z_f$, invariant under $v=\kappa_f(z)$, and
++A sufficient product construction uses a compact nominal terminal set $Z_f$, invariant under $v=\kappa_f(z)$, and the terminal error-radius box
+ \begin{equation}\label{eq:radius-box}
+ \mathcal B_f:=[0,r_f]\times[0,s_f],\qquad
+ \Omega_f=Z_f\times\mathcal B_f.
+ \end{equation}
+-For each $z\in Z_f$, impose the tightened constraints at $(r_f,s_f)$ and the radius-face conditions
++For each $z\in Z_f$, impose the tightened constraints at $(r_f,s_f)$ and require the radius dynamics to point into or along the boundary of $\mathcal B_f$:
+ \begin{equation}\label{eq:box-boundaries}
+ \begin{aligned}
+ F_o(z,\kappa_f(z),0,s)&\ge0,&
+@@ -341,7 +343,12 @@
+ F_s(z,\kappa_f(z),r,s_f)&\le0
+ \end{aligned}
+ \end{equation}
+-for $0\le r\le r_f$, $0\le s\le s_f$. The lower-face conditions follow from the nonnegative bounds in~\eqref{eq:tubes}. The upper-face conditions bound growth under the terminal controller. These requirements are local to $Z_f$ and its represented error tubes. Invariance of $Z_f$ and $\mathcal B_f$, together with nesting of the tightened sets, gives the augmented invariance required in Assumption~\ref{ass:terminal}. Appendix~\ref{app:radius-box} proves this product construction.
++for $0\le r\le r_f$, $0\le s\le s_f$. The lower-face conditions follow from the nonnegative bounds in~\eqref{eq:tubes}. The upper-face conditions bound growth under the terminal controller. These requirements are local to $Z_f$ and its represented error tubes. Invariance of $Z_f$ and $\mathcal B_f$ under the terminal dynamics makes $\Omega_f$ invariant, as required in Assumption~\ref{ass:terminal}. For $0\le r\le r_f$ and $0\le s\le s_f$, the error cross-sections satisfy
++\begin{equation}\label{eq:terminal-cross-section-nesting}
++\mathcal T(z,\kappa_f(z),r,s)
++\subseteq\mathcal T(z,\kappa_f(z),r_f,s_f).
++\end{equation}
++Hence, satisfying the tightened constraints at $(r_f,s_f)$ ensures constraint satisfaction for every radius pair in $\mathcal B_f$. Appendix~\ref{app:radius-box} proves this product construction.
+ 
+ For $Z_f=\{z_{\rm ref}\}$ with $f_0(z_{\rm ref},\kappa_f(z_{\rm ref}))=0$, the conditions are checked only at the nominal equilibrium and its error tubes. Larger uncertainty along the prediction horizon is handled by~\eqref{eq:tubes}. A predicted radius may exceed the terminal radii before reaching $\Omega_f$.
+ 
+@@ -367,7 +374,7 @@
+ s^c_{0\mid t+h}=s_{h\mid t}.
+ \]
+ The estimation-radius update rule~\eqref{eq:radius-update} sets $r_{0\mid t+h}=r_{h\mid t}$, so the candidate has the required initial radius $r^c_{0\mid t+h}=r_{0\mid t+h}$. Lemma~\ref{lem:tube}, applied over the previous control interval, ensures $\norm{e_{t+h}}_P\le r_{h\mid t}$ and $\norm{\hat x_{t+h}-z_{h\mid t}}_P\le s_{h\mid t}$.
+-Using the shifted initial center and tracking radius therefore yields
++Reusing the previous plan's predicted center and tracking radius at time $t+h$ therefore yields
+ \[
+ \norm{\hat x_{t+h}-z^c_{0\mid t+h}}_P
+ =\norm{\hat x_{t+h}-z_{h\mid t}}_P
+@@ -452,7 +459,7 @@
+ \]
+ over the corresponding box components. The triangle inequality gives the process bound
+ \[
+-b(x)=B_{\rm rest}+B_{\rm acc}a(x).
++b_d(x)=B_{\rm rest}+B_{\rm acc}a(x).
+ \]
+ For a represented tube inside $\mathcal Z$, equation~\eqref{eq:velocity-bound-general} gives
+ \begin{equation}\label{eq:local-speed-bound}
+@@ -572,15 +579,15 @@
+ \dot a=
+ \frac{e_{\mathrm{tot}}^\top P\bar A_K e_{\mathrm{tot}}+e_{\mathrm{tot}}^\top Pd}{a}
+ \stackrel{\eqref{eq:tracking-contraction},\,\eqref{eq:physical-bound}}{\le}
+--\rho a+b(x,u).
+-\]
+-At $a=0$ the outward norm velocity is bounded by $b(x,u)$.
++-\rho a+b_d(x,u).
++\]
++At $a=0$ the outward norm velocity is bounded by $b_d(x,u)$.
+ 
+ \subsection{Proof of the explicit radius comparison}
+ We prove containment under~\eqref{eq:state-feedback-lip}. At the radius boundary,~\eqref{eq:b-sf} bounds the disturbance contribution by $\bar b_{\rm sf}$. The locally Lipschitz dynamics and this boundary condition give invariance of the error ball. For the explicit Lipschitz choice, substitution of~\eqref{eq:b-feedback-lipschitz} gives, on the certificate region,
+ \begin{align*}
+ \frac{d}{dt}(a-\ell)
+-&\le-\rho a+b(x,u)+(\rho-L_{b,K})\ell-b(z,v)\\
++&\le-\rho a+b_d(x,u)+(\rho-L_{b,K})\ell-b_d(z,v)\\
+ &\stackrel{\eqref{eq:b-feedback-lipschitz}}{\le}
+ -(\rho-L_{b,K})(a-\ell).
+ \end{align*}
+@@ -597,9 +604,9 @@
+ &\stackrel{\eqref{eq:observer-contraction-general}}{\le}
+ -\rho_o a+\norm d_P+\norm{LF\eta}_P\\
+ &\stackrel{\eqref{eq:physical-bound},\,\eqref{eq:noise-bound}}{\le}
+--\rho_o a+b(x,u)+b_\eta(x).
++-\rho_o a+b_d(x,u)+b_\eta(x).
+ \end{align*}
+-At $e=0$, $\dot e=d-LF\eta$, whose norm is bounded by $b+b_\eta$. This supplies the zero-radius boundary bound used in Lemma~\ref{lem:tube}.
++At $e=0$, $\dot e=d-LF\eta$, whose norm is bounded by $b_d+b_\eta$. This supplies the zero-radius boundary bound used in Lemma~\ref{lem:tube}.
+ 
+ \subsection{Proof of the tracking inequality}\label{app:tracking-bound}
+ We prove~\eqref{eq:tracking-bound}. Parameterize the feedback segment by
+@@ -662,7 +669,7 @@
+ \section{Proof of the Product Terminal Construction}\label{app:radius-box}
+ We prove the sufficient construction~\eqref{eq:radius-box} under~\eqref{eq:box-boundaries}. Fix $z\in Z_f$ and apply $v=\kappa_f(z)$. Each face condition points into or tangent to $\mathcal B_f$. Local Lipschitz continuity gives invariance of this rectangle under the terminal controller. Since the nominal terminal dynamics also leave $Z_f$ invariant, the product $Z_f\times\mathcal B_f$ is invariant.
+ 
+-The tightened sets are nested in the radii. Thus tightening at $(r_f,s_f)$ gives $\mathcal T(z,\kappa_f(z),r,s)\subseteq\mathcal Z$ for every $(r,s)\in\mathcal B_f$. The upper-face inequalities can equivalently be checked as
++The inclusion~\eqref{eq:terminal-cross-section-nesting} shows that tightening at $(r_f,s_f)$ gives $\mathcal T(z,\kappa_f(z),r,s)\subseteq\mathcal Z$ for every $(r,s)\in\mathcal B_f$. The upper-face inequalities can equivalently be checked as
+ \[
+ \bar b_d(z,\kappa_f(z),r_f,s)+\bar b_\eta(z,r_f,s)\le\rho_o r_f,\quad 0\le s\le s_f,
+ \]
+@@ -765,7 +772,7 @@
+ \end{equation}
+ For a locally Lipschitz amplitude $a(x)$, specializing the physical mismatch bound~\eqref{eq:physical-bound} to this disturbance family gives
+ \[
+-b(x,u)=\max_{w\in\cW_0}\norm{TE_0D(a(x))w}_2.
++b_d(x,u)=\max_{w\in\cW_0}\norm{TE_0D(a(x))w}_2.
+ \]
+ It is locally Lipschitz because $D$ is affine and $\cW_0$ is compact. The following matrix construction obtains $Q_o$ directly and does not require evaluation of this norm bound.
+ The inclusion follows from the centered box bounds $|w_j|\le\bar w_j$: increasing $a$ enlarges the bounds of the selected components while leaving the others fixed. It remains valid after applying $E_0$.
