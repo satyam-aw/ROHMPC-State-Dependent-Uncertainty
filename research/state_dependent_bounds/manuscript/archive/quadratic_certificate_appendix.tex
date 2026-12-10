@@ -1,0 +1,383 @@
+% Historical manuscript fragment, archived on 10 December 2026.
+% Former Appendix F and its hidden reproducibility notes, from commit 2f8cc6f.
+% Retained for provenance; not included in the current manuscript build.
+% Uses definitions and labels from the corresponding historical main.tex.
+
+\section{Earlier Quadratic-Certificate Calculation}\label{app:quadratic-archive}
+This appendix records the previous quadratic observer-certificate construction and its saved Falcon propagation. It provides the algebra and numerical provenance of that earlier calculation.
+
+\subsection{Global baseline certificate}\label{legacy-sec:baseline}\label{sec:reuse}
+This section specializes the general model to $h(x)=Cx$ and a fixed noise set $\mathcal N_0$ contained in the certified global uncertainty envelope. Define the constant injection bound
+\[
+ b_{\eta,0}:=\max_{\eta\in\mathcal N_0}\norm{LF\eta}_P.
+\]
+For this specialization write $V_e:=e^\top Pe$. These choices match the saved observer certificate. State-dependent noise and nonlinear outputs are covered by Section~\ref{sec:general} when their corresponding envelope and contraction conditions are available; their extension has not been evaluated in the saved Falcon experiment.
+For this realization, write $d=E_0w_x$ with $E_0\in\R^{n\times m}$ and $w_x\in\mathcal W(x,u)$. Assume the local component sets satisfy
+\[
+\mathcal W(x,u)\subseteq\cW_0,
+\qquad \cW_0=\{w\in\R^m:|w_j|\le\bar w_j,\ j=1,\ldots,m\},\quad\bar w_j>0.
+\]
+The global box is used only to reuse the existing observer certificate. The general mismatch construction in Section~\ref{sec:general} does not require this geometry.
+\paragraph{LMIs and error inequality.}
+The starting point is the offline robust output-feedback design of Benders et al.~\cite{benders2025}. Let $\epsilon\ge0$ denote the constant estimation-error radius supplied by its global observer certificate, expressed here in the $P$-norm:
+\[
+\norm{x-\hat x}_P\le\epsilon,
+\qquad\text{equivalently}\qquad V_e\le\epsilon^2.
+\]
+This invariant bound holds provided $V_{e,0}\le\epsilon^2$ and the global baseline satisfies the certificate-validity conditions in Assumption~\ref{ass:domain}.
+
+This subsection recovers the constant radius $\epsilon$ from the global certificate; Section~\ref{legacy-sec:local-envelope} then constructs the local process-envelope reduction.
+For a vector $d\in\R^n$, introduce the symmetric off-diagonal block
+\begin{equation}
+\mathcal S(d)=\begin{bmatrix}0&d\\d^\top&0\end{bmatrix}.
+\end{equation}
+For the linear output, $A_o=A-LC$. The saved construction gives a differential inequality directly for $V_e$:
+\begin{equation}\label{legacy-eq:pointwise-allowance}
+ \dot V_e\le-\lambda V_e+Q_o(x,u),\qquad\lambda>0.
+\end{equation}
+In the global baseline the additive error bound is constant,
+\[
+Q_o(x,u)\equiv q_0=\lambda\epsilon^2.
+\]
+Let $W$ and $H$ be symmetric process and noise envelope matrices, respectively. The following observer-certificate LMIs are taken from the ROHMPC implementation accompanying Benders et al.~\cite{benders2025,rohmpc}, specialized to a constant metric and expressed in the present notation. They are sufficient design conditions for $\dot V_e+\lambda V_e\le q_0$:
+\begin{subequations}\label{legacy-eq:lmis}
+\begin{align}
+\mathcal S(E_0w)&\preceq W &&\forall w\in\cW_0,\label{legacy-eq:baseline-process}\\
+\mathcal S(-LF\eta)&\preceq H &&\forall\eta\in\mathcal N_0,\label{legacy-eq:baseline-noise}\\
+W+H+\begin{bmatrix}XA_o^\top+A_oX+\lambda X&0\\0&-q_0\end{bmatrix}&\preceq0.
+\end{align}
+\end{subequations}
+The last inequality is a condition on the pointwise observer Jacobian $A_o$ defined in Section~\ref{sec:direct-output}. It must hold along the true-to-estimated state segments of Assumption~\ref{ass:domain}.
+
+To see explicitly how these LMIs imply the error bound, first use the global baseline uncertainty $w_x\in\cW_0$, writing $w=w_x$. Using the segment average~\eqref{eq:observer-segment}, the error dynamics are
+\[
+\dot e=\bar A_oe+d_e,\qquad d_e:=E_0w-LF\eta.
+\]
+The affine dynamics LMI remains valid with $A_o$ replaced by $\bar A_o$, by the segment argument in Section~\ref{sec:direct-output}.
+
+Adding the two envelope inequalities and the dynamics LMI cancels the auxiliary matrix terms $W$ and $H$. Evaluating the resulting quadratic form at $[Pe;1]$ gives
+\begin{equation}\label{legacy-eq:global-dissipation}
+\dot V_e\le-\lambda V_e+q_0.
+\end{equation}
+The expanded calculation and equivalent congruence transformation are given in Appendix~\ref{legacy-app:observer-certificate}.
+
+\subsection{Saved quadratic-radius propagation}
+The earlier run propagates $R\ge V_e$ and uses $r:=\sqrt R$ when forming the speed and tracking bounds. A cross-section bound satisfies
+\begin{equation}\label{legacy-eq:forcing-supremum}
+q_{\rm tube}(z,v,r,s)\ge
+\sup_{(x,u)\in\mathcal T(z,v,r,s)}Q_o(x,u).
+\end{equation}
+The propagated equations are
+\begin{equation}\label{legacy-eq:comparison-global}
+\dot R=-\lambda R+q_{\rm tube}(z,v,\sqrt R,s),\qquad
+\dot s=-\rho s+\gamma\sqrt R+b_{\eta,0}.
+\end{equation}
+For the global choice $q_{\rm tube}=q_0=\lambda\epsilon^2$,
+\begin{equation}\label{legacy-eq:global-solution}
+R_t=\epsilon^2+(R_0-\epsilon^2)e^{-\lambda t}.
+\end{equation}
+The recorded initial condition $R_0=\epsilon^2$ yields the constant radius $\sqrt R=\epsilon$. The quadratic inequality~\eqref{legacy-eq:pointwise-allowance} is supplied directly by the offline LMIs.
+
+\subsection{Local process-envelope reduction}\label{legacy-sec:local-envelope}
+The objective is to replace the global observer forcing $q_0$ by a smaller error bound that remains valid for the local process set. Starting from the model $d=E_0w_x$, $w_x\in\mathcal W(x,u)$, we now specialize to a family parameterized by a scalar amplitude:
+\begin{equation}\label{legacy-eq:scheduled-set}
+\mathcal W(x,u)=\mathcal W(x)=D(a(x))\cW_0,
+\qquad \beta\le a(x)\le1,\quad 0<\beta<1.
+\end{equation}
+Thus $w_x=D(a(x))w$ for some $w\in\cW_0$. Choose a fixed subset $\mathcal J\subseteq\{1,\ldots,m\}$ identifying the disturbance components assumed to vary with the operating state; the remaining components retain their global bounds. This is a modeling choice, and selecting all components is permitted. Define
+\[
+D(a)=\diag(d_1(a),\ldots,d_m(a)),\qquad
+ d_j(a)=\begin{cases}a,&j\in\mathcal J,\\1,&j\notin\mathcal J.\end{cases}
+\]
+This construction is affine in $a$, has $D(1)=I$, and produces nested sets:
+\begin{equation}\label{legacy-eq:set-nesting}
+\beta\le a_1\le a_2\le1
+\quad\Longrightarrow\quad
+E_0D(a_1)\cW_0\subseteq E_0D(a_2)\cW_0.
+\end{equation}
+For a locally Lipschitz amplitude $a(x)$, specializing the physical mismatch bound~\eqref{eq:physical-bound} to this disturbance family gives
+\[
+b_d(x,u)=\max_{w\in\cW_0}\norm{TE_0D(a(x))w}_2.
+\]
+It is locally Lipschitz because $D$ is affine and $\cW_0$ is compact. The following matrix construction obtains $Q_o$ directly and does not require evaluation of this norm bound.
+The inclusion follows from the centered box bounds $|w_j|\le\bar w_j$: increasing $a$ enlarges the bounds of the selected components while leaving the others fixed. It remains valid after applying $E_0$.
+
+The scalar parameter serves two purposes: affine $D(a)$ makes the vertex quadratics defined before~\eqref{legacy-eq:vertex-maximum} convex in $a$, enabling the endpoint chord bound; nested disturbance sets allow an upper bound on $a(x)$ to cover the predicted tube.
+
+A general matrix $D(x)$ can also describe state-dependent uncertainty, but need not have these properties. Its disturbance envelope would require a different bounding argument. Section~\ref{legacy-sec:velocity-envelope} specifies the velocity-dependent choice of $a(x)$.
+
+Let $W\in\mathbb S^{n+1}$ satisfy the baseline process-envelope inequality~\eqref{legacy-eq:baseline-process}, where $\mathbb S^{n+1}$ denotes the symmetric $(n+1)\times(n+1)$ matrices. Introduce block notation for this envelope matrix:
+\begin{equation}
+W=\begin{bmatrix}Q&h_w\\h_w^\top&c\end{bmatrix},\qquad Q\succ0.
+\end{equation}
+Here $Q\in\mathbb S^n$ is the upper-left block, $h_w\in\R^n$ is the off-diagonal block, and $c\in\R$ is the bottom-right entry. These are fixed blocks of the global baseline envelope matrix $W$; the subscript in $h_w$ does not indicate dependence on the disturbance $w$. The following local construction assumes $Q\succ0$, keeps $Q$ and $h_w$ fixed, and reduces the scalar entry $c$ to accommodate smaller disturbance sets.
+
+Taking the Schur complement with respect to $Q\succ0$ gives
+\begin{equation}\label{legacy-eq:schur}
+\mathcal S(E_0D(a)w)\preceq W
+\iff (E_0D(a)w-h_w)^\top Q^{-1}(E_0D(a)w-h_w)\le c.
+\end{equation}
+At $a=1$, the matrix inequality in~\eqref{legacy-eq:schur} is the baseline process-envelope inequality~\eqref{legacy-eq:baseline-process}.
+The matrix $Q^{-1}$ determines the quadratic weighting, $h_w$ its center, and $c$ the admissible level. The box $\cW_0$ has $2^m$ vertices $w^{(i)}$, obtained by choosing each component as $\pm\bar w_j$. Define
+\[
+\phi(w,a):=(E_0D(a)w-h_w)^\top Q^{-1}(E_0D(a)w-h_w),
+\qquad \phi_i(a):=\phi(w^{(i)},a).
+\]
+Here $\phi_i$ is the expression at the fixed vertex $w^{(i)}$, regarded as a function of the scale $a$. Their pointwise maximum is
+\begin{equation}\label{legacy-eq:vertex-maximum}
+g(a)=\max_{i=1,\ldots,2^m}\phi_i(a)
+=\max_{w\in\operatorname{vert}(\cW_0)}\phi(w,a).
+\end{equation}
+For fixed $a$, $\phi(\cdot,a)$ is convex, so its maximum over the box is attained at a vertex:
+$g(a)=\max_{w\in\cW_0}\phi(w,a)$. Affine dependence of $D(a)$ makes each $\phi_i(a)$ convex in $a$; hence their maximum $g$ is convex. Nestedness also gives $g(\beta)\le g(1)$.
+A convex function lies below its endpoint chord. Consequently,
+\begin{equation}\label{legacy-eq:chord}
+g(a)\le g(1)-\frac{1-a}{1-\beta}\bigl(g(1)-g(\beta)\bigr).
+\end{equation}
+The convexity calculations, geometric interpretation, and secant-slope comparison are given in Appendix~\ref{legacy-app:vertex-convexity}. The following proposition transfers this reduction to the process-envelope entry $c$ and the observer forcing $q_0$ by reducing both by the same amount.
+\begin{proposition}[Local forcing from a fixed certificate]\label{legacy-prop:local}
+Suppose the baseline certificate~\eqref{legacy-eq:lmis} holds exactly, $Q\succ0$, and the local disturbance sets have the structure~\eqref{legacy-eq:scheduled-set}. Choose
+$0\le\Delta\le g(1)-g(\beta)$ and define
+\begin{align}
+\theta(a)&=\frac{1-a}{1-\beta},\\
+W(a)&=\begin{bmatrix}Q&h_w\\h_w^\top&c-\Delta\theta(a)\end{bmatrix},\\
+q(a)&=q_0-\Delta\theta(a).\label{legacy-eq:q}
+\end{align}
+For every $a\in[\beta,1]$, the reduced envelope satisfies $\mathcal S(E_0D(a)w)\preceq W(a)$ for all $w\in\cW_0$. Together with the unchanged noise envelope, this gives the derivative bound
+$\dot V_e\le-\lambda V_e+q(a)$.
+\end{proposition}
+\begin{proof}
+\leavevmode\par\smallskip\noindent\textbf{Step 1: Validity of the reduced process envelope.}\par\nobreak\smallskip\noindent
+At $a=1$, $D(1)=I$. The process-envelope inequality~\eqref{legacy-eq:baseline-process} of the global baseline certificate, together with the Schur-complement equivalence~\eqref{legacy-eq:schur} and the vertex-maximum identity~\eqref{legacy-eq:vertex-maximum}, implies
+\[
+c\ge\max_{w\in\cW_0}\phi(w,1)=\max_i\phi_i(1)=g(1).
+\]
+Equation~\eqref{legacy-eq:chord} and the choice of $\Delta$ give $g(a)\le c-\Delta\theta(a)$. Applying the Schur-complement equivalence~\eqref{legacy-eq:schur} with $c$ replaced by $c-\Delta\theta(a)$ proves the reduced process-envelope inequality. \par\medskip\noindent\textbf{Step 2: Preservation of the observer certificate.}\par\nobreak\smallskip\noindent
+To retain the dynamics certificate, reduce $q_0$ by the same amount as the bottom-right entry of $W$. Indeed, writing $B_o=XA_o^\top+A_oX+\lambda X$ gives
+\[
+W(a)+H+\diag(B_o,-q(a))
+=W+H+\diag(B_o,-q_0)\preceq0.
+\]
+Thus the disturbance envelope can shrink while the dynamics LMI remains identical. Adding the reduced process-envelope inequality and the unchanged noise-envelope inequality~\eqref{legacy-eq:baseline-noise}, together with this dynamics inequality, yields $\dot V_e\le-\lambda V_e+q(a)$ by the quadratic-form calculation in Appendix~\ref{legacy-app:observer-certificate}.
+\end{proof}
+This gives the quadratic error bound~\eqref{legacy-eq:pointwise-allowance} with $Q_o(x,u)=q(a(x))$. The proof is uniform for every $a\in[\beta,1]$ and every $w\in\cW_0$; it does not freeze $a(x)$ along a trajectory. Here $w$ is the baseline disturbance variable, whereas $w_x=D(a(x))w$ belongs to the local set. At $a=1$, $W(a)=W$ and $q(a)=q_0$. For smaller $a$, the chord bound gives a guaranteed process-envelope reduction, which is transferred to the observer forcing without changing the metric or gains. The construction therefore follows the sequence
+\[
+\mathcal W(x)=D(a(x))\cW_0
+\ \longrightarrow\ g(a)\ \longrightarrow\ W(a)\ \longrightarrow\ q(a).
+\]
+Here $\mathcal W(x)$ is a set of admissible disturbance components, $E_0w_x$ is the physical disturbance, $W(a)$ is its auxiliary matrix envelope, and $q(a)$ is the scalar forcing error bound in the estimation-error inequality. For use in MPC, $x$ is unknown. We must next bound $a(x)$ over the predicted error tube so that the same local forcing is valid for every true state represented by that tube. For the recorded positive-$R$ propagation, choose $\Delta$ such that $q_0-\Delta>0$.
+\subsection{Velocity-Dependent Disturbance Bound over the Predicted Tube}\label{legacy-sec:velocity-envelope}
+
+Use the velocity selector $S_v$ and conversion factor $c_v$ defined in Section~\ref{sec:velocity-tube}.
+Consider the velocity-dependent amplitude law
+\begin{equation}\label{legacy-eq:velocity-amplitude}
+a(x)=\beta+(1-\beta)\frac{\norm{S_vx}_2^2}{v_{\max}^2},\qquad
+\norm{S_vx}_2\le v_{\max}.
+\end{equation}
+The amplitude enters the physical process disturbance through
+\[
+d(x,w)=E_0D(a(x))w,\qquad w\in\cW_0.
+\]
+The matrix $D(a)$ is the component scaling defined in Section~\ref{legacy-sec:local-envelope}. Thus a bound on true speed determines an enclosing local process-disturbance set.
+
+Combining the tube bound in Section~\ref{sec:velocity-tube} with the certified domain bound $\norm{S_vx}_2\le v_{\max}$ defines
+\begin{equation}\label{legacy-eq:local-speed-bound}
+v_{\rm up}:=\min\{v_{\max},\norm{S_vz}_2+c_v(r+s)\}.
+\end{equation}
+Thus $v_{\rm up}$ bounds true speed for every state in the predicted error tube that lies in the certified domain. The cap $v_{\max}$ requires domain containment of the true-state tube; a bound on the nominal speed alone does not establish it.
+
+Since the amplitude law~\eqref{legacy-eq:velocity-amplitude} is nondecreasing in speed,
+\begin{equation}\label{legacy-eq:local-amplitude-bound}
+a(x)\le a_{\rm up}:=\beta+(1-\beta)(v_{\rm up}/v_{\max})^2.
+\end{equation}
+The set inclusion~\eqref{legacy-eq:set-nesting} then gives
+\[
+E_0D(a(x))\cW_0\subseteq E_0D(a_{\rm up})\cW_0.
+\]
+Since $\Delta\ge0$, the error bound $q(a)$ is nondecreasing in $a$. For every state in the predicted tube,
+\[
+Q_o(x,u)=q(a(x))\le q(a_{\rm up}(z,r,s)).
+\]
+Thus an implementable choice in~\eqref{legacy-eq:forcing-supremum} is $q_{\rm tube}(z,v,r,s):=q(a_{\rm up}(z,r,s))$. It bounds the whole cross-section without an additional Lipschitz correction. Proposition~\ref{legacy-prop:local} then gives
+\begin{equation}\label{legacy-eq:local-observer-bound}
+\dot V_e\le-\lambda V_e+q(a_{\rm up}),\qquad
+q_{\rm tube}(z,v,r,s):=q(a_{\rm up}).
+\end{equation}
+More explicitly, the scalar used in the estimation-radius dynamics is
+\[
+q_{\rm tube}(z,v,r,s)=q_0-\Delta\frac{1-a_{\rm up}(z,r,s)}{1-\beta}.
+\]
+The local uncertainty model specifies $a(x)$, while the predicted state and radii determine its enclosing value $a_{\rm up}$. Since $q(a_{\rm up})\le q_0$, an integrating-factor comparison of the two $R$ equations gives $R_{\rm loc}\le R_{\rm glob}$ and hence $r_{\rm loc}\le r_{\rm glob}$. The tracking equations then give $s_{\rm loc}\le s_{\rm glob}$ for common initial radii.
+
+\subsection{Proof of the quadratic observer inequality}\label{legacy-app:observer-certificate}
+To prove~\eqref{legacy-eq:global-dissipation}, use the error dynamics $\dot e=\bar A_oe+d_e$, with $d_e=E_0w-LF\eta$ and $\bar A_o$ defined in~\eqref{eq:observer-segment}. The dynamics LMI is first integrated along that segment, so its pointwise $A_o$ is replaced by $\bar A_o$. The following calculation expands the implication from~\eqref{legacy-eq:lmis} to~\eqref{legacy-eq:global-dissipation}.
+Rewrite the first two inequalities in \eqref{legacy-eq:lmis} as $\mathcal S(E_0w)-W\preceq0$ and $\mathcal S(-LF\eta)-H\preceq0$, and add the third. The auxiliary matrix terms $W$ and $H$ cancel:
+\[
+\underbrace{\mathcal S(E_0w)-W}_{\preceq0}
++\underbrace{\mathcal S(-LF\eta)-H}_{\preceq0}
++\underbrace{W+H+\diag(X\bar A_o^\top+\bar A_oX+\lambda X,-q_0)}_{\preceq0}
+\preceq0.
+\]
+Since $\mathcal S$ is linear,
+\[
+\mathcal S(E_0w)+\mathcal S(-LF\eta)=\mathcal S(d_e),
+\]
+so the resulting matrix inequality is
+\[
+M:=\begin{bmatrix}
+X\bar A_o^\top+\bar A_oX+\lambda X&d_e\\
+d_e^\top&-q_0
+\end{bmatrix}\preceq0.
+\]
+Negative semidefiniteness means $\xi^\top M\xi\le0$ for every vector $\xi$. Choosing $\xi=[Pe;1]$ and using $PX=XP=I$ and constant $P$ gives
+\begin{align*}
+\begin{bmatrix}Pe\\1\end{bmatrix}^{\!\top}M\begin{bmatrix}Pe\\1\end{bmatrix}
+&=e^\top P(X\bar A_o^\top+\bar A_oX+\lambda X)Pe+2e^\top Pd_e-q_0\\
+&=e^\top(\bar A_o^\top P+P\bar A_o)e+2e^\top Pd_e+\lambda e^\top Pe-q_0\\
+&=\dot V_e+\lambda V_e-q_0\le0.
+\end{align*}
+This establishes the error inequality~\eqref{legacy-eq:global-dissipation}.
+Equivalently, define the invertible matrix $G=\diag(P,1)$. The congruence transformation of $M$ by $G$ is
+\begin{equation}\label{legacy-eq:observer-congruence}
+G^\top MG=
+\begin{bmatrix}\bar A_o^\top P+P\bar A_o+\lambda P&Pd_e\\d_e^\top P&-q_0\end{bmatrix}\preceq0.
+\end{equation}
+Indeed, $v^\top G^\top MGv=(Gv)^\top M(Gv)\le0$ for every $v$; invertibility makes the two matrix inequalities equivalent. Evaluating the transformed matrix at $[e;1]$ is identical to evaluating $M$ at $[Pe;1]$, because $G[e;1]=[Pe;1]$. These inequalities hold for every admissible $w,\eta$.
+
+
+
+\subsection{Proof of the vertex maximum and chord bound}\label{legacy-app:vertex-convexity}
+Recall $\phi(w,a)$, its vertex values $\phi_i(a)$, and $g(a)$ from Section~\ref{legacy-sec:local-envelope}.
+\paragraph{Maximum over the disturbance box.}
+For fixed $a$, the Hessian with respect to $w$ is
+\[
+\nabla_w^2\phi(w,a)=2D(a)^\top E_0^\top Q^{-1}E_0D(a)\succeq0,
+\]
+so $\phi(\cdot,a)$ is convex. Any $w\in\cW_0$ can be written as $w=\sum_i\theta_iw^{(i)}$ with $\theta_i\ge0$ and $\sum_i\theta_i=1$. Therefore,
+\[
+\phi(w,a)\le\sum_i\theta_i\phi(w^{(i)},a)\le\max_i\phi_i(a)=g(a).
+\]
+Since every box point is a convex combination of its vertices and the vertices belong to the box, $g(a)=\max_{w\in\cW_0}\phi(w,a)$. Thus the vertex maximum bounds the entire disturbance box, including its interior.
+
+\paragraph{Convexity in the scheduling amplitude.}
+For a fixed vertex, the affine dependence of $D(a)$ permits the representation
+\[
+E_0D(a)w^{(i)}-h_w=a p_i+r_i,
+\qquad
+\phi_i''(a)=2p_i^\top Q^{-1}p_i\ge0,
+\]
+where $p_i,r_i$ are fixed vectors. Each vertex function is consequently convex in $a$, and their pointwise maximum $g$ is convex as well, although it need not be differentiable where the maximizing vertex changes. Nestedness of $E_0D(a)\cW_0$ also gives $g(\beta)\le g(1)$.
+
+
+\paragraph{Endpoint chord and secant slopes.}
+A convex function lies below the chord joining its endpoint values. Writing
+$a=\frac{1-a}{1-\beta}\beta+\frac{a-\beta}{1-\beta}\,1$ for $a\in[\beta,1]$ yields
+\[
+g(a)\le\frac{1-a}{1-\beta}g(\beta)+\frac{a-\beta}{1-\beta}g(1).
+\]
+This is the chord bound~\eqref{legacy-eq:chord}. For $\beta<a<1$, the same inequality can be expressed as a comparison of secant slopes:
+\[
+\frac{g(1)-g(a)}{1-a}\ge\frac{g(1)-g(\beta)}{1-\beta}.
+\]
+The secant ending at $1$ and starting at $a$ has slope at least as large as the secant from $\beta$ to $1$. Hence the chord provides a guaranteed reduction from the global value $g(1)$, without requiring derivatives of $g$.
+
+
+\subsection{Saved quadratic-certificate numerical result}
+\subsubsection{Model and reproduced offline design}
+The example uses the repository \cite{rohmpc} and the saved Falcon design from 10 September 2026. The 12-state model consists of position, attitude, translational velocity, and body angular velocity, with four rotor inputs. The nominal translational drag matrix is zero in this instance. Its Jacobians are therefore independent of translational velocity; this does not restrict the controller to hovering. The velocity domain is $[-2,2]^3$ m/s, giving $v_{\max}=\sqrt{12}$ m/s.
+
+The original 1024-point Jacobian grid varies four rotor inputs, three angles, and three body rates at two endpoints each. Positions and translational velocities are zero at these points. This grid alone does not certify the continuous domain of the remaining nonlinear coordinates.
+
+The reproduced robust-design and terminal-cost SDPs returned \texttt{OPTIMAL}, with objectives 1494.858118 and 38.564610, respectively. The first is a weighted combination of normalized squared tightening coefficients and squared estimation radius, not an optimized contraction rate. The second minimizes the trace of the terminal-cost matrix. Solver success does not ensure useful tightened constraints: the reproduced motor-input half-width was approximately 0.1200, whereas the associated global margin was 0.4619, leaving negative available width. Consequently, this design has not supplied the nonempty terminal set required by Theorem~\ref{thm:mpc}.
+
+\subsubsection{Prescribed local uncertainty and parameters}\label{legacy-sec:falcon-uncertainty}
+For the Falcon state ordering (position, attitude, translational velocity, body angular velocity), the velocity selector and disturbance scaling matrix are
+\[
+\begin{aligned}
+S_v&=\begin{bmatrix}0_{3\times6}&I_3&0_{3\times3}\end{bmatrix},\\
+D(a)&=\diag(I_6,aI_3,I_3).
+\end{aligned}
+\]
+The scaled disturbance components enter the translational acceleration equations.
+Only the centered acceleration disturbance components 7--9 are scaled. The remaining process components, measurement noise, and nominal bias retain their baseline values. We use $\beta=0.25$ and the velocity law in Section~\ref{legacy-sec:velocity-envelope}. This is a synthetic uncertainty model, not a new identification or UQ result. The experiment reuses the saved $X,P,L,K,W,H,\lambda$ and solves no new SDP. It evaluates the nested-envelope quadratic certificate using the $R$ dynamics~\eqref{legacy-eq:comparison-global}, with constant noise $b_{\eta,0}$. The recorded result uses this quadratic-radius calculation and its selected decay coefficient.
+
+\begin{table}[htbp]\centering
+\caption{Saved certificate and local-envelope parameters (rounded).}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr}\toprule
+Quantity & Value\\\midrule
+Observer decay coefficient $\lambda$ & 0.497029\\
+Original radius $\epsilon$ & 0.07442638619\\
+Global forcing $q_0$ & 0.002753187883\\
+$g(1)$ & 0.00148773\\
+$g(\beta)$ & 0.00104178\\
+$\Delta=0.99[g(1)-g(\beta)]$ & 0.000441487\\
+$q(\beta)$ & 0.0023117\\
+Tracking contraction rate $\rho$ & 1.3\\
+Observer coupling factor $\gamma$ & 6.5\\
+Noise bound $b_{\eta,0}$ & 0.0263274351963\\
+Velocity conversion factor $c_v$ & 3.49394763679\\
+Condition number of $Q$ & 3474.67\\\bottomrule
+\end{tabular}\label{legacy-tab:parameters}
+\end{table}
+
+The factor 0.99 retains a numerical cushion but does not repair an infeasible baseline certificate or provide a rigorous floating-point error bound.
+
+\subsubsection{Radius propagation experiment}
+A prescribed nominal speed is 0 m/s on $[0,8)$ s, 2.5 m/s on $[8,16)$ s, and 0 m/s on $[16,32]$ s. Initialize $r_0=\epsilon$, $s_0=0$. The saved run propagated the equivalent coordinate $R=r^2$ with $R_0=\epsilon^2$; its plotted radius is $r=\sqrt R$. Both cases use identical metrics, gains, initial bounds, tracking dynamics, and noise; only the local forcing versus $q_0$ changes. The global estimation radius equals $\epsilon$ by \eqref{legacy-eq:global-solution}.
+
+\begin{table}[htbp]\centering
+\caption{Final-time comparison at 32 s; these are bounds, not measured errors.}
+\begin{tabular}{lrr}\toprule
+Quantity & Global & State-dependent\\\midrule
+Estimation radius $r$ & 0.07442638619 & 0.06945456129\\
+Tracking radius $s$ & 0.392384 & 0.367532\\\bottomrule
+\end{tabular}\label{legacy-tab:results}
+\end{table}
+
+The final estimation-radius reduction is $100(1-r_{\rm local}/\epsilon)=6.68019\%$. This is neither a time-average improvement nor a universal performance guarantee. The speed schedule is not a dynamically feasible quadrotor trajectory, and no MPC optimization or closed-loop plant simulation is performed.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.96\linewidth]{falcon_tube_comparison.pdf}
+\caption{Tube-ODE propagation experiment with a prescribed low/high/low nominal-speed profile. The curves are replotted from the saved trajectory data; no closed-loop simulator is used.}\label{legacy-fig:tubes}
+\end{figure}
+
+\subsubsection{Numerical checks and limitations}
+The current experiment checks all 4096 original process vertices, all noise vertices, the 1024 original dynamics points, and all process vertices at 31 scale values. It additionally evaluates 1968 admissible random nonlinear error configurations. Table~\ref{legacy-tab:residuals} reports the saved residuals.
+
+\begin{table}[htbp]\centering
+\caption{Numerical audit; positive matrix residuals are tolerated numerically, not exact certificates.}
+\begin{tabular}{lr}\toprule
+Check & Maximum residual\\\midrule
+Original process-envelope LMI & $+5.50832\,10^{-8}$\\
+Original noise-envelope LMI & $+5.57035\,10^{-8}$\\
+Observer dynamics LMI & $+5.45468\,10^{-8}$\\
+Tracking LMI & $-0.0030671$\\
+Local Schur envelope & $+5.63813\,10^{-8}$\\
+Sampled nonlinear derivative excess & $-0.00229595$\\\bottomrule
+\end{tabular}\label{legacy-tab:residuals}
+\end{table}
+
+Residuals within the saved $10^{-6}$ tolerance establish numerical feasibility. The chord proof requires exact baseline inequalities. Finite samples do not establish Assumption~\ref{ass:domain} or closed-loop feasibility, safety, or stability.
+
+
+% Reproducibility appendix hidden in sharing draft; change false to true to restore.
+\iffalse
+\section{Reproducibility and Source Map}
+All paths below are relative to the repository root. The baseline is
+\path{work/offline-sanity-20260910/offline_design.mat}.
+The earlier quadratic script is \path{research/state_dependent_bounds/run_lmi_radius_recovery.m}.
+The reported run is \path{research/state_dependent_bounds/results/lmi_20260910_222354/}, containing \path{run.log}, \path{lmi_radius_result.mat}, \path{lmi_radius_comparison.csv}, and the plotted PNG. The older prototype is \path{run_dynamic_bound_demo.m} in the same research directory. The derivation and conditional theorem were developed in \path{LMI_RADIUS_DERIVATION.md} and \path{CLOSED_LOOP_PROOF_FRAMEWORK.md}.
+
+The upstream offline folder is
+\path{src/catkin_ws/src/mpc/mpc_solver/scripts/include/offline_computations/mpc-sdp/}.
+Its \path{main.m} orchestrates the design;
+\path{compute_Pdelta_Kdelta_cs_co.m} computes the main robust design;
+\path{compute_check_epsilon_RPI_LMIs.m} supplies the observer-envelope inequalities;
+\path{compute_w_o_bar_c.m} computes the observer-induced tracking forcing; and
+\path{compute_P.m} designs the terminal-cost matrix.
+
+To rerun the quadratic experiment, configure MATLAB with CasADi, add the research directory to the path, and call \texttt{run\_lmi\_radius\_recovery}. The existing saved design is required. Reproducing the offline SDPs additionally requires YALMIP and an SDP solver such as MOSEK. Neither the private simulator submodule nor FORCESPRO is required for the reported radius experiment.
+
+
+\fi

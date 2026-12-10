@@ -1,7 +1,7 @@
 # State-dependent output-feedback MPC manuscript
 
 The current local working source is main.tex, matching the Overleaf filename.
-It uses falcon_tube_comparison.pdf from this directory. References are embedded;
+It uses falcon_norm_tube_comparison.pdf from this directory. References are embedded;
 no bibliography file is required. main.pdf is the saved compiled draft.
 
 Build with:
@@ -36,3 +36,10 @@ and downloaded snapshots are retained separately.
 The manuscript is a research draft. Its Falcon results are saved tube-ODE
 propagation experiments, not closed-loop MPC simulations. No new SDP or plant
 simulation was run for these manuscript revisions.
+
+## Archived quadratic construction
+
+archive/quadratic_certificate_appendix.tex preserves the former Appendix F and
+its hidden reproducibility notes. It is a historical LaTeX fragment, not included
+in main.tex. Its saved scripts, results, and figure assets remain in the repository.
+The current Falcon section contains the norm-radius velocity estimate and its proof.
